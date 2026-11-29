@@ -4,15 +4,11 @@ import { SITE } from '../../data/games.js';
 import { getHtml5ByCategory, html5Categories } from '../../data/html5-games.js';
 
 export function getStaticPaths() {
-  return html5Categories.map(category => ({
-    params: { category: category.slug },
-    props: { category },
-  }));
+  return html5Categories.map(category => ({ params: { category: category.slug }, props: { category } }));
 }
 
 const { category } = Astro.props;
 const list = getHtml5ByCategory(category.slug);
-const [featured, ...rest] = list;
 const categoryTitle = category.title;
 
 const jsonLd = {
@@ -49,63 +45,77 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={`Free HTML5 ${categoryTitle} Games Online (${list.length}) | EggerMath`} description={category.description} canonical={`${SITE.url}/games/${category.slug}`} jsonLd={jsonLd}>
-<main class="main" style="max-width:1200px;margin:0 auto;padding:12px 16px 24px">
-  <nav style="font-size:12px;margin:4px 2px 10px"><a href="/" style="color:#c4a35a;text-decoration:none">Home</a> <span>›</span> <a href="/games" style="color:#c4a35a;text-decoration:none">HTML5 Games</a> <span>›</span> <span>{categoryTitle}</span></nav>
-  <h1 style="font-size:1.6rem;margin:0 0 4px">HTML5 {categoryTitle} Games <span style="color:#c4a35a">({list.length})</span></h1>
-  <p style="color:#888;font-size:0.85rem;margin:0 0 14px">🎮 {list.length} games · 📱 mobile ready · ⚡ instant play — no download, no signup.</p>
+<main class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/games">HTML5 Games</a><span>›</span><span>{categoryTitle}</span></nav>
 
-  <div class="dm-mosaic">
-    {featured && (
-      <a href={`/games/${featured.slug}/`} class="dm-tile dm-big">
-        <img src={featured.thumbnail} alt={`Play ${featured.title} online`} loading="eager" width="800" height="450" />
-        <span class="dm-flag">🔥 Featured</span>
-        <span class="dm-go">▶</span>
-        <span class="dm-cap"><strong>{featured.title}</strong><em>Play free →</em></span>
-      </a>
-    )}
-    {rest.map(g => (
-      <a href={`/games/${g.slug}/`} class="dm-tile">
-        <img src={g.thumbnail} alt={`Play ${g.title} online`} loading="lazy" width="400" height="225" />
-        <span class="dm-go">▶</span>
-        <span class="dm-cap"><strong>{g.title}</strong><em>Play free →</em></span>
-      </a>
-    ))}
-  </div>
+  <header class="page-head">
+    <h1>{categoryTitle} Games <span class="count">{list.length}</span></h1>
+    <p class="lede">{category.description} <a href="/">GBA emulator library →</a></p>
+  </header>
 
-  <h2 style="font-size:1.2rem;margin:22px 0 10px;color:#c4a35a">All Categories</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px">
+  <nav class="chips" aria-label="Game categories">
     {html5Categories.map(c => (
-      <a href={`/games/${c.slug}`} style={`color:#c4a35a;text-decoration:none;font-size:0.85rem;padding:8px 16px;border:1px solid rgba(196,163,90,0.3);border-radius:999px;${c.slug === category.slug ? 'background:rgba(196,163,90,0.15);' : ''}`}>🎯 {c.title}</a>
+      <a href={`/games/${c.slug}`} class={`chip${c.slug === category.slug ? ' active' : ''}`}><span class="chip-dot"></span>{c.title}</a>
     ))}
-    <a href="/" style="color:#c4a35a;text-decoration:none;font-size:0.85rem;padding:8px 16px;border:1px solid rgba(196,163,90,0.3);border-radius:999px;">🕹️ GBA Emulator</a>
+  </nav>
+
+  <div class="grid">
+    {list.map(g => (
+      <a href={`/games/${g.slug}/`} class="card">
+        <div class="thumb"><img src={g.thumbnail} alt={`Play ${g.title} online`} loading="lazy" width="512" height="384" /><span class="play-tag">▶</span></div>
+        <div class="card-body"><strong>{g.title}</strong><span class="card-cat">Play free →</span></div>
+      </a>
+    ))}
   </div>
 
-  <p style="color:#aaa;font-size:0.9rem;line-height:1.7;max-width:760px;margin:18px 0 0">{category.description} Looking for retro Game Boy titles instead? Visit the <a href="/" style="color:#c4a35a">emulator library</a>.</p>
-
-  <h2 style="font-size:1.2rem;margin:22px 0 8px;color:#c4a35a">FAQ</h2>
-  <details style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><summary style="cursor:pointer;font-weight:600;color:#f0ebe0">What are the best free HTML5 {categoryTitle.toLowerCase()} games?</summary><p style="color:#aaa;font-size:14px;margin-top:6px">{list.slice(0, 3).map(g => g.title).join(', ')} — all free in your browser.</p></details>
-  <details style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><summary style="cursor:pointer;font-weight:600;color:#f0ebe0">Do they work on mobile?</summary><p style="color:#aaa;font-size:14px;margin-top:6px">Yes — touch controls in mobile Chrome and Safari, landscape recommended.</p></details>
-  <details style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><summary style="cursor:pointer;font-weight:600;color:#f0ebe0">Do I need to download anything?</summary><p style="color:#aaa;font-size:14px;margin-top:6px">No — everything runs instantly in your browser.</p></details>
-  <details style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><summary style="cursor:pointer;font-weight:600;color:#f0ebe0">How is this different from the emulator games?</summary><p style="color:#aaa;font-size:14px;margin-top:6px">These are native browser games. For Game Boy titles, visit the <a href="/" style="color:#c4a35a">emulator library</a>.</p></details>
+  <section class="faq">
+    <h2>FAQ</h2>
+    <details><summary>What are the best free HTML5 {categoryTitle.toLowerCase()} games?</summary><p>{list.slice(0, 3).map(g => g.title).join(', ')} — all free in your browser.</p></details>
+    <details><summary>Do they work on mobile?</summary><p>Yes — touch controls in mobile Chrome and Safari, landscape recommended.</p></details>
+    <details><summary>Do I need to download anything?</summary><p>No — everything runs instantly in your browser.</p></details>
+    <details><summary>How is this different from the emulator games?</summary><p>These are native browser games. For Game Boy titles, visit the <a href="/">emulator library</a>.</p></details>
+  </section>
 </main>
 </BaseLayout>
 
 <style>
-  /* DuckMath-style dense mosaic, EggerMath dark/gold theme */
-  .dm-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: 10px; }
-  .dm-tile { position: relative; border-radius: 14px; overflow: hidden; display: block; border: 1px solid rgba(255,255,255,0.07); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; background: #111; }
-  .dm-tile:hover { transform: scale(1.03); border-color: rgba(196,163,90,0.55); box-shadow: 0 8px 28px rgba(0,0,0,0.5); z-index: 2; }
-  .dm-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .dm-big { grid-column: span 2; grid-row: span 2; }
-  .dm-flag { position: absolute; top: 10px; left: 10px; background: #c4a35a; color: #0d0d0d; font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-  .dm-go { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(13,13,13,0.7); color: #c4a35a; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
-  .dm-tile:hover .dm-go { opacity: 1; }
-  .dm-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); display: flex; flex-direction: column; }
-  .dm-cap strong { color: #fff; font-size: 0.82rem; line-height: 1.25; }
-  .dm-cap em { color: #c4a35a; font-style: normal; font-size: 0.7rem; font-weight: 700; }
-  .dm-big .dm-cap strong { font-size: 1.15rem; }
-  @media (max-width: 760px) {
-    .dm-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; gap: 8px; }
-    .dm-go { opacity: 1; width: 44px; height: 44px; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 8px 20px 56px; }
+  .crumbs { font-size: 12px; color: #888; display: flex; gap: 8px; align-items: center; margin: 6px 0 14px; }
+  .crumbs a { color: var(--accent-amber, #c4a35a); text-decoration: none; }
+  .page-head { margin-bottom: 18px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .count { font-size: 0.8rem; color: var(--accent-amber, #c4a35a); background: rgba(196,163,90,0.12); border: 1px solid rgba(196,163,90,0.3); border-radius: 999px; padding: 3px 10px; vertical-align: middle; margin-left: 6px; }
+  .lede { color: #999; font-size: 0.9rem; margin: 0; line-height: 1.6; }
+  .lede a { color: var(--accent-amber, #c4a35a); text-decoration: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; color: #ddd; text-decoration: none; font-size: 0.82rem; background: #141414; transition: border-color .15s, background .15s; }
+  .chip:hover { border-color: rgba(196,163,90,0.55); background: rgba(196,163,90,0.1); }
+  .chip.active { border-color: rgba(196,163,90,0.7); background: rgba(196,163,90,0.15); color: #f5eddc; }
+  .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-amber, #c4a35a); }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .card { display: block; background: var(--bg-surface, #141414); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; overflow: hidden; text-decoration: none; transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(196,163,90,0.5); box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+  .thumb { position: relative; aspect-ratio: 4/3; overflow: hidden; background: #0c0c0d; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-tag { position: absolute; inset: 0; margin: auto; width: 42px; height: 42px; border-radius: 50%; background: rgba(10,10,12,0.72); color: var(--accent-amber, #c4a35a); font-size: 1rem; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .15s; }
+  .card:hover .play-tag { opacity: 1; }
+  .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .card-body strong { color: #f2ede3; font-size: 0.86rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-cat { color: #777; font-size: 0.72rem; }
+
+  .faq { margin-top: 40px; max-width: 800px; }
+  .faq h2 { font-size: 1.2rem; color: var(--accent-amber, #c4a35a); margin: 0 0 10px; }
+  .faq details { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+  .faq p { color: #aaa; font-size: 0.86rem; line-height: 1.6; margin-top: 6px; }
+  .faq a { color: var(--accent-amber, #c4a35a); }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .page { padding: 4px 12px 40px; }
+    h1 { font-size: 1.5rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   }
 </style>

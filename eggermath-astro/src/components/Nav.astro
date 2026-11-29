@@ -13,29 +13,42 @@
   </a>
   <div class="nav-links">
     <a href="/" class="nav-link" data-i18n="allGames">All Games</a>
-    <a href="/games" class="nav-link">HTML5 Games</a>
-    <a href="/sudoku" class="nav-link">Sudoku</a>
-    <a href="/puzzle" class="nav-link">Puzzle</a>
-    <a href="/character-chat" class="nav-link">Chat</a>
-    <a href="/character-generators" class="nav-link">Generators</a>
+    <a href="/games" class="nav-link" data-nav-match="/games">HTML5 Games</a>
+    <a href="/sudoku" class="nav-link" data-nav-match="/sudoku">Sudoku</a>
+    <a href="/puzzle" class="nav-link" data-nav-match="/puzzle">Puzzle</a>
+    <a href="/character-chat" class="nav-link" data-nav-match="/character-chat">Chat</a>
+    <a href="/character-generators" class="nav-link" data-nav-match="/character-generators">Generators</a>
   </div>
 </nav>
 <style>
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-link { position: relative; transition: color .15s, background .15s; }
+  .nav-link::after { content: ''; position: absolute; left: 50%; right: 50%; bottom: 4px; height: 2px; border-radius: 2px; background: var(--accent-amber, #c4a35a); transition: left .18s, right .18s; }
+  .nav-link:hover::after, .nav-link.active::after { left: 14%; right: 14%; }
+  .nav-link.active { color: var(--accent-amber, #c4a35a); }
+  @media (max-width: 760px) {
+    .site-nav { flex-wrap: wrap; row-gap: 4px; }
+    .nav-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; padding-bottom: 2px; }
+    .nav-links::-webkit-scrollbar { display: none; }
+  }
   @media (max-width: 640px) {
-    .nav-links {
-      gap: 4px;
-    }
-    .nav-link {
-      padding: 6px 9px;
-      font-size: 0.78rem;
-    }
+    .nav-links { gap: 4px; }
+    .nav-link { padding: 6px 9px; font-size: 0.78rem; white-space: nowrap; }
   }
   @media (max-width: 380px) {
-    .brand-name {
-      display: none;
-    }
+    .brand-name { display: none; }
   }
 </style>
+<script is:inline>
+(function(){
+  // Highlight the current section in the nav.
+  var path = location.pathname.replace(/\/+$/, '') || '/';
+  document.querySelectorAll('.nav-link[data-nav-match]').forEach(function(el){
+    var m = el.getAttribute('data-nav-match');
+    if (path === m || path.indexOf(m + '/') === 0) el.classList.add('active');
+  });
+})();
+</script>
 <script is:inline>
 (function(){
   var dict={
