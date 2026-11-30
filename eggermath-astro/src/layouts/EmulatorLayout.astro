@@ -8,11 +8,12 @@ interface Props {
   canonical?: string;
   jsonLd?: object;
   hreflangHtml?: string;
+  popunder?: boolean;
 }
 
-const { title, description, ogImage, canonical, jsonLd, hreflangHtml } = Astro.props;
+const { title, description, ogImage, canonical, jsonLd, hreflangHtml, popunder = false } = Astro.props;
 ---
-<BaseLayout title={title} description={description} ogImage={ogImage} canonical={canonical} jsonLd={jsonLd} hreflangHtml={hreflangHtml}>
+<BaseLayout title={title} description={description} ogImage={ogImage} canonical={canonical} jsonLd={jsonLd} hreflangHtml={hreflangHtml} popunder={popunder}>
   <slot />
 </BaseLayout>
 

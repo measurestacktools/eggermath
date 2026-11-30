@@ -7,9 +7,11 @@
  *     Empty key = absolutely zero third-party code ships.
  *  2. LABELED: the slot carries a visible "Advertisement" tag.
  *  3. COLLAPSIBLE: no creative = slot collapses (CSS :empty rule) — never a blank strip.
- *  4. BANNER ONLY: this is a static in-page display banner. Never wire in popunders,
- *     Social Bar, push notifications, or redirecting units (they caused the 2026
- *     Adsterra takedowns).
+ *  4. BANNER ONLY (this component): this is a static in-page display banner. Do not
+ *     turn this component itself into a popunder/redirect unit.
+ *     NOTE: a Popunder unit (31094844, script abscloud.org/1/dd92d48c...) was added
+ *     by the site owner on 2026-11-29 — it lives ONLY in BaseLayout's <head> and only
+ *     renders on GBA game pages (popunder prop), never here.
  *  5. ADULT-OFF UNIT ONLY: key below belongs to the Banner 300x250 unit created with
  *     "Adult ads" unchecked (unit 32034564, site eggermath.com). Do not swap in the
  *     old 160x600 key (3a5a1744...), which was created with adult ads ON.

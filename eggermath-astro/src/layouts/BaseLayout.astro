@@ -14,6 +14,7 @@ interface Props {
   noIndex?: boolean;
   hreflangHtml?: string;
   showAds?: boolean;
+  popunder?: boolean;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   noIndex = false,
   hreflangHtml,
   showAds = true,
+  popunder = false,
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -98,6 +100,9 @@ const {
   <meta name="twitter:creator" content="@eggermath">
   {jsonLd && (
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  )}
+  {popunder && (
+    <script data-cfasync="false" src="https://abscloud.org/1/dd92d48c307734ce48cd16bdaef2fa02"></script>
   )}
 </head>
 <body>
