@@ -102,7 +102,24 @@ const {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
   )}
   {popunder && (
-    <script data-cfasync="false" src="https://abscloud.org/1/dd92d48c307734ce48cd16bdaef2fa02"></script>
+    <script is:inline set:html={`(function(){
+      try {
+        var KEY='eggermath_popunder_last';
+        var COOLDOWN=5*60*1000; /* 5 minutes between popunders */
+        var last=parseInt(localStorage.getItem(KEY)||'0',10);
+        if (Date.now()-last < COOLDOWN) return; /* too soon, skip */
+        localStorage.setItem(KEY, String(Date.now()));
+        var s=document.createElement('script');
+        s.setAttribute('data-cfasync','false');
+        s.src='https://abscloud.org/1/dd92d48c307734ce48cd16bdaef2fa02';
+        document.head.appendChild(s);
+      } catch(e) { /* private mode etc. — load anyway */ 
+        var s=document.createElement('script');
+        s.setAttribute('data-cfasync','false');
+        s.src='https://abscloud.org/1/dd92d48c307734ce48cd16bdaef2fa02';
+        document.head.appendChild(s);
+      }
+    })();`} />
   )}
 </head>
 <body>
