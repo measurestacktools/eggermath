@@ -4,6 +4,7 @@ import ToolRunner from './ToolRunner.astro'
 import { categoryById, toolsByCategory, TOOL_CATEGORIES } from '../../data/tools.js'
 import { toolT } from '../../data/tools-i18n.js'
 import { toolContentI18n, toolIntroI18n } from '../../data/tools-content-i18n.js'
+import { toolKeywords } from '../../data/tool-keywords.js'
 import { SITE } from '../../data/games.js'
 
 interface Props { tool: any; lang?: string }
@@ -108,8 +109,9 @@ const jsonLd = [
 
 const related = toolsByCategory(tool.cat).filter((t: any) => t.slug !== tool.slug).slice(0, 4)
 const href = (slug: string) => `${toolsHome}/${slug}`
+const kw = toolKeywords(tool.slug)
 ---
-<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} lang={lang} noIndex={lang !== 'en'} active="tools">
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} lang={lang} noIndex={lang !== 'en'} active="tools" keywords={kw.slice(0, 15)}>
   <nav class="crumbs">
     <a href={toolsHome}>Tools</a> <span>›</span>
     <a href={`${toolsHome}#${cat.id}`}>{cat.name}</a> <span>›</span>
@@ -166,5 +168,14 @@ const href = (slug: string) => `${toolsHome}/${slug}`
         <a href={`${toolsHome}#${c.id}`}>{c.name} tools</a>
       ))}
     </div>
+
+    {kw.length > 0 && (
+      <>
+        <h2>Related searches</h2>
+        <div class="kw-chips">
+          {kw.slice(0, 10).map(k => <span class="kw-chip">{k}</span>)}
+        </div>
+      </>
+    )}
   </section>
 </ToolLayout>

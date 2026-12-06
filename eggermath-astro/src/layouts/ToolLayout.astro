@@ -11,6 +11,7 @@ interface Props {
   lang?: string
   active?: 'tools' | 'games'
   noIndex?: boolean
+  keywords?: string[]
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   lang = 'en',
   active = 'tools',
   noIndex = false,
+  keywords = [],
 } = Astro.props
 const ui = toolT(lang)
 const rtl = lang === 'ar'
@@ -35,6 +37,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
   <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -206,6 +209,8 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     .related { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 14px 0 30px; }
     .related a { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink); font-weight: 700; font-size: 14px; }
     .related a:hover { border-color: var(--blue-m); background: var(--blue-l); text-decoration: none; }
+    .kw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 30px; }
+    .kw-chip { background: var(--soft); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 13px; font-size: 13px; }
     .ad { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 40px auto 26px; padding: 10px 0; max-width: 340px; }
     .ad-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
     .ad-unit { width: 300px; height: 250px; max-width: 100%; overflow: hidden; text-align: center; }
