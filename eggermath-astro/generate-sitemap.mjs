@@ -376,19 +376,14 @@ if (html5Urls.length > 0) {
 }
 
 // ============================================================
-// 5e. TOOLS (/tools) — 100 tools, 19 locales
+// 5e. TOOLS (/tools) — English only until locales are translated
 // ============================================================
 let toolUrls = [];
+const TOOLS_LASTMOD = '2026-12-06';
 try {
-  toolUrls.push(urlEntry(`${SITE}/tools`, { priority: '0.9', changefreq: 'weekly', images: [OG_IMAGE] }));
+  toolUrls.push(urlEntry(`${SITE}/tools`, { priority: '0.9', changefreq: 'weekly', lastmod: TOOLS_LASTMOD, images: [OG_IMAGE] }));
   TOOLS.forEach(t => {
-    toolUrls.push(urlEntry(`${SITE}/tools/${t.slug}`, { priority: '0.8', changefreq: 'monthly' }));
-  });
-  TOOL_LOCALES.forEach(l => {
-    toolUrls.push(urlEntry(`${SITE}/${l}/tools`, { priority: '0.6', changefreq: 'monthly' }));
-    TOOLS.forEach(t => {
-      toolUrls.push(urlEntry(`${SITE}/${l}/tools/${t.slug}`, { priority: '0.5', changefreq: 'monthly' }));
-    });
+    toolUrls.push(urlEntry(`${SITE}/tools/${t.slug}`, { priority: '0.8', changefreq: 'monthly', lastmod: TOOLS_LASTMOD }));
   });
 } catch (e) { console.log('tools sitemap skipped:', e.message); }
 if (toolUrls.length > 0) {
@@ -416,6 +411,7 @@ try {
     `- [GBA games](${SITE}/)`,
     `- [About](${SITE}/pages/about)`,
     `- [Contact](${SITE}/pages/contact)`,
+    `- [Privacy](${SITE}/pages/privacy)`,
   ].join('\n');
   writeFileSync(join(DIST, 'llms.txt'), llms);
 } catch (e) { console.log('llms.txt skipped:', e.message); }

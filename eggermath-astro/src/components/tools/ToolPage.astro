@@ -2,33 +2,57 @@
 import ToolLayout from '../../layouts/ToolLayout.astro'
 import ToolRunner from './ToolRunner.astro'
 import { categoryById, toolsByCategory } from '../../data/tools.js'
-import { TOOL_LOCALES, toolT } from '../../data/tools-i18n.js'
+import { toolT } from '../../data/tools-i18n.js'
 import { SITE } from '../../data/games.js'
 
 interface Props { tool: any; lang?: string }
 const { tool, lang = 'en' } = Astro.props
 const ui = toolT(lang)
 const cat = categoryById(tool.cat)
-const TODAY = new Date().toISOString().slice(0, 10)
-const canonical = lang === 'en' ? `${SITE.url}/tools/${tool.slug}` : `${SITE.url}/${lang}/tools/${tool.slug}`
-const title = `${tool.title} - Free Online Tool | EggerMath`
+const PUBLISHED = '2026-12-06'
+const network = !!tool.network
+const home = lang === 'en' ? '' : `/${lang}`
+const toolsHome = `${home}/tools`
+const canonical = `${SITE.url}${toolsHome}/${tool.slug}`
+const suffix = cat.id === 'pdf' ? 'PDF Tool' : cat.id === 'image' ? 'Image Tool' : cat.id === 'dev' ? 'Developer Tool' : cat.id === 'calc' ? 'Calculator' : cat.id === 'gen' ? 'Generator' : cat.id === 'color' ? 'Color Tool' : cat.id === 'web' ? 'Web Tool' : 'Text Tool'
+const title = `${tool.title} Online - Free ${suffix} | EggerMath`
 const description = `${tool.desc} Free, private and no sign-up.`
-const alts = [
-  `<link rel="alternate" hreflang="en" href="${SITE.url}/tools/${tool.slug}" />`,
-  ...TOOL_LOCALES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE.url}/${l}/tools/${tool.slug}" />`),
-  `<link rel="alternate" hreflang="x-default" href="${SITE.url}/tools/${tool.slug}" />`,
-].join('\n')
+const fileInput = tool.inputs.find((i: any) => i.t === 'files')
+
+const acceptLabel = (accept: string) => {
+  if (!accept) return ''
+  const map: Record<string, string> = {
+    'image/*': 'JPG, PNG, WebP and other common image formats',
+    '.pdf,application/pdf': 'PDF',
+    'image/jpeg,image/png': 'JPG and PNG',
+    '.heic,.heif,image/heic,image/heif': 'HEIC and HEIF',
+    '.svg,image/svg+xml': 'SVG',
+  }
+  if (map[accept]) return map[accept]
+  if (accept.startsWith('.docx')) return 'DOCX'
+  return accept.split(',').map(s => s.trim().replace('application/pdf', 'PDF')).filter(Boolean).join(', ')
+}
+
+const privacy = network
+  ? `${tool.title} runs in your browser, but it requests live data from a public API, so what you enter is sent with that request. No files are uploaded.`
+  : `${tool.title} processes everything locally with JavaScript. Your files and text never leave your device.`
 
 const faq = [
-  { q: `What is ${tool.title} used for?`, a: tool.desc },
+  { q: `What is ${tool.title} used for?`, a: `${tool.title} is used to ${tool.desc.charAt(0).toLowerCase() + tool.desc.slice(1).replace(/\.$/, '')}. It is a free online tool that runs in your browser.` },
   { q: `Is ${tool.title} free?`, a: `Yes. ${tool.title} is completely free to use, with no sign-up, no account and no limits.` },
-  { q: `Is ${tool.title} safe and private?`, a: `Yes. ${tool.title} runs locally in your browser with JavaScript, so your files and text are never uploaded to a server. Nothing is stored after you close the page.` },
-  { q: `Are my files uploaded to a server?`, a: `No. ${tool.title} processes everything on your device. Your files never leave your browser.` },
-  { q: `Does ${tool.title} work on mobile?`, a: `Yes. It works in modern browsers on Android and iPhone, as well as on Windows, macOS and Linux desktops.` },
-  { q: `Do I need to install anything?`, a: `No. Open this page, use the tool and copy or download the result. Nothing is installed and nothing is stored.` },
+  { q: `Is ${tool.title} safe and private?`, a: network ? `Mostly. ${privacy} Nothing is stored after you close the page.` : `Yes. ${privacy} Nothing is stored after you close the page.` },
+  { q: `Does ${tool.title} upload my files?`, a: network ? `No files are uploaded by ${tool.title}. The only network request is for live data from a public API.` : `No. ${tool.title} reads and processes your files on your device; they are never uploaded to a server.` },
+  { q: `Does ${tool.title} work on mobile?`, a: `Yes. ${tool.title} works in modern browsers on Android and iPhone, as well as on Windows, macOS and Linux desktops.` },
+  { q: `Do I need to install ${tool.title}?`, a: `No installation is needed. Open this page, use ${tool.title} and copy or download the result.` },
 ]
+if (fileInput?.accept) {
+  faq.push({ q: `Which file formats does ${tool.title} support?`, a: `${tool.title} accepts ${acceptLabel(fileInput.accept)}. Files are read directly in your browser and are never uploaded.` })
+}
+if (fileInput?.multiple) {
+  faq.push({ q: `Can I process multiple files with ${tool.title}?`, a: `Yes. ${tool.title} accepts several files at once, and you can remove any file before running it.` })
+}
 
-const hasFiles = tool.inputs.some((i: any) => i.t === 'files')
+const hasFiles = !!fileInput
 const hasText = tool.inputs.some((i: any) => i.t === 'text' || i.t === 'textarea')
 const steps: string[] = []
 if (hasFiles) steps.push('Choose your file with the upload box. It is read locally and never uploaded.')
@@ -40,17 +64,17 @@ const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'WebApplication',
     name: tool.title, url: canonical, description,
-    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: lang,
+    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     browserRequirements: 'Requires JavaScript',
-    datePublished: '2026-12-06', dateModified: TODAY,
+    datePublished: PUBLISHED, dateModified: PUBLISHED,
     author: { '@type': 'Organization', name: 'EggerMath Team', url: `${SITE.url}/pages/about` },
     publisher: {
       '@type': 'Organization', name: 'EggerMath', url: SITE.url,
       logo: { '@type': 'ImageObject', url: `${SITE.url}/apple-touch-icon.png` },
     },
-    featureList: ['Runs in the browser', 'No upload', 'No sign-up', 'Works on mobile'],
+    featureList: ['Runs in the browser', 'No sign-up', 'Works on mobile'],
   },
   {
     '@context': 'https://schema.org', '@type': 'HowTo',
@@ -66,41 +90,53 @@ const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}${home}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}${toolsHome}` },
       { '@type': 'ListItem', position: 3, name: tool.title, item: canonical },
     ],
   },
 ]
 
 const related = toolsByCategory(tool.cat).filter((t: any) => t.slug !== tool.slug).slice(0, 4)
-const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tools/${slug}`
+const href = (slug: string) => `${toolsHome}/${slug}`
 ---
-<ToolLayout title={title} description={description} canonical={canonical} hreflangHtml={alts} jsonLd={jsonLd} lang={lang} active="tools">
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} lang={lang} noIndex={lang !== 'en'} active="tools">
   <nav class="crumbs">
-    <a href={lang === 'en' ? '/tools' : `/${lang}/tools`}>Tools</a> <span>›</span>
-    <a href={`${lang === 'en' ? '/tools' : `/${lang}/tools`}#${cat.id}`}>{cat.name}</a> <span>›</span>
+    <a href={toolsHome}>Tools</a> <span>›</span>
+    <a href={`${toolsHome}#${cat.id}`}>{cat.name}</a> <span>›</span>
     <span>{tool.title}</span>
   </nav>
   <h1 class="page-h1">{tool.title}</h1>
-  <p class="lead">{tool.title} is a free online {cat.name.toLowerCase()} tool. {tool.desc} It runs entirely in your browser: no uploads, no sign-up.</p>
-  <p class="byline">Reviewed by <a href="/pages/about">EggerMath Team</a> · Updated <time datetime={TODAY}>{TODAY}</time> · <a href="/pages/contact">Contact</a></p>
+  <p class="lead">{tool.title} is a free online {cat.name.toLowerCase()} tool. {tool.desc} {network ? 'It runs in your browser and uses a public API for live data.' : 'It runs entirely in your browser: no uploads, no sign-up.'}</p>
+  <p class="byline">Reviewed by <a href="/pages/about">EggerMath Team</a> · Published <time datetime={PUBLISHED}>{PUBLISHED}</time> · <a href="/pages/contact">Contact</a></p>
   <div class="badges">
     <span class="pill">✓ {ui.free}</span>
-    <span class="pill">🔒 {ui.local}</span>
+    {!network && <span class="pill">🔒 {ui.local}</span>}
   </div>
 
   <ToolRunner tool={tool} ui={ui} />
 
   <section class="prose">
     <h2>What is {tool.title}?</h2>
-    <p>{tool.title} is a free online tool from EggerMath for {cat.name.toLowerCase()}. {tool.desc} Everything is processed locally with JavaScript, so your files and text never leave your device.</p>
-    <p>It works on desktop and mobile, needs no account, and has no usage limits. Because nothing is uploaded, it is also safe for sensitive documents and private data.</p>
+    <p>{tool.title} is a free online tool from EggerMath for {cat.name.toLowerCase()}. {tool.desc} {privacy}</p>
+    <p>It works on desktop and mobile, needs no account, and has no usage limits. Because nothing is stored, it is safe for everyday documents and private data.</p>
+
+    {fileInput && (
+      <>
+        <h2>Formats and limits</h2>
+        <ul>
+          {fileInput.accept && <li><strong>Accepted formats:</strong> {acceptLabel(fileInput.accept)}</li>}
+          {fileInput.multiple && <li><strong>Multiple files:</strong> supported, with a remove button for each file.</li>}
+          <li><strong>Size:</strong> files are processed on your device, so the practical limit is your browser's available memory (typically 100 MB+ works fine).</li>
+          <li><strong>Browser support:</strong> latest Chrome, Edge, Firefox and Safari, on desktop and mobile.</li>
+        </ul>
+      </>
+    )}
 
     <h2>Why use {tool.title}?</h2>
     <ul>
       <li><strong>Fast:</strong> runs instantly in your browser with no upload wait.</li>
-      <li><strong>Private:</strong> your files are processed on your device and never sent to a server.</li>
+      <li><strong>Private:</strong> {network ? 'no files are uploaded; only live data is requested from a public API.' : 'your files are processed on your device and never sent to a server.'}</li>
       <li><strong>Free:</strong> no sign-up, no account and no limits.</li>
       <li><strong>Everywhere:</strong> works on Windows, macOS, Linux, Android and iPhone.</li>
     </ul>
@@ -110,12 +146,13 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
 
     <h2>{ui.faq}</h2>
     <div class="faq">
-      {faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {faq.map(f => <details><summary><h3 class="faq-q">{f.q}</h3></summary><p>{f.a}</p></details>)}
     </div>
 
     <h2>{ui.related}</h2>
     <div class="related">
-      {related.map((r: any) => <a href={href(r.slug)}>{r.title}</a>)}
+      {related.map((r: any) => <a href={href(r.slug)}>{r.title} online</a>)}
+      <a href={`${toolsHome}#${cat.id}`}>All {cat.name} tools →</a>
     </div>
   </section>
 </ToolLayout>

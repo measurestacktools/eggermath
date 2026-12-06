@@ -1,5 +1,15 @@
-// Client-side tool runner. Loads engines lazily and renders results.
-import { ENGINES } from './engines/index.js'
+// Client-side tool runner. Loads only the engine group a tool needs.
+const ENGINE_MODULES = {
+  text: () => import('./engines/text.js'),
+  dev: () => import('./engines/dev.js'),
+  calc: () => import('./engines/calc.js'),
+  generate: () => import('./engines/generate.js'),
+  design: () => import('./engines/design.js'),
+  web: () => import('./engines/web.js'),
+  image: () => import('./engines/image.js'),
+  pdf: () => import('./engines/pdf.js'),
+}
+const GROUP_BY_CAT = { text: 'text', dev: 'dev', calc: 'calc', gen: 'generate', color: 'design', web: 'web', image: 'image', pdf: 'pdf' }
 
 const CDN = {
   pdflib: 'https://esm.sh/pdf-lib',
@@ -180,7 +190,11 @@ form?.addEventListener('submit', async (e) => {
     else if (inp.type === 'file') files.push(...inp.files)
     else v[inp.name] = inp.value
   })
-  const engine = ENGINES[cfg.engine]
+  const engine = await (async () => {
+    const group = GROUP_BY_CAT[cfg.cat] || 'text'
+    const mod = await ENGINE_MODULES[group]()
+    return mod.default[cfg.engine]
+  })()
   if (!engine) { setStatus(i18n.error + ': engine not found', 'error'); return }
   const submit = form.querySelector('button[type=submit]')
   submit.disabled = true

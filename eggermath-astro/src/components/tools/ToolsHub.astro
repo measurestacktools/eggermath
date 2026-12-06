@@ -1,32 +1,44 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro'
 import { TOOLS, TOOL_CATEGORIES, toolsByCategory } from '../../data/tools.js'
-import { TOOL_LOCALES, toolT } from '../../data/tools-i18n.js'
+import { toolT } from '../../data/tools-i18n.js'
 import { SITE } from '../../data/games.js'
 
 interface Props { lang?: string }
 const { lang = 'en' } = Astro.props
 const ui = toolT(lang)
-const canonical = lang === 'en' ? `${SITE.url}/tools` : `${SITE.url}/${lang}/tools`
-const title = lang === 'en' ? 'Free Online Tools - 100 Browser Tools | EggerMath' : `Free Online Tools (${lang}) | EggerMath`
-const description = '100 free browser tools for PDF, images, text, code, calculators and SEO. Fast, private and mobile-friendly: your files never leave your browser.'
-const alts = [
-  `<link rel="alternate" hreflang="en" href="${SITE.url}/tools" />`,
-  ...TOOL_LOCALES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE.url}/${l}/tools" />`),
-  `<link rel="alternate" hreflang="x-default" href="${SITE.url}/tools" />`,
-].join('\n')
+const home = lang === 'en' ? '' : `/${lang}`
+const toolsHome = `${home}/tools`
+const canonical = `${SITE.url}${toolsHome}`
+const title = 'Free Online Tools - 100 Browser Tools | EggerMath'
+const description = '100 free browser tools for PDF, images, text, code, calculators and SEO. Fast, private and mobile-friendly: most tools never upload your files.'
+const faq = [
+  { q: 'Are these online tools free?', a: 'Yes. All 100 tools on EggerMath Tools are free to use, with no sign-up, no account and no usage limits.' },
+  { q: 'Do I need to upload my files?', a: 'No. Most tools run entirely in your browser with JavaScript, so your files never leave your device. Currency conversion and IP lookup request live data from a public API.' },
+  { q: 'Do the tools work on mobile?', a: 'Yes. Every tool works in modern mobile browsers on Android and iPhone, as well as on desktop.' },
+  { q: 'Do I need to install anything?', a: 'No. Open a tool page, use the tool and copy or download the result. Nothing is installed.' },
+]
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'EggerMath', url: SITE.url, logo: `${SITE.url}/apple-touch-icon.png`, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `${SITE.url}/pages/contact` } },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'EggerMath', url: SITE.url, inLanguage: 'en' },
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free Online Tools', url: canonical, description, inLanguage: lang },
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free Online Tools', url: canonical, description, inLanguage: 'en', isPartOf: { '@id': 'https://www.eggermath.com/#website' }, publisher: { '@id': 'https://www.eggermath.com/#organization' }, dateModified: '2026-12-06' },
   {
     '@context': 'https://schema.org', '@type': 'ItemList',
-    itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: lang === 'en' ? `${SITE.url}/tools/${t.slug}` : `${SITE.url}/${lang}/tools/${t.slug}` })),
+    itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${SITE.url}${toolsHome}/${t.slug}` })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}${home}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ]
-const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tools/${slug}`
+const href = (slug: string) => `${toolsHome}/${slug}`
 ---
-<ToolLayout title={title} description={description} canonical={canonical} hreflangHtml={alts} jsonLd={jsonLd} lang={lang} active="tools">
+<ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} lang={lang} noIndex={lang !== 'en'} active="tools">
   <section class="hero">
     <h1>Free online <span>tools</span></h1>
     <p>{ui.free} · {ui.local}. 100 fast tools for PDF, images, text, code, calculators and SEO.</p>
@@ -35,6 +47,8 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
       <input id="tool-search" type="search" placeholder={ui.search} aria-label={ui.search} />
     </div>
   </section>
+
+  <p class="intro">EggerMath Tools is a free collection of 100 browser-based utilities for PDF files, images, text, code, calculators, generators, colors and SEO. Each tool runs locally in your browser with JavaScript, so files are processed on your device instead of being uploaded to a server. No account is needed, there are no limits, and every tool works on desktop and mobile.</p>
 
   <section class="cat">
     <div class="cat-head">
@@ -57,6 +71,7 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
         <h2>{cat.icon} {cat.name}</h2>
         <span>{toolsByCategory(cat.id).length} tools</span>
       </div>
+      <p class="cat-desc">{cat.desc}</p>
       <div class="grid">
         {toolsByCategory(cat.id).map(t => (
           <a class="tool-card" href={href(t.slug)} data-name={`${t.title} ${t.desc} ${cat.name}`}>
@@ -67,6 +82,13 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
       </div>
     </section>
   ))}
+
+  <section class="prose">
+    <h2>{ui.faq}</h2>
+    <div class="faq">
+      {faq.map(f => <details><summary><h3 class="faq-q">{f.q}</h3></summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
 
   <script>
     const input = document.getElementById('tool-search') as HTMLInputElement | null
