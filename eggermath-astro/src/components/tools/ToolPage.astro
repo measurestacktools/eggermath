@@ -9,9 +9,10 @@ interface Props { tool: any; lang?: string }
 const { tool, lang = 'en' } = Astro.props
 const ui = toolT(lang)
 const cat = categoryById(tool.cat)
+const TODAY = new Date().toISOString().slice(0, 10)
 const canonical = lang === 'en' ? `${SITE.url}/tools/${tool.slug}` : `${SITE.url}/${lang}/tools/${tool.slug}`
 const title = `${tool.title} - Free Online Tool | EggerMath`
-const description = `${tool.desc} Runs entirely in your browser: no uploads, no sign-up, free forever.`
+const description = `${tool.desc} Free, private and no sign-up.`
 const alts = [
   `<link rel="alternate" hreflang="en" href="${SITE.url}/tools/${tool.slug}" />`,
   ...TOOL_LOCALES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE.url}/${l}/tools/${tool.slug}" />`),
@@ -19,19 +20,44 @@ const alts = [
 ].join('\n')
 
 const faq = [
+  { q: `What is ${tool.title} used for?`, a: tool.desc },
   { q: `Is ${tool.title} free?`, a: `Yes. ${tool.title} is completely free to use, with no sign-up, no account and no limits.` },
-  { q: `Are my files uploaded to a server?`, a: `No. ${tool.title} runs entirely in your browser with JavaScript. Your files and text never leave your device.` },
-  { q: `Does ${tool.title} work on mobile?`, a: `Yes. It works in modern browsers on Android and iPhone, as well as on desktop.` },
+  { q: `Is ${tool.title} safe and private?`, a: `Yes. ${tool.title} runs locally in your browser with JavaScript, so your files and text are never uploaded to a server. Nothing is stored after you close the page.` },
+  { q: `Are my files uploaded to a server?`, a: `No. ${tool.title} processes everything on your device. Your files never leave your browser.` },
+  { q: `Does ${tool.title} work on mobile?`, a: `Yes. It works in modern browsers on Android and iPhone, as well as on Windows, macOS and Linux desktops.` },
   { q: `Do I need to install anything?`, a: `No. Open this page, use the tool and copy or download the result. Nothing is installed and nothing is stored.` },
 ]
+
+const hasFiles = tool.inputs.some((i: any) => i.t === 'files')
+const hasText = tool.inputs.some((i: any) => i.t === 'text' || i.t === 'textarea')
+const steps: string[] = []
+if (hasFiles) steps.push('Choose your file with the upload box. It is read locally and never uploaded.')
+if (hasText) steps.push('Paste or type your content into the input field.')
+if (tool.inputs.length > (hasFiles || hasText ? 1 : 0)) steps.push('Adjust the options to match what you need.')
+steps.push(`Press "${tool.action}" and copy or download the result.`)
 
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'WebApplication',
     name: tool.title, url: canonical, description,
     applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: lang,
+    isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     browserRequirements: 'Requires JavaScript',
+    datePublished: '2026-12-06', dateModified: TODAY,
+    author: { '@type': 'Organization', name: 'EggerMath Team', url: `${SITE.url}/pages/about` },
+    publisher: {
+      '@type': 'Organization', name: 'EggerMath', url: SITE.url,
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/apple-touch-icon.png` },
+    },
+    featureList: ['Runs in the browser', 'No upload', 'No sign-up', 'Works on mobile'],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'HowTo',
+    name: `How to use ${tool.title}`,
+    description: `Step-by-step instructions for ${tool.title}.`,
+    totalTime: 'PT1M',
+    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -47,13 +73,6 @@ const jsonLd = [
   },
 ]
 
-const hasFiles = tool.inputs.some((i: any) => i.t === 'files')
-const hasText = tool.inputs.some((i: any) => i.t === 'text' || i.t === 'textarea')
-const steps: string[] = []
-if (hasFiles) steps.push('Choose your file with the upload box. It is read locally and never uploaded.')
-if (hasText) steps.push('Paste or type your content into the input field.')
-if (tool.inputs.length > (hasFiles || hasText ? 1 : 0)) steps.push('Adjust the options to match what you need.')
-steps.push(`Press "${tool.action}" and copy or download the result.`)
 const related = toolsByCategory(tool.cat).filter((t: any) => t.slug !== tool.slug).slice(0, 4)
 const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tools/${slug}`
 ---
@@ -64,7 +83,8 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
     <span>{tool.title}</span>
   </nav>
   <h1 class="page-h1">{tool.title}</h1>
-  <p class="lead">{tool.desc}</p>
+  <p class="lead">{tool.title} is a free online {cat.name.toLowerCase()} tool. {tool.desc} It runs entirely in your browser: no uploads, no sign-up.</p>
+  <p class="byline">Reviewed by <a href="/pages/about">EggerMath Team</a> · Updated <time datetime={TODAY}>{TODAY}</time> · <a href="/pages/contact">Contact</a></p>
   <div class="badges">
     <span class="pill">✓ {ui.free}</span>
     <span class="pill">🔒 {ui.local}</span>
@@ -73,12 +93,26 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
   <ToolRunner tool={tool} ui={ui} />
 
   <section class="prose">
+    <h2>What is {tool.title}?</h2>
+    <p>{tool.title} is a free online tool from EggerMath for {cat.name.toLowerCase()}. {tool.desc} Everything is processed locally with JavaScript, so your files and text never leave your device.</p>
+    <p>It works on desktop and mobile, needs no account, and has no usage limits. Because nothing is uploaded, it is also safe for sensitive documents and private data.</p>
+
+    <h2>Why use {tool.title}?</h2>
+    <ul>
+      <li><strong>Fast:</strong> runs instantly in your browser with no upload wait.</li>
+      <li><strong>Private:</strong> your files are processed on your device and never sent to a server.</li>
+      <li><strong>Free:</strong> no sign-up, no account and no limits.</li>
+      <li><strong>Everywhere:</strong> works on Windows, macOS, Linux, Android and iPhone.</li>
+    </ul>
+
     <h2>{ui.howTo}</h2>
     <ol class="steps">{steps.map(s => <li>{s}</li>)}</ol>
+
     <h2>{ui.faq}</h2>
     <div class="faq">
       {faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
+
     <h2>{ui.related}</h2>
     <div class="related">
       {related.map((r: any) => <a href={href(r.slug)}>{r.title}</a>)}

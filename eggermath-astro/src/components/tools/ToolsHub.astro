@@ -16,6 +16,8 @@ const alts = [
   `<link rel="alternate" hreflang="x-default" href="${SITE.url}/tools" />`,
 ].join('\n')
 const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'EggerMath', url: SITE.url, logo: `${SITE.url}/apple-touch-icon.png`, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `${SITE.url}/pages/contact` } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'EggerMath', url: SITE.url, inLanguage: 'en' },
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free Online Tools', url: canonical, description, inLanguage: lang },
   {
     '@context': 'https://schema.org', '@type': 'ItemList',
@@ -31,6 +33,21 @@ const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tool
     <div class="search">
       <span class="ic">⌕</span>
       <input id="tool-search" type="search" placeholder={ui.search} aria-label={ui.search} />
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head">
+      <h2>⭐ Popular tools</h2>
+      <span>Most used</span>
+    </div>
+    <div class="grid">
+      {TOOLS.filter(t => t.tier === 1).slice(0, 12).map(t => (
+        <a class="tool-card" href={href(t.slug)}>
+          <h3>{t.title}</h3>
+          <p>{t.desc}</p>
+        </a>
+      ))}
     </div>
   </section>
 

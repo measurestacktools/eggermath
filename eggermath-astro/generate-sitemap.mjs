@@ -397,6 +397,29 @@ if (toolUrls.length > 0) {
   totalUrls += toolUrls.length;
 }
 
+// llms.txt for AI answer engines (GEO/AEO)
+try {
+  const llms = [
+    '# EggerMath',
+    '',
+    '> Free GBA emulator games and 100 free browser-based tools.',
+    '',
+    `Site: ${SITE}`,
+    '',
+    '## Tools',
+    '',
+    ...TOOLS.map(t => `- [${t.title}](${SITE}/tools/${t.slug}): ${t.desc}`),
+    '',
+    '## Pages',
+    '',
+    `- [Tools hub](${SITE}/tools)`,
+    `- [GBA games](${SITE}/)`,
+    `- [About](${SITE}/pages/about)`,
+    `- [Contact](${SITE}/pages/contact)`,
+  ].join('\n');
+  writeFileSync(join(DIST, 'llms.txt'), llms);
+} catch (e) { console.log('llms.txt skipped:', e.message); }
+
 // ============================================================
 // 6. SITEMAP INDEX
 // ============================================================

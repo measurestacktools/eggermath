@@ -55,13 +55,54 @@ form?.querySelectorAll('input[type=range]').forEach(r => {
   upd()
 })
 
-form?.querySelectorAll('input[type=file]').forEach(f => {
-  f.addEventListener('change', () => {
-    const label = f.parentElement.querySelector('.drop-text')
-    if (!label) return
-    const names = [...f.files].map(x => x.name)
-    label.textContent = names.length ? names.join(', ') : label.dataset.empty || label.textContent
+form?.querySelectorAll('.drop').forEach(drop => {
+  const input = drop.querySelector('input[type=file]')
+  const chips = drop.parentElement.querySelector('[data-chips]')
+  const label = drop.querySelector('.drop-text')
+  const render = () => {
+    const files = input ? [...input.files] : []
+    if (chips) {
+      chips.innerHTML = ''
+      files.forEach((f, idx) => {
+        const chip = el('span', 'chip', `${f.name} · ${(f.size / 1024).toFixed(0)} KB`)
+        const x = el('button', 'chip-x', '×')
+        x.type = 'button'
+        x.setAttribute('aria-label', 'Remove ' + f.name)
+        x.addEventListener('click', () => {
+          const dt = new DataTransfer()
+          files.filter((_, i) => i !== idx).forEach(f2 => dt.items.add(f2))
+          input.files = dt.files
+          render()
+        })
+        chip.appendChild(x)
+        chips.appendChild(chip)
+      })
+    }
+    if (label) {
+      label.textContent = files.length
+        ? `${files.length} file${files.length > 1 ? 's' : ''} selected`
+        : (label.dataset.empty || '')
+    }
+  }
+  if (!input) return
+  input.addEventListener('change', render)
+  ;['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over') }))
+  ;['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over') }))
+  drop.addEventListener('drop', e => {
+    if (e.dataTransfer?.files?.length) {
+      const dt = new DataTransfer()
+      ;[...e.dataTransfer.files].forEach(f => dt.items.add(f))
+      input.files = dt.files
+      render()
+    }
   })
+})
+
+form?.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault()
+    form.requestSubmit()
+  }
 })
 
 function copyText(text, btn) {
@@ -107,7 +148,7 @@ function renderResult(res) {
     const wrap = el('div', 'result-block')
     const img = el('img', 'result-img')
     img.src = res.image
-    img.alt = 'Result'
+    img.alt = cfg.title ? cfg.title + ' result' : 'Result'
     wrap.appendChild(img)
     if (String(res.image).startsWith('data:')) {
       const a = el('a', 'btn tiny', i18n.download)

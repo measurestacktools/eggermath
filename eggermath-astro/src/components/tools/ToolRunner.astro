@@ -15,11 +15,15 @@ const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { valu
           <textarea name={inp.k} rows="6" placeholder={inp.ph || ''}></textarea>
         </label>
       ) : inp.t === 'files' ? (
-        <label class="drop">
-          <input type="file" name={inp.k} accept={inp.accept} multiple={inp.multiple} />
-          <span class="drop-icon">⬆</span>
-          <span class="drop-text" data-empty={inp.label}>{inp.label}</span>
-        </label>
+        <div class="drop-wrap">
+          <label class="drop" data-drop>
+            <input type="file" name={inp.k} accept={inp.accept} multiple={inp.multiple} />
+            <span class="drop-icon">⬆</span>
+            <span class="drop-text" data-empty={inp.label}>{inp.label}</span>
+            <span class="drop-hint">Click to browse or drag &amp; drop</span>
+          </label>
+          <div class="file-chips" data-chips></div>
+        </div>
       ) : inp.t === 'select' ? (
         <label class="field">
           <span>{inp.label}</span>
@@ -68,7 +72,7 @@ const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { valu
 </form>
 <div id="tool-status" class="status" hidden></div>
 <div id="tool-result" class="result" hidden></div>
-<script type="application/json" id="tool-config" set:html={JSON.stringify({ slug: tool.slug, engine: tool.engine })}></script>
+<script type="application/json" id="tool-config" set:html={JSON.stringify({ slug: tool.slug, engine: tool.engine, title: tool.title })}></script>
 <script>
   import '../../scripts/tools/runner.js'
 </script>
