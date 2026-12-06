@@ -1,6 +1,6 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro'
-import { TOOLS, TOOL_CATEGORIES, toolsByCategory } from '../../data/tools.js'
+import { TOOLS, TOOL_CATEGORIES, toolsByCategory, categoryById } from '../../data/tools.js'
 import { toolT } from '../../data/tools-i18n.js'
 import { SITE } from '../../data/games.js'
 
@@ -45,8 +45,18 @@ const href = (slug: string) => `${toolsHome}/${slug}`
     <div class="search">
       <span class="ic">⌕</span>
       <input id="tool-search" type="search" placeholder={ui.search} aria-label={ui.search} />
+      <kbd>/</kbd>
     </div>
   </section>
+
+  <div class="cat-tiles">
+    {TOOL_CATEGORIES.map(c => (
+      <a class="cat-tile" href={`#${c.id}`}>
+        <span class="tile-ic">{c.icon}</span>
+        <span><span class="tile-name">{c.name}</span><span class="tile-count">{toolsByCategory(c.id).length} tools</span></span>
+      </a>
+    ))}
+  </div>
 
   <p class="intro">EggerMath Tools is a free collection of 100 browser-based utilities for PDF files, images, text, code, calculators, generators, colors and SEO. Each tool runs locally in your browser with JavaScript, so files are processed on your device instead of being uploaded to a server. No account is needed, there are no limits, and every tool works on desktop and mobile.</p>
 
@@ -58,7 +68,7 @@ const href = (slug: string) => `${toolsHome}/${slug}`
     <div class="grid">
       {TOOLS.filter(t => t.tier === 1).slice(0, 12).map(t => (
         <a class="tool-card" href={href(t.slug)}>
-          <h3>{t.title}</h3>
+          <h3><span class="ico">{categoryById(t.cat)?.icon}</span>{t.title}</h3>
           <p>{t.desc}</p>
         </a>
       ))}
@@ -75,7 +85,7 @@ const href = (slug: string) => `${toolsHome}/${slug}`
       <div class="grid">
         {toolsByCategory(cat.id).map(t => (
           <a class="tool-card" href={href(t.slug)} data-name={`${t.title} ${t.desc} ${cat.name}`}>
-            <h3>{t.title}</h3>
+            <h3><span class="ico">{cat.icon}</span>{t.title}</h3>
             <p>{t.desc}</p>
           </a>
         ))}
@@ -103,6 +113,12 @@ const href = (slug: string) => `${toolsHome}/${slug}`
         })
         sec.style.display = shown ? '' : 'none'
       })
+    })
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+        e.preventDefault()
+        input?.focus()
+      }
     })
   </script>
 </ToolLayout>

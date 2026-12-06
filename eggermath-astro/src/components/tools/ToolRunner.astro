@@ -6,7 +6,8 @@ interface Props {
 const { tool, ui } = Astro.props
 const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { value: o, label: o }
 ---
-<form id="tool-form" class="panel" autocomplete="off">
+<div class="workspace">
+  <form id="tool-form" class="panel" autocomplete="off">
   <div class="fields">
     {tool.inputs.map((inp: any) => (
       inp.t === 'textarea' ? (
@@ -66,12 +67,21 @@ const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { valu
     ))}
   </div>
   <div class="actions">
-    <button type="submit" class="btn primary">{ui.run}</button>
+    <button type="submit" class="btn primary">▶ {ui.run}</button>
     <button type="reset" class="btn ghost">{ui.reset}</button>
   </div>
-</form>
-<div id="tool-status" class="status" hidden></div>
-<div id="tool-result" class="result" hidden></div>
+  <p class="kbd-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</p>
+  </form>
+  <section class="result-panel" aria-live="polite">
+    <div id="tool-status" class="status" hidden></div>
+    <div id="tool-empty" class="empty">
+      <span class="big">⚡</span>
+      <b>Results appear here</b>
+      <span>Fill in the form and press {ui.run}. Everything is processed locally in your browser.</span>
+    </div>
+    <div id="tool-result" class="result" hidden></div>
+  </section>
+</div>
 <script type="application/json" id="tool-config" set:html={JSON.stringify({ slug: tool.slug, engine: tool.engine, title: tool.title, cat: tool.cat })}></script>
 <script>
   import '../../scripts/tools/runner.js'
