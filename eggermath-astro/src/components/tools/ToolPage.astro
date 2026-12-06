@@ -1,22 +1,27 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro'
 import ToolRunner from './ToolRunner.astro'
-import { categoryById, toolsByCategory } from '../../data/tools.js'
+import { categoryById, toolsByCategory, TOOL_CATEGORIES } from '../../data/tools.js'
 import { toolT } from '../../data/tools-i18n.js'
+import { toolContentI18n, toolIntroI18n } from '../../data/tools-content-i18n.js'
 import { SITE } from '../../data/games.js'
 
 interface Props { tool: any; lang?: string }
 const { tool, lang = 'en' } = Astro.props
 const ui = toolT(lang)
 const cat = categoryById(tool.cat)
+const tr = lang !== 'en' ? toolContentI18n[tool.slug]?.[lang] : null
+const titleText = tr?.title || tool.title
+const descText = tr?.desc || tool.desc
+const introTpl = toolIntroI18n[lang]
 const PUBLISHED = '2026-12-06'
 const network = !!tool.network
 const home = lang === 'en' ? '' : `/${lang}`
 const toolsHome = `${home}/tools`
 const canonical = `${SITE.url}${toolsHome}/${tool.slug}`
 const suffix = cat.id === 'pdf' ? 'PDF Tool' : cat.id === 'image' ? 'Image Tool' : cat.id === 'dev' ? 'Developer Tool' : cat.id === 'calc' ? 'Calculator' : cat.id === 'gen' ? 'Generator' : cat.id === 'color' ? 'Color Tool' : cat.id === 'web' ? 'Web Tool' : 'Text Tool'
-const title = `${tool.title} Online - Free ${suffix} | EggerMath`
-const description = `${tool.desc} Free, private and no sign-up.`
+const title = `${titleText} Online - Free ${suffix} | EggerMath`
+const description = `${descText} Free, private and no sign-up.`
 const fileInput = tool.inputs.find((i: any) => i.t === 'files')
 
 const acceptLabel = (accept: string) => {
@@ -106,8 +111,8 @@ const href = (slug: string) => `${toolsHome}/${slug}`
     <a href={`${toolsHome}#${cat.id}`}>{cat.name}</a> <span>›</span>
     <span>{tool.title}</span>
   </nav>
-  <h1 class="page-h1">{tool.title}</h1>
-  <p class="lead">{tool.title} is a free online {cat.name.toLowerCase()} tool. {tool.desc} {network ? 'It runs in your browser and uses a public API for live data.' : 'It runs entirely in your browser: no uploads, no sign-up.'}</p>
+  <h1 class="page-h1">{titleText}</h1>
+  <p class="lead">{introTpl ? introTpl.replace('{title}', titleText) : ''}{lang === 'en' ? ` ${titleText} is a free online ${cat.name.toLowerCase()} tool.` : ''} {descText} {network ? 'It runs in your browser and uses a public API for live data.' : (lang === 'en' ? 'It runs entirely in your browser: no uploads, no sign-up.' : '')}</p>
   <p class="byline">Reviewed by <a href="/pages/about">EggerMath Team</a> · Published <time datetime={PUBLISHED}>{PUBLISHED}</time> · <a href="/pages/contact">Contact</a></p>
   <div class="badges">
     <span class="pill">✓ {ui.free}</span>
@@ -153,6 +158,9 @@ const href = (slug: string) => `${toolsHome}/${slug}`
     <div class="related">
       {related.map((r: any) => <a href={href(r.slug)}>{r.title} online</a>)}
       <a href={`${toolsHome}#${cat.id}`}>All {cat.name} tools →</a>
+      {TOOL_CATEGORIES.filter(c => c.id !== cat.id).slice(0, 4).map(c => (
+        <a href={`${toolsHome}#${c.id}`}>{c.name} tools</a>
+      ))}
     </div>
   </section>
 </ToolLayout>

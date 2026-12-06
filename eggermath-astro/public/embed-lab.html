@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>embed lab</title>
+<style>
+  body { margin: 0; font: 12px/1.5 ui-monospace, monospace; background: #0b0d12; color: #cbd5e1; }
+  header { padding: 10px 14px; border-bottom: 1px solid #1f2430; display: flex; gap: 12px; align-items: center; }
+  header b { color: #f59e0b; }
+  #log { max-height: 300px; overflow: auto; padding: 10px 14px; border-bottom: 1px solid #1f2430; white-space: pre-wrap; }
+  iframe { width: 100%; height: 720px; border: 0; display: block; background: #fff; }
+</style>
+</head>
+<body>
+<header><b>PARENT PAGE</b> eggermath.com origin — logging every postMessage the chat sends</header>
+<div id="log">waiting for messages…</div>
+<iframe id="app" src="https://806157af919d2a58cd518cbdd7bc762d.perchance.org/eggermath-chat" allow="clipboard-write"></iframe>
+<script>
+window.LOG = [];
+function render() {
+  document.getElementById('log').textContent = window.LOG.map(function (x) { return JSON.stringify(x); }).join('\n');
+}
+window.addEventListener('message', function (e) {
+  var d = e.data || {};
+  var entry = {
+    origin: e.origin,
+    type: (d.data && d.data.type) || d.type || null,
+    id: d._id || null,
+    threadId: d.threadId || null,
+    keys: Object.keys(d),
+    dataKeys: d.data ? Object.keys(d.data) : null,
+    optKeys: d.data && d.data.options ? Object.keys(d.data.options) : null,
+  };
+  window.LOG.push(entry);
+  render();
+  if (d._id && e.source) {
+    e.source.postMessage({ _id: d._id, success: false, result: 'PROBE: parent reached' }, '*');
+  }
+});
+</script>
+</body>
+</html>
