@@ -3,6 +3,8 @@ import { join } from 'path';
 import { fantasyCompetitors } from './src/data/fantasy-competitors.js';
 import { roleplayCompetitors } from './src/data/roleplay-competitors.js';
 import { html5Games, html5Categories } from './src/data/html5-games.js';
+import { TOOLS } from './src/data/tools.js';
+import { TOOL_LOCALES } from './src/data/tools-i18n.js';
 
 const SITE = 'https://www.eggermath.com';
 const TODAY = new Date().toISOString().split('T')[0];
@@ -371,6 +373,28 @@ if (html5Urls.length > 0) {
   writeFileSync(join(DIST, 'sitemap-html5.xml'), sitemapXml(html5Urls));
   allSitemaps.push({ loc: `${SITE}/sitemap-html5.xml`, lastmod: TODAY });
   totalUrls += html5Urls.length;
+}
+
+// ============================================================
+// 5e. TOOLS (/tools) — 100 tools, 19 locales
+// ============================================================
+let toolUrls = [];
+try {
+  toolUrls.push(urlEntry(`${SITE}/tools`, { priority: '0.9', changefreq: 'weekly', images: [OG_IMAGE] }));
+  TOOLS.forEach(t => {
+    toolUrls.push(urlEntry(`${SITE}/tools/${t.slug}`, { priority: '0.8', changefreq: 'monthly' }));
+  });
+  TOOL_LOCALES.forEach(l => {
+    toolUrls.push(urlEntry(`${SITE}/${l}/tools`, { priority: '0.6', changefreq: 'monthly' }));
+    TOOLS.forEach(t => {
+      toolUrls.push(urlEntry(`${SITE}/${l}/tools/${t.slug}`, { priority: '0.5', changefreq: 'monthly' }));
+    });
+  });
+} catch (e) { console.log('tools sitemap skipped:', e.message); }
+if (toolUrls.length > 0) {
+  writeFileSync(join(DIST, 'sitemap-tools.xml'), sitemapXml(toolUrls));
+  allSitemaps.push({ loc: `${SITE}/sitemap-tools.xml`, lastmod: TODAY });
+  totalUrls += toolUrls.length;
 }
 
 // ============================================================

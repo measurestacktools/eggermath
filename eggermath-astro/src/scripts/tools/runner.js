@@ -1,0 +1,166 @@
+// Client-side tool runner. Loads engines lazily and renders results.
+import { ENGINES } from './engines/index.js'
+
+const CDN = {
+  pdflib: 'https://esm.sh/pdf-lib',
+  'pdflib-enc': 'https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib/+esm',
+  pdfjs: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs',
+  marked: 'https://esm.sh/marked',
+  qrcode: 'https://esm.sh/qrcode',
+  barcode: 'https://esm.sh/jsbarcode',
+  yaml: 'https://esm.sh/js-yaml',
+  sql: 'https://esm.sh/sql-formatter',
+  cronstrue: 'https://cdn.jsdelivr.net/npm/cronstrue/+esm',
+  sucrase: 'https://esm.sh/sucrase',
+  heic: 'https://esm.sh/heic2any',
+  tesseract: 'https://esm.sh/tesseract.js',
+  mammoth: 'https://esm.sh/mammoth',
+  jspdf: 'https://cdn.jsdelivr.net/npm/jspdf/+esm',
+  html2canvas: 'https://cdn.jsdelivr.net/npm/html2canvas/+esm',
+}
+
+const cache = new Map()
+const dynImport = new Function('u', 'return import(u)')
+const lib = async (name) => {
+  if (!CDN[name]) throw new Error('Unknown library: ' + name)
+  if (!cache.has(name)) cache.set(name, dynImport(CDN[name]))
+  return cache.get(name)
+}
+
+const cfgEl = document.getElementById('tool-config')
+const cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {}
+const form = document.getElementById('tool-form')
+const statusEl = document.getElementById('tool-status')
+const resultEl = document.getElementById('tool-result')
+
+const t = (key, fallback) => document.documentElement.dataset[`i18n${key}`] || fallback
+const i18n = {
+  copy: t('Copy', 'Copy'),
+  copied: t('Copied', 'Copied'),
+  download: t('Download', 'Download'),
+  error: t('Error', 'Something went wrong'),
+}
+
+function setStatus(msg, kind = 'info') {
+  if (!msg) { statusEl.hidden = true; statusEl.textContent = ''; return }
+  statusEl.hidden = false
+  statusEl.className = 'status ' + kind
+  statusEl.textContent = msg
+}
+
+form?.querySelectorAll('input[type=range]').forEach(r => {
+  const out = r.parentElement.querySelector('output')
+  const upd = () => { if (out) out.textContent = r.value }
+  r.addEventListener('input', upd)
+  upd()
+})
+
+form?.querySelectorAll('input[type=file]').forEach(f => {
+  f.addEventListener('change', () => {
+    const label = f.parentElement.querySelector('.drop-text')
+    if (!label) return
+    const names = [...f.files].map(x => x.name)
+    label.textContent = names.length ? names.join(', ') : label.dataset.empty || label.textContent
+  })
+})
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent
+    btn.textContent = i18n.copied
+    setTimeout(() => { btn.textContent = old }, 1500)
+  })
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag)
+  if (cls) n.className = cls
+  if (text != null) n.textContent = text
+  return n
+}
+
+function renderResult(res) {
+  resultEl.innerHTML = ''
+  resultEl.hidden = false
+  if (res.note) resultEl.appendChild(el('p', 'result-note', res.note))
+  if (res.text) {
+    const wrap = el('div', 'result-block')
+    const head = el('div', 'result-head')
+    head.appendChild(el('span', 'result-label', 'Text'))
+    const btn = el('button', 'btn tiny', i18n.copy)
+    btn.type = 'button'
+    btn.addEventListener('click', () => copyText(res.text, btn))
+    head.appendChild(btn)
+    wrap.appendChild(head)
+    const pre = el('pre', 'result-pre', res.text)
+    wrap.appendChild(pre)
+    resultEl.appendChild(wrap)
+  }
+  if (res.html) {
+    const wrap = el('div', 'result-block')
+    const box = el('div', 'result-html')
+    box.innerHTML = String(res.html).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, '')
+    wrap.appendChild(box)
+    resultEl.appendChild(wrap)
+  }
+  if (res.image) {
+    const wrap = el('div', 'result-block')
+    const img = el('img', 'result-img')
+    img.src = res.image
+    img.alt = 'Result'
+    wrap.appendChild(img)
+    if (String(res.image).startsWith('data:')) {
+      const a = el('a', 'btn tiny', i18n.download)
+      a.href = res.image
+      a.download = (cfg.slug || 'result') + '.' + (String(res.image).match(/^data:image\/(\w+)/)?.[1] || 'png')
+      wrap.appendChild(a)
+    }
+    resultEl.appendChild(wrap)
+  }
+  if (res.files && res.files.length) {
+    const wrap = el('div', 'result-block')
+    for (const f of res.files) {
+      const url = URL.createObjectURL(f.blob)
+      const a = el('a', 'btn file-btn', `${i18n.download} ${f.name} (${(f.blob.size / 1024).toFixed(0)} KB)`)
+      a.href = url
+      a.download = f.name
+      wrap.appendChild(a)
+    }
+    resultEl.appendChild(wrap)
+  }
+}
+
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const v = {}
+  const files = []
+  form.querySelectorAll('[name]').forEach(inp => {
+    if (inp.type === 'checkbox') v[inp.name] = inp.checked
+    else if (inp.type === 'file') files.push(...inp.files)
+    else v[inp.name] = inp.value
+  })
+  const engine = ENGINES[cfg.engine]
+  if (!engine) { setStatus(i18n.error + ': engine not found', 'error'); return }
+  const submit = form.querySelector('button[type=submit]')
+  submit.disabled = true
+  setStatus('…', 'loading')
+  resultEl.hidden = true
+  try {
+    const res = await engine({ v, files, lib })
+    renderResult(res || {})
+    setStatus('')
+  } catch (err) {
+    setStatus(err && err.message ? err.message : i18n.error, 'error')
+  } finally {
+    submit.disabled = false
+  }
+})
+
+form?.addEventListener('reset', () => {
+  resultEl.hidden = true
+  setStatus('')
+  form.querySelectorAll('input[type=file]').forEach(f => {
+    const label = f.parentElement.querySelector('.drop-text')
+    if (label?.dataset.empty) label.textContent = label.dataset.empty
+  })
+})

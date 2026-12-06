@@ -1,0 +1,10 @@
+---
+import ToolsHub from '../../../components/tools/ToolsHub.astro'
+import { TOOL_LOCALES } from '../../../data/tools-i18n.js'
+
+export function getStaticPaths() {
+  return TOOL_LOCALES.map(lang => ({ params: { lang }, props: { lang } }))
+}
+const { lang } = Astro.props
+---
+<ToolsHub lang={lang} />

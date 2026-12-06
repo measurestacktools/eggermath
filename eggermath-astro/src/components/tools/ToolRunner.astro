@@ -1,0 +1,74 @@
+---
+interface Props {
+  tool: any
+  ui: any
+}
+const { tool, ui } = Astro.props
+const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { value: o, label: o }
+---
+<form id="tool-form" class="panel" autocomplete="off">
+  <div class="fields">
+    {tool.inputs.map((inp: any) => (
+      inp.t === 'textarea' ? (
+        <label class="field">
+          <span>{inp.label}</span>
+          <textarea name={inp.k} rows="6" placeholder={inp.ph || ''}></textarea>
+        </label>
+      ) : inp.t === 'files' ? (
+        <label class="drop">
+          <input type="file" name={inp.k} accept={inp.accept} multiple={inp.multiple} />
+          <span class="drop-icon">⬆</span>
+          <span class="drop-text" data-empty={inp.label}>{inp.label}</span>
+        </label>
+      ) : inp.t === 'select' ? (
+        <label class="field">
+          <span>{inp.label}</span>
+          <select name={inp.k}>
+            {inp.opts.map((o: any) => {
+              const { value, label } = opt(o)
+              return <option value={value} selected={value === inp.def}>{label}</option>
+            })}
+          </select>
+        </label>
+      ) : inp.t === 'checkbox' ? (
+        <label class="check">
+          <input type="checkbox" name={inp.k} checked={inp.def} />
+          <span>{inp.label}</span>
+        </label>
+      ) : inp.t === 'range' ? (
+        <label class="field">
+          <span>{inp.label}</span>
+          <div class="row">
+            <input type="range" name={inp.k} min={inp.min} max={inp.max} step={inp.step} value={inp.def} />
+            <output>{inp.def}</output>
+          </div>
+        </label>
+      ) : inp.t === 'color' ? (
+        <label class="field">
+          <span>{inp.label}</span>
+          <input type="color" name={inp.k} value={inp.def || '#2563eb'} />
+        </label>
+      ) : inp.t === 'number' ? (
+        <label class="field">
+          <span>{inp.label}</span>
+          <input type="number" name={inp.k} value={inp.def ?? ''} min={inp.min} max={inp.max} step={inp.step ?? 1} />
+        </label>
+      ) : (
+        <label class="field">
+          <span>{inp.label}</span>
+          <input type="text" name={inp.k} placeholder={inp.ph || ''} />
+        </label>
+      )
+    ))}
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn primary">{ui.run}</button>
+    <button type="reset" class="btn ghost">{ui.reset}</button>
+  </div>
+</form>
+<div id="tool-status" class="status" hidden></div>
+<div id="tool-result" class="result" hidden></div>
+<script type="application/json" id="tool-config" set:html={JSON.stringify({ slug: tool.slug, engine: tool.engine })}></script>
+<script>
+  import '../../scripts/tools/runner.js'
+</script>

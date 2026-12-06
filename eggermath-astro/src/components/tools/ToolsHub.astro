@@ -1,0 +1,69 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import { TOOLS, TOOL_CATEGORIES, toolsByCategory } from '../../data/tools.js'
+import { TOOL_LOCALES, toolT } from '../../data/tools-i18n.js'
+import { SITE } from '../../data/games.js'
+
+interface Props { lang?: string }
+const { lang = 'en' } = Astro.props
+const ui = toolT(lang)
+const canonical = lang === 'en' ? `${SITE.url}/tools` : `${SITE.url}/${lang}/tools`
+const title = lang === 'en' ? 'Free Online Tools - 100 Browser Tools | EggerMath' : `Free Online Tools (${lang}) | EggerMath`
+const description = '100 free browser tools for PDF, images, text, code, calculators and SEO. Fast, private and mobile-friendly: your files never leave your browser.'
+const alts = [
+  `<link rel="alternate" hreflang="en" href="${SITE.url}/tools" />`,
+  ...TOOL_LOCALES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE.url}/${l}/tools" />`),
+  `<link rel="alternate" hreflang="x-default" href="${SITE.url}/tools" />`,
+].join('\n')
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free Online Tools', url: canonical, description, inLanguage: lang },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: lang === 'en' ? `${SITE.url}/tools/${t.slug}` : `${SITE.url}/${lang}/tools/${t.slug}` })),
+  },
+]
+const href = (slug: string) => lang === 'en' ? `/tools/${slug}` : `/${lang}/tools/${slug}`
+---
+<ToolLayout title={title} description={description} canonical={canonical} hreflangHtml={alts} jsonLd={jsonLd} lang={lang} active="tools">
+  <section class="hero">
+    <h1>Free online <span>tools</span></h1>
+    <p>{ui.free} · {ui.local}. 100 fast tools for PDF, images, text, code, calculators and SEO.</p>
+    <div class="search">
+      <span class="ic">⌕</span>
+      <input id="tool-search" type="search" placeholder={ui.search} aria-label={ui.search} />
+    </div>
+  </section>
+
+  {TOOL_CATEGORIES.map(cat => (
+    <section class="cat" data-cat id={cat.id}>
+      <div class="cat-head">
+        <h2>{cat.icon} {cat.name}</h2>
+        <span>{toolsByCategory(cat.id).length} tools</span>
+      </div>
+      <div class="grid">
+        {toolsByCategory(cat.id).map(t => (
+          <a class="tool-card" href={href(t.slug)} data-name={`${t.title} ${t.desc} ${cat.name}`}>
+            <h3>{t.title}</h3>
+            <p>{t.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <script>
+    const input = document.getElementById('tool-search') as HTMLInputElement | null
+    input?.addEventListener('input', () => {
+      const q = input.value.toLowerCase().trim()
+      document.querySelectorAll<HTMLElement>('[data-cat]').forEach(sec => {
+        let shown = 0
+        sec.querySelectorAll<HTMLElement>('.tool-card').forEach(card => {
+          const hit = !q || (card.dataset.name || '').toLowerCase().includes(q)
+          card.style.display = hit ? '' : 'none'
+          if (hit) shown++
+        })
+        sec.style.display = shown ? '' : 'none'
+      })
+    })
+  </script>
+</ToolLayout>
