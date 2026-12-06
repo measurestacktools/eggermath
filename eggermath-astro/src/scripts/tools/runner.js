@@ -42,6 +42,7 @@ const cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {}
 const form = document.getElementById('tool-form')
 const statusEl = document.getElementById('tool-status')
 const resultEl = document.getElementById('tool-result')
+const emptyEl = document.getElementById('tool-empty')
 
 const t = (key, fallback) => document.documentElement.dataset[`i18n${key}`] || fallback
 const i18n = {
@@ -133,6 +134,7 @@ function el(tag, cls, text) {
 function renderResult(res) {
   resultEl.innerHTML = ''
   resultEl.hidden = false
+  if (emptyEl) emptyEl.hidden = true
   if (res.note) resultEl.appendChild(el('p', 'result-note', res.note))
   if (res.text) {
     const wrap = el('div', 'result-block')
@@ -213,6 +215,7 @@ form?.addEventListener('submit', async (e) => {
 
 form?.addEventListener('reset', () => {
   resultEl.hidden = true
+  if (emptyEl) emptyEl.hidden = false
   setStatus('')
   form.querySelectorAll('input[type=file]').forEach(f => {
     const label = f.parentElement.querySelector('.drop-text')

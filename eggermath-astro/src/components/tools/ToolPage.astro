@@ -112,19 +112,22 @@ const href = (slug: string) => `${toolsHome}/${slug}`
 const kw = toolKeywords(tool.slug)
 ---
 <ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} lang={lang} noIndex={lang !== 'en'} active="tools" keywords={kw.slice(0, 15)}>
-  <nav class="crumbs">
-    <a href={toolsHome}>Tools</a> <span>›</span>
-    <a href={`${toolsHome}#${cat.id}`}>{cat.name}</a> <span>›</span>
-    <span>{tool.title}</span>
-  </nav>
-  <h1 class="page-h1">{titleText}</h1>
-  <p class="lead">{introTpl ? introTpl.replace('{title}', titleText) : ''}{lang === 'en' ? ` ${titleText} is a free online ${cat.name.toLowerCase()} tool.` : ''} {descText} {network ? 'It runs in your browser and uses a public API for live data.' : (lang === 'en' ? 'It runs entirely in your browser: no uploads, no sign-up.' : '')}</p>
-  <p class="byline">Reviewed by <a href="/pages/about">EggerMath Team</a> · Published <time datetime={PUBLISHED}>{PUBLISHED}</time> · <a href="/pages/contact">Contact</a></p>
-  <div class="badges">
-    <span class="pill">✓ {ui.free}</span>
-    {!network && <span class="pill">🔒 {ui.local}</span>}
+  <div class="tool-head">
+    <nav class="crumbs">
+      <a href={toolsHome}>Tools</a> <span>›</span>
+      <a href={`${toolsHome}#${cat.id}`}>{cat.name}</a> <span>›</span>
+      <span>{tool.title}</span>
+    </nav>
+    <h1 class="page-h1">{titleText}</h1>
+    <p class="lead">{introTpl ? introTpl.replace('{title}', titleText) : ''}{lang === 'en' ? ` ${titleText} is a free online ${cat.name.toLowerCase()} tool.` : ''} {descText} {network ? 'It runs in your browser and uses a public API for live data.' : (lang === 'en' ? 'It runs entirely in your browser: no uploads, no sign-up.' : '')}</p>
+    <p class="byline">Reviewed by <a href="/pages/about">EggerMath Team</a> · Published <time datetime={PUBLISHED}>{PUBLISHED}</time> · <a href="/pages/contact">Contact</a></p>
+    <div class="badges">
+      <span class="pill">✓ {ui.free}</span>
+      {!network && <span class="pill">🔒 {ui.local}</span>}
+    </div>
   </div>
 
+  <div class="tool-body">
   <ToolRunner tool={tool} ui={ui} />
 
   <section class="prose">
@@ -178,4 +181,5 @@ const kw = toolKeywords(tool.slug)
       </>
     )}
   </section>
+  </div>
 </ToolLayout>
