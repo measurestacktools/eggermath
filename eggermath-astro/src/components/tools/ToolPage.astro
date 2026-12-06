@@ -65,18 +65,22 @@ if (hasText) steps.push('Paste or type your content into the input field.')
 if (tool.inputs.length > (hasFiles || hasText ? 1 : 0)) steps.push('Adjust the options to match what you need.')
 steps.push(`Press "${tool.action}" and copy or download the result.`)
 
+const APP_CAT = { pdf: 'BusinessApplication', image: 'MultimediaApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', calc: 'UtilitiesApplication', gen: 'UtilitiesApplication', color: 'DesignApplication', web: 'UtilitiesApplication' }
+
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'WebApplication',
+    '@id': `${canonical}#webapp`,
     name: tool.title, url: canonical, description,
-    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en',
+    applicationCategory: APP_CAT[cat.id] || 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en',
     isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
     browserRequirements: 'Requires JavaScript',
     datePublished: PUBLISHED, dateModified: PUBLISHED,
+    mainEntityOfPage: canonical,
     author: { '@type': 'Organization', name: 'EggerMath Team', url: `${SITE.url}/pages/about` },
     publisher: {
-      '@type': 'Organization', name: 'EggerMath', url: SITE.url,
+      '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: 'EggerMath', url: SITE.url,
       logo: { '@type': 'ImageObject', url: `${SITE.url}/apple-touch-icon.png` },
     },
     featureList: ['Runs in the browser', 'No sign-up', 'Works on mobile'],

@@ -22,6 +22,8 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free Online Tools', url: canonical, description, inLanguage: 'en', isPartOf: { '@id': 'https://www.eggermath.com/#website' }, publisher: { '@id': 'https://www.eggermath.com/#organization' }, dateModified: '2026-12-06' },
   {
     '@context': 'https://schema.org', '@type': 'ItemList',
+    numberOfItems: TOOLS.length,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
     itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${SITE.url}${toolsHome}/${t.slug}` })),
   },
   {
