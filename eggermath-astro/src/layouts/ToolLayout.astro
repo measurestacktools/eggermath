@@ -222,6 +222,12 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     .ad { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 40px auto 26px; padding: 10px 0; max-width: 340px; }
     .ad-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
     .ad-unit { width: 300px; height: 250px; max-width: 100%; overflow: hidden; text-align: center; }
+    .ad-gate { position: fixed; inset: 0; background: rgba(15,23,42,.45); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .ad-gate-card { background: #fff; border-radius: 18px; padding: 26px 28px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(15,23,42,.25); }
+    .ad-gate-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
+    .ad-gate-card h4 { margin: 8px 0 6px; font-size: 20px; color: var(--ink); }
+    .ad-gate-card p { color: var(--muted); margin: 0 0 18px; }
+    .ad-gate-card .btn { width: 100%; justify-content: center; }
     .foot { border-top: 1px solid var(--line); margin-top: 50px; padding: 26px 0 34px; color: var(--muted); font-size: 13px; }
     .foot-in { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
     .foot a { color: var(--muted); }
@@ -285,6 +291,22 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
       .sw-row { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
+  <script is:inline>
+    // Adsterra popunder on /tools: max once every 5 minutes per browser.
+    (function () {
+      try {
+        var KEY = 'eggermath_tools_ad_last';
+        var COOLDOWN = 5 * 60 * 1000;
+        var last = parseInt(localStorage.getItem(KEY) || '0', 10);
+        if (Date.now() - last < COOLDOWN) return;
+        localStorage.setItem(KEY, String(Date.now()));
+        var s = document.createElement('script');
+        s.setAttribute('data-cfasync', 'false');
+        s.src = 'https://abscloud.org/1/dd92d48c307734ce48cd16bdaef2fa02';
+        document.head.appendChild(s);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="top">

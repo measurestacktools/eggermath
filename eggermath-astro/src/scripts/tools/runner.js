@@ -131,6 +131,46 @@ function el(tag, cls, text) {
   return n
 }
 
+// Ad gate shown before a download starts. The Adsterra popunder fires on the
+// same click, so the user goes through the redirect ad before getting the file.
+function adGate(onGo) {
+  const overlay = el('div', 'ad-gate')
+  overlay.innerHTML = `<div class="ad-gate-card" role="dialog" aria-modal="true" aria-label="Preparing download">
+    <span class="ad-gate-label">Advertisement</span>
+    <h4>Your file is ready</h4>
+    <p>Preparing your download… <b data-sec>3</b>s</p>
+    <button type="button" class="btn primary" data-go disabled>Continue</button>
+  </div>`
+  document.body.appendChild(overlay)
+  let s = 3
+  const sec = overlay.querySelector('[data-sec]')
+  const go = overlay.querySelector('[data-go]')
+  const timer = setInterval(() => {
+    s--
+    if (sec) sec.textContent = String(s)
+    if (s <= 0) {
+      clearInterval(timer)
+      go.disabled = false
+      go.textContent = 'Download now'
+      go.addEventListener('click', () => { overlay.remove(); onGo() }, { once: true })
+    }
+  }, 1000)
+}
+
+function gateAnchor(anchor, url, name) {
+  anchor.addEventListener('click', (e) => {
+    e.preventDefault()
+    adGate(() => {
+      const tmp = document.createElement('a')
+      tmp.href = url
+      tmp.download = name
+      document.body.appendChild(tmp)
+      tmp.click()
+      tmp.remove()
+    })
+  })
+}
+
 function renderResult(res) {
   resultEl.innerHTML = ''
   resultEl.hidden = false
@@ -163,9 +203,11 @@ function renderResult(res) {
     img.alt = cfg.title ? cfg.title + ' result' : 'Result'
     wrap.appendChild(img)
     if (String(res.image).startsWith('data:')) {
+      const name = (cfg.slug || 'result') + '.' + (String(res.image).match(/^data:image\/(\w+)/)?.[1] || 'png')
       const a = el('a', 'btn tiny', i18n.download)
       a.href = res.image
-      a.download = (cfg.slug || 'result') + '.' + (String(res.image).match(/^data:image\/(\w+)/)?.[1] || 'png')
+      a.download = name
+      gateAnchor(a, res.image, name)
       wrap.appendChild(a)
     }
     resultEl.appendChild(wrap)
@@ -177,6 +219,7 @@ function renderResult(res) {
       const a = el('a', 'btn file-btn', `${i18n.download} ${f.name} (${(f.blob.size / 1024).toFixed(0)} KB)`)
       a.href = url
       a.download = f.name
+      gateAnchor(a, url, f.name)
       wrap.appendChild(a)
     }
     resultEl.appendChild(wrap)
