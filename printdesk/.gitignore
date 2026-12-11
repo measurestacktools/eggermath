@@ -1,0 +1,10 @@
+node_modules/
+*.tsbuildinfo
+# The repo-root .gitignore ignores these names for the legacy site;
+# PrintDesk needs them tracked.
+!index.html
+!package.json
+!package-lock.json
+!sw.js
+!*.html
+!*.png
