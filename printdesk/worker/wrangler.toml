@@ -1,0 +1,27 @@
+name = "printdesk-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# --- Storage bindings (create these before deploying) ---
+# wrangler r2 bucket create printdesk-files
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "printdesk-files"
+
+# wrangler d1 create printdesk-db  -> then paste the database_id below
+[[d1_databases]]
+binding = "DB"
+database_name = "printdesk-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Automatic expiry cleanup: runs every 10 minutes
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+# Public base URL of the frontend app (the customer upload page)
+APP_BASE_URL = "https://printdesk.eggermath.com"
+
+# Secrets (set with `wrangler secret put <NAME>`, never commit values):
+# JWT_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
