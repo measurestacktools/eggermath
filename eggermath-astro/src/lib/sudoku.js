@@ -12,6 +12,9 @@ export const DIFFICULTIES = {
   easy: { label: 'Easy', givens: 42, minGivens: 36 },
   medium: { label: 'Medium', givens: 34, minGivens: 30 },
   hard: { label: 'Hard', givens: 27, minGivens: 24 },
+  expert: { label: 'Expert', givens: 24, minGivens: 22 },
+  master: { label: 'Master', givens: 22, minGivens: 20 },
+  extreme: { label: 'Extreme', givens: 20, minGivens: 17 },
 };
 
 const ALL_DIGITS = 0x3fe; // bits 1..9

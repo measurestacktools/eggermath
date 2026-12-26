@@ -9,7 +9,8 @@ import {
   isSolved,
 } from '../lib/sudoku.js';
 
-const STORAGE_KEY = 'eggermath.sudoku.v1';
+const STORAGE_KEY = 'eggermath.sudoku.v2';
+const MAX_MISTAKES = 3;
 
 const els = {
   board: document.getElementById('sk-board'),
@@ -19,8 +20,15 @@ const els = {
   hints: document.getElementById('sk-hints'),
   notes: document.getElementById('sk-notes'),
   erase: document.getElementById('sk-erase'),
+  undo: document.getElementById('sk-undo'),
+  restart: document.getElementById('sk-restart'),
+  pause: document.getElementById('sk-pause'),
   hint: document.getElementById('sk-hint'),
   newGame: document.getElementById('sk-new'),
+  gameOver: document.getElementById('sk-game-over'),
+  gameOverAgain: document.getElementById('sk-gameover-again'),
+  pauseOverlay: document.getElementById('sk-paused'),
+  resume: document.getElementById('sk-resume'),
   difficulty: document.getElementById('sk-difficulty'),
   status: document.getElementById('sk-status'),
   win: document.getElementById('sk-win'),
@@ -41,6 +49,9 @@ const state = {
   hints: 3,
   elapsed: 0,
   solved: false,
+  paused: false,
+  gameOver: false,
+  history: [],
 };
 
 let cells = [];
@@ -82,6 +93,18 @@ function buildBoard() {
     cells.push(cell);
   }
   els.board.appendChild(frag);
+}
+
+function snapshot(pos) {
+  state.history.push({
+    pos,
+    value: state.values[pos],
+    notes: state.notes[pos],
+    mistakes: state.mistakes,
+    hints: state.hints,
+    hinted: cells[pos]?.dataset.hinted || '0',
+  });
+  if (state.history.length > 80) state.history.shift();
 }
 
 function render() {
@@ -134,21 +157,33 @@ function render() {
     cell.setAttribute('aria-readonly', given ? 'true' : 'false');
   }
 
-  els.mistakes.textContent = String(state.mistakes);
+  els.mistakes.textContent = `${state.mistakes}/${MAX_MISTAKES}`;
   els.hints.textContent = String(state.hints);
+  const hintsBadge = document.getElementById('sk-hints-badge');
+  if (hintsBadge) hintsBadge.textContent = String(state.hints);
   els.time.textContent = formatTime(state.elapsed);
-  els.notes.textContent = state.notesMode ? 'Notes: on' : 'Notes: off';
-  els.notes.setAttribute('aria-pressed', state.notesMode ? 'true' : 'false');
-  els.hint.disabled = state.hints <= 0 || state.solved;
+  if (els.pause) {
+    els.pause.textContent = state.paused ? '▶' : '⏸';
+    els.pause.setAttribute('aria-label', state.paused ? 'Resume timer' : 'Pause timer');
+  }
+  if (els.notes) {
+    els.notes.classList.toggle('is-active', state.notesMode);
+    els.notes.setAttribute('aria-pressed', state.notesMode ? 'true' : 'false');
+    const badge = els.notes.querySelector('.sk-notes-state');
+    if (badge) badge.textContent = state.notesMode ? 'ON' : 'OFF';
+  }
+  els.hint.disabled = state.hints <= 0 || state.solved || state.paused || state.gameOver;
 
   for (const btn of els.pad.querySelectorAll('button[data-digit]')) {
     const digit = Number(btn.dataset.digit);
     btn.classList.toggle('is-done', countDigit(digit) >= 9);
-    btn.disabled = state.solved;
+    btn.disabled = state.solved || state.paused || state.gameOver;
   }
 
-  els.erase.disabled = state.solved;
-  els.notes.disabled = state.solved;
+  els.erase.disabled = state.solved || state.paused || state.gameOver;
+  if (els.notes) els.notes.disabled = state.solved || state.paused || state.gameOver;
+  if (els.undo) els.undo.disabled = state.solved || state.paused || state.gameOver || state.history.length === 0;
+  if (els.restart) els.restart.disabled = state.solved || state.paused || state.gameOver;
 }
 
 function describeCell(row, col, value, given) {
@@ -184,9 +219,14 @@ function newGame(difficulty = state.difficulty) {
     state.hints = 3;
     state.elapsed = 0;
     state.solved = false;
+    state.paused = false;
+    state.gameOver = false;
+    state.history = [];
 
     for (const cell of cells) cell.dataset.hinted = '0';
     els.win.hidden = true;
+    if (els.gameOver) els.gameOver.hidden = true;
+    if (els.pauseOverlay) els.pauseOverlay.hidden = true;
     els.difficulty.value = difficulty;
     els.status.textContent = `${DIFFICULTIES[difficulty].label} puzzle ready. Select a cell, then tap a number.`;
     render();
@@ -212,11 +252,12 @@ function select(pos, { focus = false } = {}) {
 
 function place(digit) {
   const pos = state.selected;
-  if (pos === null || state.solved) return;
+  if (pos === null || state.solved || state.paused || state.gameOver) return;
   if (state.puzzle[pos] !== 0) return;
 
   if (state.notesMode) {
     if (state.values[pos] !== 0) return;
+    snapshot(pos);
     state.notes[pos] ^= 1 << digit;
     render();
     save();
@@ -225,6 +266,7 @@ function place(digit) {
 
   if (state.values[pos] === digit) {
     // Tapping the same number clears it, like most mobile sudoku apps.
+    snapshot(pos);
     state.values[pos] = 0;
     state.notes[pos] = 0;
     render();
@@ -232,13 +274,20 @@ function place(digit) {
     return;
   }
 
+  snapshot(pos);
   state.values[pos] = digit;
   state.notes[pos] = 0;
   cells[pos].dataset.hinted = '0';
 
   if (digit !== state.solution[pos]) {
     state.mistakes++;
-    els.status.textContent = 'That number conflicts with the puzzle. Mistakes are counted, not punished — take your time.';
+    if (state.mistakes >= MAX_MISTAKES) {
+      render();
+      save();
+      endGame();
+      return;
+    }
+    els.status.textContent = `That number conflicts with the puzzle. ${MAX_MISTAKES - state.mistakes} mistake${MAX_MISTAKES - state.mistakes === 1 ? '' : 's'} left before game over.`;
   } else {
     els.status.textContent = 'Nice. Keep going.';
   }
@@ -248,9 +297,58 @@ function place(digit) {
   checkSolved();
 }
 
+function endGame() {
+  state.gameOver = true;
+  stopTimer();
+  if (els.gameOver) els.gameOver.hidden = false;
+  els.status.textContent = `Game over — ${MAX_MISTAKES} mistakes. Start a new puzzle to try again.`;
+  render();
+  save();
+  els.gameOver?.focus?.();
+}
+
+function undo() {
+  if (state.solved || state.paused || state.gameOver || !state.history.length) return;
+  const last = state.history.pop();
+  state.values[last.pos] = last.value;
+  state.notes[last.pos] = last.notes;
+  state.mistakes = last.mistakes;
+  state.hints = last.hints;
+  cells[last.pos].dataset.hinted = last.hinted;
+  state.selected = last.pos;
+  els.status.textContent = 'Move undone.';
+  render();
+  save();
+}
+
+function restart() {
+  if (state.solved || state.paused || state.gameOver) return;
+  snapshot(0);
+  state.values = state.puzzle.slice();
+  state.notes = new Array(81).fill(0);
+  state.mistakes = 0;
+  state.hints = 3;
+  state.elapsed = 0;
+  state.history = [];
+  for (const cell of cells) cell.dataset.hinted = '0';
+  els.status.textContent = 'Puzzle restarted. Same puzzle, fresh start.';
+  render();
+  save();
+}
+
+function setPaused(paused) {
+  if (state.solved || state.gameOver) return;
+  state.paused = paused;
+  if (els.pauseOverlay) els.pauseOverlay.hidden = !paused;
+  els.status.textContent = paused ? 'Paused. Your timer and board are hidden.' : 'Resumed. Select a cell, then tap a number.';
+  render();
+  save();
+}
+
 function erase() {
   const pos = state.selected;
-  if (pos === null || state.solved || state.puzzle[pos] !== 0) return;
+  if (pos === null || state.solved || state.paused || state.gameOver || state.puzzle[pos] !== 0) return;
+  snapshot(pos);
   state.values[pos] = 0;
   state.notes[pos] = 0;
   cells[pos].dataset.hinted = '0';
@@ -259,7 +357,7 @@ function erase() {
 }
 
 function hint() {
-  if (state.solved || state.hints <= 0) return;
+  if (state.solved || state.paused || state.gameOver || state.hints <= 0) return;
   let pos = state.selected;
   if (pos === null || state.puzzle[pos] !== 0 || state.values[pos] !== 0) {
     pos = -1;
@@ -272,6 +370,7 @@ function hint() {
   }
   if (pos < 0) return;
 
+  snapshot(pos);
   state.values[pos] = state.solution[pos];
   state.notes[pos] = 0;
   state.hints--;
@@ -303,7 +402,7 @@ function checkSolved() {
 function startTimer() {
   if (timerId) return;
   timerId = setInterval(() => {
-    if (document.hidden || state.solved) return;
+    if (document.hidden || state.solved || state.paused || state.gameOver) return;
     state.elapsed++;
     els.time.textContent = formatTime(state.elapsed);
     if (state.elapsed % 5 === 0) save();
@@ -320,7 +419,7 @@ function save() {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        version: 1,
+        version: 2,
         difficulty: state.difficulty,
         puzzle: state.puzzle,
         solution: state.solution,
@@ -330,6 +429,10 @@ function save() {
         hints: state.hints,
         elapsed: state.elapsed,
         solved: state.solved,
+        paused: state.paused,
+        gameOver: state.gameOver,
+        hinted: cells.map((c) => c.dataset.hinted === '1'),
+        history: state.history,
       })
     );
   } catch {
@@ -346,11 +449,12 @@ function restore() {
   }
   if (
     !saved ||
-    saved.version !== 1 ||
     !Array.isArray(saved.values) ||
     saved.values.length !== 81 ||
     !Array.isArray(saved.puzzle) ||
-    saved.puzzle.length !== 81
+    saved.puzzle.length !== 81 ||
+    !Array.isArray(saved.solution) ||
+    saved.solution.length !== 81
   ) {
     return false;
   }
@@ -359,15 +463,23 @@ function restore() {
   state.puzzle = saved.puzzle;
   state.solution = saved.solution;
   state.values = saved.values;
-  state.notes = saved.notes;
+  state.notes = Array.isArray(saved.notes) && saved.notes.length === 81 ? saved.notes : new Array(81).fill(0);
   state.mistakes = saved.mistakes || 0;
   state.hints = typeof saved.hints === 'number' ? saved.hints : 3;
   state.elapsed = saved.elapsed || 0;
   state.solved = !!saved.solved;
+  state.paused = !!saved.paused && !state.solved;
+  state.gameOver = !!saved.gameOver || state.mistakes >= MAX_MISTAKES;
+  state.history = Array.isArray(saved.history) ? saved.history : [];
+  cells.forEach((cell, i) => { cell.dataset.hinted = saved.hinted?.[i] ? '1' : '0'; });
 
   els.difficulty.value = state.difficulty;
   els.win.hidden = !state.solved;
-  if (state.solved) {
+  if (els.gameOver) els.gameOver.hidden = !state.gameOver;
+  if (els.pauseOverlay) els.pauseOverlay.hidden = !state.paused;
+  if (state.gameOver) {
+    els.status.textContent = `Game over — ${MAX_MISTAKES} mistakes. Start a new puzzle to try again.`;
+  } else if (state.solved) {
     els.winTime.textContent = formatTime(state.elapsed);
     els.winMistakes.textContent = String(state.mistakes);
     els.status.textContent = 'Puzzle solved.';
@@ -411,8 +523,16 @@ function bind() {
       return;
     } else if (event.key.toLowerCase() === 'n') {
       event.preventDefault();
-      state.notesMode = !state.notesMode;
+      if (!state.solved && !state.paused && !state.gameOver) state.notesMode = !state.notesMode;
       render();
+      return;
+    } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+      event.preventDefault();
+      undo();
+      return;
+    } else if (event.key === ' ' || event.key.toLowerCase() === 'p') {
+      event.preventDefault();
+      setPaused(!state.paused);
       return;
     } else {
       return;
@@ -430,8 +550,14 @@ function bind() {
   els.hint.addEventListener('click', hint);
   els.newGame.addEventListener('click', () => newGame(state.difficulty));
   els.winAgain.addEventListener('click', () => newGame(state.difficulty));
+  els.undo?.addEventListener('click', undo);
+  els.restart?.addEventListener('click', restart);
+  els.pause?.addEventListener('click', () => setPaused(!state.paused));
+  els.resume?.addEventListener('click', () => setPaused(false));
+  els.gameOverAgain?.addEventListener('click', () => newGame(state.difficulty));
 
-  els.notes.addEventListener('click', () => {
+  els.notes?.addEventListener('click', () => {
+    if (state.solved || state.paused || state.gameOver) return;
     state.notesMode = !state.notesMode;
     render();
   });
@@ -458,5 +584,5 @@ if (els.board && els.pad) {
   if (!restored) {
     newGame('easy');
   }
-  if (!state.solved) startTimer();
+  if (!state.solved && !state.gameOver) startTimer();
 }

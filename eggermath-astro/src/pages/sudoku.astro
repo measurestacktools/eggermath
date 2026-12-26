@@ -49,8 +49,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Sudoku Online — Free Easy, Medium & Hard Puzzles | EggerMath"
-  description="Play free sudoku online with easy, medium and hard puzzles. Three hints per game, a timer, keyboard support and no sign-up. Works on Android and desktop."
+  title="Sudoku Online — Free Easy to Extreme Puzzles | EggerMath"
+  description="Play free sudoku online: six difficulties from Easy to Extreme, three hints, three-mistake limit, pause, undo and notes. No sign-up. Works on phones and desktop."
   canonical={`${SITE.url}/sudoku`}
   jsonLd={jsonLd}
 >
@@ -59,8 +59,9 @@ const jsonLd = {
       <p class="sk-kicker">Puzzle break</p>
       <h1>Sudoku</h1>
       <p class="sk-lede">
-        A quiet, ad-supported puzzle break. Three difficulties, three hints, no account and no
-        time pressure beyond your own clock. Your progress stays in this browser.
+        Six difficulties from Easy to Extreme, three hints per puzzle, and a relaxed
+        three-mistake limit. Pick a cell, tap a number — or just use your keyboard.
+        No account, no downloads, and your progress stays in this browser.
       </p>
       <p class="sk-crosslink">
         Prefer a story? <a href="/character-play">Try the hand-written character stories</a>.
@@ -68,51 +69,83 @@ const jsonLd = {
     </header>
 
     <section class="sk-shell" aria-label="Sudoku game">
-      <div class="sk-toolbar">
-        <label class="sk-difficulty">
-          <span>Difficulty</span>
+      <div class="sk-toprow">
+        <div class="sk-difficulty" role="group" aria-label="Difficulty">
+          <span>Difficulty:</span>
           <select id="sk-difficulty" name="difficulty">
             <option value="easy">Easy</option>
             <option value="medium">Medium</option>
             <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+            <option value="master">Master</option>
+            <option value="extreme">Extreme</option>
           </select>
-        </label>
-        <dl class="sk-stats">
-          <div><dt>Time</dt><dd id="sk-time">00:00</dd></div>
-          <div><dt>Mistakes</dt><dd id="sk-mistakes">0</dd></div>
-          <div><dt>Hints left</dt><dd id="sk-hints">3</dd></div>
-        </dl>
-      </div>
-
-      <div class="sk-board-wrap">
-        <div id="sk-board" class="sk-board" role="grid" aria-label="Sudoku board, 9 rows by 9 columns"></div>
-        <div id="sk-win" class="sk-win" role="status" tabindex="-1" hidden>
-          <div class="sk-win-card">
-            <p class="sk-win-kicker">Solved</p>
-            <h2>Well played</h2>
-            <p>
-              Time <strong id="sk-win-time">00:00</strong> · Mistakes
-              <strong id="sk-win-mistakes">0</strong>
-            </p>
-            <div class="sk-win-actions">
-              <button type="button" id="sk-win-again" class="sk-btn sk-btn--primary">New puzzle</button>
-              <a class="sk-btn" href="/character-play">Try a story</a>
-            </div>
-          </div>
+        </div>
+        <div class="sk-toptools" aria-label="Sound and hints">
+          <span class="sk-flame" title="Hints remaining">💡 <span id="sk-hints">3</span></span>
+          <button type="button" id="sk-pause" class="sk-pause" aria-label="Pause timer">⏸</button>
         </div>
       </div>
 
-      <div id="sk-pad" class="sk-pad" aria-label="Number pad">
-        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-          <button type="button" data-digit={n} aria-label={`Enter ${n}`}>{n}</button>
-        ))}
-      </div>
+      <div class="sk-play">
+        <div class="sk-board-wrap">
+          <div id="sk-board" class="sk-board" role="grid" aria-label="Sudoku board, 9 rows by 9 columns"></div>
+          <div id="sk-paused" class="sk-overlay" role="status" tabindex="-1" hidden>
+            <div class="sk-overlay-card">
+              <p class="sk-win-kicker">Paused</p>
+              <h2>Take a break</h2>
+              <p>Your board and timer are hidden.</p>
+              <button type="button" id="sk-resume" class="sk-btn sk-btn--primary">Resume</button>
+            </div>
+          </div>
+          <div id="sk-game-over" class="sk-overlay" role="alert" tabindex="-1" hidden>
+            <div class="sk-overlay-card">
+              <p class="sk-win-kicker">Game over</p>
+              <h2>3 mistakes</h2>
+              <p>You reached the mistake limit. Start fresh — the next puzzle is a new chance.</p>
+              <button type="button" id="sk-gameover-again" class="sk-btn sk-btn--primary">New game</button>
+            </div>
+          </div>
+          <div id="sk-win" class="sk-win" role="status" tabindex="-1" hidden>
+            <div class="sk-win-card">
+              <p class="sk-win-kicker">Solved</p>
+              <h2>Well played</h2>
+              <p>
+                Time <strong id="sk-win-time">00:00</strong> · Mistakes
+                <strong id="sk-win-mistakes">0</strong>
+              </p>
+              <div class="sk-win-actions">
+                <button type="button" id="sk-win-again" class="sk-btn sk-btn--primary">New puzzle</button>
+                <a class="sk-btn" href="/character-play">Try a story</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <div class="sk-actions">
-        <button type="button" id="sk-notes" class="sk-btn" aria-pressed="false">Notes: off</button>
-        <button type="button" id="sk-erase" class="sk-btn">Erase</button>
-        <button type="button" id="sk-hint" class="sk-btn">Hint</button>
-        <button type="button" id="sk-new" class="sk-btn">New puzzle</button>
+        <aside class="sk-rail" aria-label="Game controls">
+          <div class="sk-rail-stats">
+            <div><span>Mistakes</span><strong id="sk-mistakes">0/3</strong></div>
+            <div><span>Time</span><strong id="sk-time">00:00</strong></div>
+          </div>
+
+          <div class="sk-icon-actions">
+            <button type="button" id="sk-undo" class="sk-icon-btn" aria-label="Undo last move" title="Undo">↩</button>
+            <button type="button" id="sk-erase" class="sk-icon-btn" aria-label="Erase selected cell" title="Erase">⌫</button>
+            <button type="button" id="sk-notes" class="sk-icon-btn" aria-pressed="false" aria-label="Toggle notes" title="Notes">✎<span class="sk-notes-state">OFF</span></button>
+            <button type="button" id="sk-hint" class="sk-icon-btn" aria-label="Use a hint" title="Hint">💡<span id="sk-hints-badge" class="sk-icon-badge">3</span></button>
+          </div>
+
+          <div id="sk-pad" class="sk-pad" aria-label="Number pad">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+              <button type="button" data-digit={n} aria-label={`Enter ${n}`}>{n}</button>
+            ))}
+          </div>
+
+          <div class="sk-rail-actions">
+            <button type="button" id="sk-restart" class="sk-btn">Restart</button>
+            <button type="button" id="sk-new" class="sk-btn sk-btn--primary">New game</button>
+          </div>
+        </aside>
       </div>
 
       <p id="sk-status" class="sk-status" role="status" aria-live="polite">
@@ -121,7 +154,7 @@ const jsonLd = {
 
       <p class="sk-keys">
         Keyboard: arrows to move, <kbd>1</kbd>–<kbd>9</kbd> to fill, <kbd>Backspace</kbd> to erase,
-        <kbd>N</kbd> for notes.
+        <kbd>N</kbd> notes, <kbd>Space</kbd> pause, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo.
       </p>
     </section>
 
@@ -135,14 +168,15 @@ const jsonLd = {
       <ul>
         <li><strong>Notes</strong> lets you pencil in candidates without committing to a number.</li>
         <li><strong>Hints</strong> reveals one cell. You get three per puzzle — there is no paid top-up.</li>
-        <li><strong>Mistakes</strong> are counted for information only; they never block you.</li>
+        <li><strong>Mistakes:</strong> three wrong numbers end the game — or press <strong>Restart</strong> to try the same puzzle again.</li>
+        <li><strong>Undo</strong> (↩ or Ctrl+Z) takes back your last move, and <strong>Pause</strong> hides the board and stops the timer.</li>
       </ul>
 
-      <h2>A note on ads</h2>
+      <h2>No ads, no interruptions</h2>
       <p>
-        This page is supported by display advertising. We do not use pop-ups, pop-unders, redirects
-        or push-notification prompts, and we do not gate the puzzle behind an ad. If you see
-        something inappropriate, please <a href="/pages/contact">tell us</a>.
+        This page runs completely free with no advertising at all — no pop-ups, no pop-unders,
+        no redirects and no push-notification prompts. The puzzle is generated and solved
+        entirely in your browser.
       </p>
 
       <h2>Other things to play</h2>
@@ -160,424 +194,203 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  /* ------------------------------------------------------------------ */
+  /* Sudoku.com-style structure, EggerMath skin (original CSS)           */
+  /* Board left + control rail right; light theme to match /tools        */
+  /* ------------------------------------------------------------------ */
   .sk-page {
+    --sk-ink: #1e293b;
+    --sk-muted: #64748b;
+    --sk-line: #cbd5e1;
+    --sk-line-soft: #e2e8f0;
+    --sk-blue: #2563eb;
+    --sk-blue-d: #1d4ed8;
+    --sk-blue-l: #eff6ff;
+    --sk-blue-m: #bfdbfe;
+    --sk-red: #dc2626;
+    --sk-green: #059669;
     width: 100%;
-    max-width: 760px;
+    max-width: 980px;
     margin: 0 auto;
     padding: 28px 16px 64px;
+    color: var(--sk-ink);
   }
 
-  .sk-hero {
-    text-align: center;
-    margin-bottom: 22px;
-  }
-
+  .sk-hero { text-align: center; margin-bottom: 20px; }
   .sk-kicker {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 4px 12px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
-    background: var(--bg-surface);
-    color: var(--accent-amber);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    display: inline-block; margin-bottom: 10px; padding: 5px 14px;
+    border: 1px solid var(--sk-blue-m); border-radius: 999px;
+    background: var(--sk-blue-l); color: var(--sk-blue-d);
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
   }
-
   .sk-hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 8vw, 3.2rem);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-size: clamp(2rem, 6vw, 2.9rem);
+    letter-spacing: -0.03em; line-height: 1.05; margin: 0; color: var(--sk-ink);
   }
-
-  .sk-lede {
-    max-width: 56ch;
-    margin: 12px auto 0;
-    color: var(--text-secondary);
-    font-size: 0.98rem;
-  }
-
-  .sk-crosslink {
-    margin-top: 10px;
-    font-size: 0.86rem;
-    color: var(--text-tertiary);
-  }
-
-  .sk-crosslink a,
-  .sk-info a {
-    color: var(--accent-amber);
-  }
+  .sk-lede { max-width: 58ch; margin: 12px auto 0; color: var(--sk-muted); font-size: 0.98rem; }
+  .sk-crosslink { margin-top: 10px; font-size: 0.86rem; color: var(--sk-muted); }
+  .sk-crosslink a, .sk-info a { color: var(--sk-blue); }
 
   .sk-shell {
-    padding: 16px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    background: var(--bg-glass-card);
-    box-shadow: var(--shadow-md);
+    padding: 18px;
+    border: 1px solid var(--sk-line-soft);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 36px rgba(37, 99, 235, 0.10);
   }
 
-  .sk-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
+  .sk-toprow {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
   }
-
-  .sk-difficulty {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-  }
-
+  .sk-difficulty { display: inline-flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 700; color: var(--sk-ink); }
   .sk-difficulty select {
-    padding: 8px 10px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    font: inherit;
-    font-size: 0.86rem;
+    padding: 8px 12px; border: 1px solid var(--sk-line); border-radius: 10px;
+    background: #fff; color: var(--sk-ink); font: inherit; font-size: 0.9rem; font-weight: 700;
+  }
+  .sk-difficulty select:focus-visible { outline: 3px solid var(--sk-blue-m); outline-offset: 2px; }
+  .sk-toptools { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; color: var(--sk-ink); }
+  .sk-flame { font-size: 0.95rem; }
+  .sk-pause {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--sk-line); background: var(--sk-blue-l); color: var(--sk-blue-d);
+    font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sk-pause:hover { border-color: var(--sk-blue); }
+
+  .sk-play {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) 300px;
+    gap: 22px;
+    justify-content: center;
+    align-items: start;
   }
 
-  .sk-stats {
-    display: flex;
-    gap: 16px;
-    margin: 0;
-  }
-
-  .sk-stats div {
-    text-align: center;
-  }
-
-  .sk-stats dt {
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-  }
-
-  .sk-stats dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    color: var(--text-primary);
-  }
-
-  .sk-board-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
+  .sk-board-wrap { position: relative; width: 100%; max-width: 520px; margin: 0 auto; }
   .sk-board {
-    display: grid;
-    grid-template-columns: repeat(9, 1fr);
-    width: 100%;
-    aspect-ratio: 1;
-    border: 2px solid var(--border-subtle);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--bg-surface);
-    touch-action: manipulation;
+    display: grid; grid-template-columns: repeat(9, 1fr);
+    width: 100%; aspect-ratio: 1;
+    border: 3px solid var(--sk-ink); border-radius: 10px; overflow: hidden;
+    background: #fff; touch-action: manipulation;
   }
-
-  /* Cells are created by src/scripts/sudoku.js at runtime, so Astro's scoped
-     attribute is never added to them. :global() keeps these rules page-local
-     (all descendants of the scoped .sk-board) while still matching JS nodes. */
   .sk-board :global(.sk-cell) {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    background: transparent;
-    color: var(--text-primary);
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 4.4vw, 1.5rem);
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.12s ease;
+    position: relative; display: flex; align-items: center; justify-content: center;
+    min-width: 0; padding: 0; border: 0;
+    border-right: 1px solid var(--sk-line); border-bottom: 1px solid var(--sk-line);
+    background: #fff; color: var(--sk-blue-d);
+    font-family: var(--font-display); font-size: clamp(1.05rem, 4.6vw, 1.6rem); font-weight: 600;
+    line-height: 1; cursor: pointer; transition: background 0.12s ease;
   }
-
-  .sk-board :global(.sk-cell:nth-child(9n)) {
-    border-right: 0;
-  }
-
-  .sk-board :global(.sk-cell:nth-child(n + 73)) {
-    border-bottom: 0;
-  }
-
-  .sk-board :global(.sk-cell.br) {
-    border-right: 2px solid rgba(255, 255, 255, 0.28);
-  }
-
-  .sk-board :global(.sk-cell.bb) {
-    border-bottom: 2px solid rgba(255, 255, 255, 0.28);
-  }
-
-  .sk-board :global(.sk-cell.is-given) {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .sk-board :global(.sk-cell.is-peer) {
-    background: rgba(99, 102, 241, 0.08);
-  }
-
-  .sk-board :global(.sk-cell.is-same) {
-    background: rgba(245, 158, 11, 0.12);
-  }
-
-  .sk-board :global(.sk-cell.is-selected) {
-    background: rgba(245, 158, 11, 0.22);
-    box-shadow: inset 0 0 0 2px var(--accent-amber);
-    z-index: 1;
-  }
-
-  .sk-board :global(.sk-cell.is-wrong) {
-    color: var(--accent-rose);
-  }
-
-  .sk-board :global(.sk-cell.is-hinted) {
-    color: var(--accent-emerald);
-  }
-
-  .sk-board :global(.sk-cell:focus-visible) {
-    /* Focus always moves with selection on this board, so match the selection
-       colour instead of introducing a second highlight colour. */
-    outline: 2px solid var(--accent-amber);
-    outline-offset: -2px;
-    z-index: 2;
-  }
-
-  .sk-board :global(.sk-value) {
-    pointer-events: none;
-  }
-
+  .sk-board :global(.sk-cell:nth-child(9n)) { border-right: 0; }
+  .sk-board :global(.sk-cell:nth-child(n + 73)) { border-bottom: 0; }
+  .sk-board :global(.sk-cell.br) { border-right: 3px solid var(--sk-ink); }
+  .sk-board :global(.sk-cell.bb) { border-bottom: 3px solid var(--sk-ink); }
+  .sk-board :global(.sk-cell.is-given) { color: var(--sk-ink); font-weight: 700; background: #fff; }
+  .sk-board :global(.sk-cell.is-peer) { background: var(--sk-blue-l); }
+  .sk-board :global(.sk-cell.is-same) { background: #dbeafe; }
+  .sk-board :global(.sk-cell.is-selected) { background: #bfdbfe; box-shadow: inset 0 0 0 3px var(--sk-blue); z-index: 1; }
+  .sk-board :global(.sk-cell.is-wrong) { color: var(--sk-red); background: #fef2f2; }
+  .sk-board :global(.sk-cell.is-hinted) { color: var(--sk-green); }
+  .sk-board :global(.sk-cell:focus-visible) { outline: 3px solid var(--sk-blue); outline-offset: -3px; z-index: 2; }
+  .sk-board :global(.sk-value) { pointer-events: none; }
   .sk-board :global(.sk-notes) {
-    position: absolute;
-    inset: 2px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    pointer-events: none;
+    position: absolute; inset: 2px; display: grid;
+    grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); pointer-events: none;
   }
-
   .sk-board :global(.sk-note) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-sans);
-    font-size: clamp(0.4rem, 1.5vw, 0.55rem);
-    color: var(--text-tertiary);
-    visibility: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-sans); font-size: clamp(0.42rem, 1.6vw, 0.6rem);
+    color: var(--sk-blue); visibility: hidden; font-weight: 700;
+  }
+  .sk-board :global(.sk-note.on) { visibility: visible; }
+
+  .sk-rail { display: grid; gap: 16px; }
+  .sk-rail-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sk-rail-stats > div {
+    border: 1px solid var(--sk-line-soft); border-radius: 14px; background: #f8fafc;
+    padding: 12px 14px; text-align: center;
+  }
+  .sk-rail-stats span { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sk-muted); }
+  .sk-rail-stats strong { font-family: var(--font-mono); font-size: 1.25rem; color: var(--sk-ink); }
+
+  .sk-icon-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .sk-icon-btn {
+    position: relative; min-height: 58px; border-radius: 50%;
+    border: 1px solid var(--sk-line-soft); background: var(--sk-blue-l);
+    color: var(--sk-blue-d); font-size: 1.25rem; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    transition: all 0.15s ease;
+  }
+  .sk-icon-btn:hover:not(:disabled) { border-color: var(--sk-blue); background: #dbeafe; }
+  .sk-icon-btn:disabled { opacity: 0.45; cursor: default; }
+  .sk-icon-btn.is-active { background: var(--sk-blue); color: #fff; border-color: var(--sk-blue); }
+  .sk-notes-state { font-size: 0.55rem; font-weight: 800; letter-spacing: 0.08em; }
+  .sk-icon-badge {
+    position: absolute; top: -4px; inset-inline-end: -4px;
+    min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+    background: var(--sk-blue); color: #fff; font-size: 0.7rem; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
   }
 
-  .sk-board :global(.sk-note.on) {
-    visibility: visible;
-  }
-
-  .sk-pad {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    max-width: 520px;
-    margin: 14px auto 0;
-  }
-
+  .sk-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .sk-pad button {
-    min-height: 48px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    background: var(--bg-surface-elevated);
-    color: var(--text-primary);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    min-height: 62px; border: 1px solid var(--sk-line-soft); border-radius: 14px;
+    background: #eef2f7; color: var(--sk-ink);
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
   }
+  .sk-pad button:hover:not(:disabled) { border-color: var(--sk-blue); color: var(--sk-blue-d); background: var(--sk-blue-l); transform: translateY(-1px); }
+  .sk-pad button.is-done { opacity: 0.32; }
+  .sk-pad button:disabled { cursor: default; opacity: 0.45; }
 
-  .sk-pad button:hover:not(:disabled) {
-    border-color: var(--border-focus);
-    color: var(--accent-amber);
-  }
-
-  .sk-pad button.is-done {
-    opacity: 0.35;
-  }
-
-  .sk-pad button:disabled {
-    cursor: default;
-    opacity: 0.5;
-  }
-
-  .sk-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 12px;
-  }
-
+  .sk-rail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .sk-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 8px 14px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 10px 16px; border-radius: 12px;
+    border: 1px solid var(--sk-line); background: #fff; color: var(--sk-ink);
+    font-family: var(--font-sans); font-size: 0.9rem; font-weight: 800;
+    text-decoration: none; cursor: pointer; transition: all 0.15s ease;
   }
+  .sk-btn:hover:not(:disabled) { border-color: var(--sk-blue); color: var(--sk-blue-d); }
+  .sk-btn:disabled { opacity: 0.45; cursor: default; }
+  .sk-btn--primary { background: var(--sk-blue); border-color: var(--sk-blue); color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25); }
+  .sk-btn--primary:hover:not(:disabled) { background: var(--sk-blue-d); color: #fff; }
 
-  .sk-btn:hover:not(:disabled) {
-    color: var(--text-primary);
-    border-color: var(--border-focus);
+  .sk-overlay, .sk-win {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(3px);
+    border-radius: 10px; padding: 16px; text-align: center;
   }
-
-  .sk-btn:disabled {
-    opacity: 0.4;
-    cursor: default;
+  .sk-overlay[hidden], .sk-win[hidden] { display: none !important; }
+  .sk-overlay-card, .sk-win-card {
+    background: #fff; border: 1px solid var(--sk-line); border-radius: 18px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16); padding: 28px 26px; max-width: 360px; width: 100%;
   }
+  .sk-win-kicker { margin: 0 0 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sk-blue); }
+  .sk-overlay-card h2, .sk-win-card h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.7rem; color: var(--sk-ink); }
+  .sk-overlay-card p, .sk-win-card p { color: var(--sk-muted); }
+  .sk-win-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
 
-  .sk-btn--primary {
-    background: var(--accent-amber);
-    border-color: var(--accent-amber);
-    color: var(--text-inverse);
-  }
-
-  .sk-status {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    min-height: 1.2em;
-  }
-
-  .sk-keys {
-    margin-top: 8px;
-    text-align: center;
-    font-size: 0.72rem;
-    color: var(--text-tertiary);
-  }
-
+  .sk-status { margin-top: 16px; text-align: center; font-size: 0.88rem; color: var(--sk-muted); min-height: 1.3em; }
+  .sk-keys { margin-top: 6px; text-align: center; font-size: 0.74rem; color: var(--sk-muted); }
   .sk-keys kbd {
-    padding: 1px 5px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    background: var(--bg-surface);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    padding: 1px 6px; border: 1px solid var(--sk-line); border-bottom-width: 2px;
+    border-radius: 5px; background: #f8fafc; font-family: var(--font-mono); font-size: 0.7rem; color: var(--sk-ink);
   }
 
-  .sk-win {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    border-radius: 12px;
-    background: rgba(9, 10, 15, 0.82);
-    backdrop-filter: blur(6px);
+  .sk-info { max-width: 820px; margin: 28px auto 0; color: var(--sk-ink); }
+  .sk-info h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 26px 0 8px; }
+  .sk-info p, .sk-info li { color: #334155; }
+  .sk-info ul { padding-inline-start: 1.2rem; }
+
+  @media (max-width: 820px) {
+    .sk-play { grid-template-columns: 1fr; }
+    .sk-rail { max-width: 520px; width: 100%; margin: 0 auto; }
+    .sk-pad button { min-height: 56px; }
   }
-
-  .sk-win[hidden] {
-    display: none;
-  }
-
-  .sk-win-card {
-    width: 100%;
-    max-width: 300px;
-    padding: 22px 18px;
-    text-align: center;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    background: var(--bg-surface-elevated);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .sk-win-kicker {
-    font-size: 0.66rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-emerald);
-  }
-
-  .sk-win-card h2 {
-    margin: 4px 0 8px;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-  }
-
-  .sk-win-card p {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-  }
-
-  .sk-win-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 16px;
-  }
-
-  .sk-info {
-    margin-top: 36px;
-    color: var(--text-secondary);
-    font-size: 0.92rem;
-  }
-
-  .sk-info h2 {
-    margin: 22px 0 8px;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    color: var(--text-primary);
-  }
-
-  .sk-info p {
-    margin-bottom: 8px;
-  }
-
-  .sk-info ul {
-    margin: 0 0 8px 18px;
-    display: grid;
-    gap: 6px;
-  }
-
-  @media (min-width: 640px) {
-    .sk-page {
-      padding-inline: 24px;
-    }
-
-    .sk-pad {
-      grid-template-columns: repeat(9, 1fr);
-    }
-
-    .sk-pad button {
-      min-height: 52px;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .sk-pad button, .sk-icon-btn, .sk-btn { transition: none; }
   }
 </style>
