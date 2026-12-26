@@ -1,0 +1,229 @@
+tool_name,category,oss_project,repo_url,license,stars,reuse_verdict,notes
+Percentage Calculator,Calculators,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Age Calculator,Calculators,,,,,build-trivial,date-of-birth vs today difference in years/months/days via JS Date; no library needed
+BMI Calculator,Health,,,,,build-trivial,BMI = kg/m^2 (or lb/in^2 x703) implemented directly
+Mortgage Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,finance.js AM/PMT loan-payment methods (verified in repo README) client-side
+Scientific Calculator,Calculators,mathjs,https://github.com/josdejong/mathjs,Apache-2.0,15117,reuse,mathjs expression parser and function set (trig/log/exp/constants) evaluated client-side; far beyond a hand-rolled evaluator
+Calorie Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+EMI Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,EMI is the equated monthly installment = finance.js PMT/AM method client-side
+Unit Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Celsius to Fahrenheit Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Compound Interest Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,finance.js CI compound-interest method (verified in README) client-side
+Loan Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,finance.js PMT/AM loan payment methods client-side
+Miles to Kilometers Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Percentage Increase Calculator,Calculators,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Period Calculator,Health,,,,,build-trivial,"cycle-date arithmetic (last period + cycle length, fertile-window offsets) via JS Date"
+SIP Calculator,Finance,,,,,build-trivial,SIP future value = monthly annuity compounding formula implemented directly
+Invoice Generator,Finance,,,,,build-trivial,form-driven HTML invoice/receipt rendered client-side and printed/saved via browser print; no library needed
+Time Zone Converter,Converters,luxon,https://github.com/moment/luxon,MIT,16460,reuse,luxon IANA time-zone conversion via Intl (DateTime.setZone) client-side; hand-rolling TZ rules/DST is not trivial
+Fahrenheit to Celsius Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+FD Calculator,Finance,,,,,build-trivial,compound interest on principal over tenure (quarterly compounding) implemented directly; rates are user input
+Fraction Calculator,Calculators,Fraction.js,https://github.com/rawify/Fraction.js,MIT,696,reuse,Fraction.js exact rational arithmetic for + - * / mixed fractions client-side; avoids float errors
+GST Calculator,Finance,,,,,build-trivial,tax-on/exclusive-of amount = base x rate implemented directly; rate supplied/configured per locale
+Income Tax Calculator,Finance,,,,,build-trivial,"slab-wise tax computation over a coded slab table (jurisdiction/FY-specific config, updated annually); no library needed"
+KG to LBS Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Kilometers to Miles Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Ovulation Calculator,Health,,,,,build-trivial,"cycle-date arithmetic (last period + cycle length, fertile-window offsets) via JS Date"
+Simple Interest Calculator,Finance,,,,,build-trivial,simple interest = P*r*t implemented directly
+Tip Calculator,Finance,,,,,build-trivial,tip = bill x %; gratuity = 15/26 x last wage x years of service (statutory formula) implemented directly
+Days Between Dates Calculator,Calculators,,,,,build-trivial,UTC date subtraction / day counts via JS Date; no library needed
+PPF Calculator,Finance,,,,,build-trivial,provident-fund yearly compounding formula implemented directly; interest rate is a configurable input (update when rates change)
+TDEE Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+BMR Calculator,Health,,,,,build-trivial,/TDEE/
+Car Loan Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,same PMT/AM amortised-payment formula as loan calculator in finance.js
+Cups to Grams Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring. Approx.: volume<->weight depends on ingredient density (convert-units volumeByWeight uses per-food densities).
+Discount Calculator,Finance,,,,,build-trivial,discounted price and savings % implemented directly
+Equation Solver,Calculators,nerdamer,https://github.com/jiggzson/nerdamer,Apache-2.0,568,reuse,nerdamer symbolic solver for polynomial equations in browser; mathjs alone does not symbolically solve
+GPA Calculator,Calculators,,,,,build-trivial,credit-weighted grade-point average and local CGPA/percentage/attendance conversions with scale config implemented directly
+Inches to CM Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Investment Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,finance.js FV/CI future-value methods for lump-sum growth client-side; recurring-contribution schedule added locally
+LBS to KG Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Paycheck Calculator,Finance,,,,,api-only,"US-style paycheck needs current federal/state withholding and payroll tables by jurisdiction/year; treat as external tax-table data, not a universal formula"
+Percentage Change Calculator,Calculators,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Pregnancy Due Date Calculator,Health,,,,,build-trivial,gestational arithmetic (Naegele 280-day rule / LMP or conception offsets) via JS Date
+Area Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Calories Burned Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+CM to Inches Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Date Difference Calculator,Calculators,,,,,build-trivial,UTC date subtraction / day counts via JS Date; no library needed
+Grams to Cups Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring. Approx.: volume<->weight depends on ingredient density (convert-units volumeByWeight uses per-food densities).
+Percentage Difference Calculator,Calculators,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Salary Calculator,Finance,,,,,build-trivial,hourly-to-annual and gross-to-net arithmetic with configured deductions implemented directly
+Time Converter,Converters,,,,,build-trivial,duration h/min/s arithmetic and unit factors implemented directly
+Volume Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Online Calculator,Calculators,mathjs,https://github.com/josdejong/mathjs,Apache-2.0,15117,reuse,"mathjs expression parser/evaluator for free-form input; lightweight alternative noted: math-expression-evaluator (mexp, MIT, 228 stars, bugwheels94)"
+Average Calculator,Calculators,,,,,build-trivial,mean (and optionally median/mode) arithmetic implemented directly
+CGPA to Percentage Converter,Education,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Conception Calculator,Health,,,,,build-trivial,"cycle-date arithmetic (last period + cycle length, fertile-window offsets) via JS Date"
+Feet to Meters Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Ideal Weight Calculator,Health,,,,,build-trivial,Devine/Hamwi ideal-body-weight formulas implemented directly
+Percentage Decrease Calculator,Calculators,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Perimeter Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Quadratic Formula Calculator,Calculators,,,,,build-trivial,quadratic formula with discriminant handling implemented directly
+Quiz Maker,Education,,,,,build-trivial,local create-and-practice UI over user-entered items (localStorage); no library needed
+Retirement Calculator,Finance,,,,,build-trivial,90-minute sleep-cycle arithmetic from wake/bed times
+Sales Tax Calculator,Finance,,,,,build-trivial,tax-on/exclusive-of amount = base x rate implemented directly; rate supplied/configured per locale
+Savings Calculator,Finance,,,,,build-trivial,future-value of regular savings / retirement corpus accumulation + drawdown arithmetic implemented directly
+Sleep Calculator,Health,,,,,build-trivial,90-minute sleep-cycle arithmetic from wake/bed times
+Percentage to CGPA Converter,Education,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Meters to Feet Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Date Calculator,Calculators,,,,,build-trivial,UTC date subtraction / day counts via JS Date; no library needed
+Amortization Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,finance.js AM amortization payment; full schedule table generated from it client-side
+Body Fat Percentage Calculator,Health,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+CGPA Calculator,Education,,,,,build-trivial,credit-weighted grade-point average and local CGPA/percentage/attendance conversions with scale config implemented directly
+Fraction to Decimal Calculator,Calculators,,,,,build-trivial,numerator/denominator division implemented directly
+Grade Calculator,Calculators,,,,,build-trivial,weighted-component percentage and letter-grade boundary table coded in
+Hourly Wage to Yearly Salary Calculator,Finance,,,,,build-trivial,hourly-to-annual and gross-to-net arithmetic with configured deductions implemented directly
+Interactive Periodic Table,Education,Periodic-Table-JSON,https://github.com/Bowserinator/Periodic-Table-JSON,CC BY-SA 3.0,739,embed-only,Periodic-Table-JSON licensed CC BY-SA 3.0 (not in permissive list): usable with attribution + share-alike on the dataset; do not copy into closed code as permissive reuse - embed/use as-is with attribution or rebuild from IUPAC/PubChem facts
+LCM Calculator,Calculators,,,,,build-trivial,Euclid GCD and lcm = a*b/gcd implemented directly
+Litres to Gallons Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Macros Calculator,Health,,,,,build-trivial,macro split of calories / g-per-kg targets implemented directly
+Paragraph Generator,Education,,,,,no-oss,Needs prose corpus/templates to generate readable paragraphs; no notable client-side OSS generator verified
+Pregnancy Week Calculator,Health,,,,,build-trivial,gestational arithmetic (Naegele 280-day rule / LMP or conception offsets) via JS Date
+Profit Margin Calculator,Finance,,,,,build-trivial,"margin = profit/revenue, markup = profit/cost, break-even = fixed/(price-variable) implemented directly"
+Random Name Picker,Education,,,,,build-trivial,random pick from a user-supplied or built-in name list implemented directly
+Receipt Generator,Finance,,,,,build-trivial,form-driven HTML invoice/receipt rendered client-side and printed/saved via browser print; no library needed
+ROI Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,"finance.js ROI(initial, earnings) method (verified in README) client-side"
+Running Pace Calculator,Health,,,,,build-trivial,pace = distance/time and standard power approximation implemented directly
+Slope Calculator,Calculators,,,,,build-trivial,slope = dy/dx and point-slope equation implemented directly
+Temperature Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Week Number Calculator,Calculators,luxon,https://github.com/moment/luxon,MIT,16460,reuse,luxon ISO weekNumber/weekYear client-side
+Weight Loss Calculator,Health,,,,,build-trivial,calorie-deficit (TDEE minus target) projection implemented directly
+BAC Calculator,Health,,,,,build-trivial,Widmark BAC formula implemented directly
+Circle Area Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Debt Payoff Calculator,Finance,,,,,build-trivial,standard amortization loop (payment split interest/principal) implemented directly
+Decimal to Fraction Calculator,Calculators,,,,,build-trivial,continued-fraction/Euclid reduction to lowest terms implemented directly
+Electricity Bill Calculator,Finance,,,,,build-trivial,units/consumption x tariff/price arithmetic with slab config supplied by user
+Flashcard Maker,Education,,,,,build-trivial,local create-and-practice UI over user-entered items (localStorage); no library needed
+How Many Weeks Pregnant Calculator,Health,,,,,build-trivial,gestational arithmetic (Naegele 280-day rule / LMP or conception offsets) via JS Date
+Marks Percentage Calculator,Education,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Stone to Pounds Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Attendance Calculator,Education,,,,,build-trivial,credit-weighted grade-point average and local CGPA/percentage/attendance conversions with scale config implemented directly
+Bibliography Generator,Education,citation-js,https://github.com/citation-js/citation-js,MIT,218,reuse,citation-js CSL bibliography formatting client-side
+Gratuity Calculator,Finance,,,,,build-trivial,tip = bill x %; gratuity = 15/26 x last wage x years of service (statutory formula) implemented directly
+GST Invoice Generator,Finance,,,,,build-trivial,form-driven HTML invoice/receipt rendered client-side and printed/saved via browser print; no library needed
+Hex to RGB Converter,Converters,color-convert,https://github.com/Qix-/color-convert,MIT,829,reuse,color-convert hex<->rgb conversion functions (MIT) client-side
+Interest Rate Calculator,Finance,,,,,build-trivial,solve rate from FV/PV/periods (inverse compound formula) implemented directly
+Length Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Logarithm Calculator,Calculators,,,,,build-trivial,single Math.* function (Math.log/sin/pow or small loop) implemented directly
+Protein Intake Calculator,Health,,,,,build-trivial,macro split of calories / g-per-kg targets implemented directly
+Random Word Generator,Education,,,,,no-oss,Needs a wordlist corpus; no verified permissive dataset candidate selected in this audit
+SGPA Calculator,Education,,,,,build-trivial,credit-weighted grade-point average and local CGPA/percentage/attendance conversions with scale config implemented directly
+Speed Calculator,Education,,,,,build-trivial,"standard physics formulas (F=ma, v=d/t, a=dv/t, suvat, V=IR) implemented directly"
+Triangle Area Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Water Intake Calculator,Health,,,,,build-trivial,body-weight based ml/kg hydration formula implemented directly
+Weight Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+RGB to Hex Converter,Converters,color-convert,https://github.com/Qix-/color-convert,MIT,829,reuse,color-convert rgb<->hex conversion functions (MIT) client-side
+Inches to Centimeter Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Centimeter to Inches Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Kilogram to Pound Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Calorie Deficit Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+Factorial Calculator,Calculators,,,,,build-trivial,single Math.* function (Math.log/sin/pow or small loop) implemented directly
+Final Grade Calculator,Calculators,,,,,build-trivial,weighted-component percentage and letter-grade boundary table coded in
+Gestational Age Calculator,Health,,,,,build-trivial,gestational arithmetic (Naegele 280-day rule / LMP or conception offsets) via JS Date
+Markup Calculator,Finance,,,,,build-trivial,"margin = profit/revenue, markup = profit/cost, break-even = fixed/(price-variable) implemented directly"
+Maximum Heart Rate Calculator,Health,,,,,build-trivial,220-age (or Tanaka) max-HR and percentage zones implemented directly
+Molarity Calculator,Education,,,,,build-trivial,molarity = moles/L and C1V1=C2V2 dilution implemented directly
+Pomodoro Study Timer,Education,,,,,build-trivial,countdown timer with configurable work/break intervals via setInterval; no library needed
+Rent Calculator,Finance,,,,,build-trivial,monthly/annual rent and rent-to-income arithmetic implemented directly
+Trigonometry Calculator,Calculators,,,,,build-trivial,single Math.* function (Math.log/sin/pow or small loop) implemented directly
+Volume Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Acceleration Calculator,Education,,,,,build-trivial,"standard physics formulas (F=ma, v=d/t, a=dv/t, suvat, V=IR) implemented directly"
+Area Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Attendance Percentage Calculator,Education,,,,,build-trivial,standard percentage formula(s) implemented directly; no library needed
+Break Even Calculator,Finance,,,,,build-trivial,"margin = profit/revenue, markup = profit/cost, break-even = fixed/(price-variable) implemented directly"
+Child BMI Calculator,Health,,,,,no-oss,"Percentile needs CDC BMI-for-age LMS reference tables by age/sex; no notable permissive client-side library verified - needs reference data, not a bare formula"
+Circumference Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Exponent Calculator,Calculators,,,,,build-trivial,single Math.* function (Math.log/sin/pow or small loop) implemented directly
+GCD Calculator,Calculators,,,,,build-trivial,Euclid GCD and lcm = a*b/gcd implemented directly
+Letter Grade Converter,Education,,,,,build-trivial,weighted-component percentage and letter-grade boundary table coded in
+Mean Median Mode Calculator,Calculators,mathjs,https://github.com/josdejong/mathjs,Apache-2.0,15117,reuse,mathjs statistics functions (mean/median/mode) client-side
+Running Calories Burned Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+Study Timer,Education,,,,,build-trivial,countdown timer with configurable work/break intervals via setInterval; no library needed
+VO2 Max Calculator,Health,,,,,build-trivial,Cooper-test / distance-based VO2max formula implemented directly
+Waist to Hip Ratio Calculator,Health,,,,,build-trivial,waist/hip ratio implemented directly
+Fixed Deposit Calculator,Finance,,,,,build-trivial,compound interest on principal over tenure (quarterly compounding) implemented directly; rates are user input
+1RM Calculator,Health,,,,,build-trivial,Epley/Brzycki one-rep-max formula implemented directly
+Binary Calculator,Calculators,,,,,build-trivial,radix parse/format (parseInt/toString base 2/8/16) implemented directly
+Blood Pressure Calculator,Health,,,,,build-trivial,MAP = (SBP+2*DBP)/3 plus published category thresholds coded in
+Essay Outline Generator,Education,,,,,api-only,Useful outlines need language generation; no notable client-side OSS generator verified - LLM API would be required for quality output
+Force Calculator,Education,,,,,build-trivial,"standard physics formulas (F=ma, v=d/t, a=dv/t, suvat, V=IR) implemented directly"
+Harvard Citation Generator,Education,citation-js,https://github.com/citation-js/citation-js,MIT,218,reuse,citation-js Harvard CSL style rendering client-side
+Heart Rate Zones Calculator,Health,,,,,build-trivial,220-age (or Tanaka) max-HR and percentage zones implemented directly
+Lean Body Mass Calculator,Health,,,,,build-trivial,Janmahasatian lean-body-mass formula implemented directly
+Multiplication Table Generator,Education,,,,,build-trivial,generated loops/printable table implemented directly
+Ohm's Law Calculator,Education,,,,,build-trivial,"standard physics formulas (F=ma, v=d/t, a=dv/t, suvat, V=IR) implemented directly"
+Petrol Cost Calculator,Finance,,,,,build-trivial,units/consumption x tariff/price arithmetic with slab config supplied by user
+Pregnancy Weight Gain Calculator,Health,,,,,build-trivial,recommended gain ranges by pre-pregnancy BMI category (published guideline table coded in)
+Prime Factorization Calculator,Calculators,,,,,build-trivial,trial-division/Sieve of Eratosthenes and factorisation implemented directly
+Speed Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Steps to Calories Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+Thesis Statement Generator,Education,,,,,api-only,Useful thesis statements need language generation; no notable client-side OSS generator verified - LLM API would be required
+Velocity Calculator,Education,,,,,build-trivial,"standard physics formulas (F=ma, v=d/t, a=dv/t, suvat, V=IR) implemented directly"
+Walking Calories Burned Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+Square Footage Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Triangle Calculator,Calculators,,,,,build-trivial,standard shape formulas (circle/triangle/rectangle/box/cylinder etc.) implemented directly
+Time Calculator,Calculators,,,,,build-trivial,duration h/min/s arithmetic and unit factors implemented directly
+Addition Worksheet Generator,Education,,,,,build-trivial,random arithmetic problems generated client-side with printable layout; no library needed
+Body Surface Area Calculator,Health,,,,,build-trivial,Du Bois BSA formula implemented directly
+Cycling Calories Burned Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+Weighted GPA Calculator,Education,,,,,build-trivial,credit-weighted grade-point average and local CGPA/percentage/attendance conversions with scale config implemented directly
+Child Growth Percentile Calculator,Health,,,,,no-oss,Needs CDC/WHO growth reference (LMS) tables by age/sex; no notable permissive client library verified
+Dilution Calculator,Education,,,,,build-trivial,molarity = moles/L and C1V1=C2V2 dilution implemented directly
+Healthy Weight Calculator,Health,,,,,build-trivial,Devine/Hamwi ideal-body-weight formulas implemented directly
+Multiplication Worksheet Generator,Education,,,,,build-trivial,random arithmetic problems generated client-side with printable layout; no library needed
+REM Sleep Calculator,Health,,,,,build-trivial,90-minute sleep-cycle arithmetic from wake/bed times
+Subtraction Worksheet Generator,Education,,,,,build-trivial,random arithmetic problems generated client-side with printable layout; no library needed
+Swimming Calories Burned Calculator,Health,,,,,build-trivial,well-known formula/algorithm implemented directly client-side; no library needed
+Syllable Counter,Education,syllable,https://github.com/words/syllable,MIT,248,reuse,words/syllable English syllable counting heuristics (MIT) client-side; hand-rolling accurate heuristics is error-prone
+Bench Press Max Calculator,Health,,,,,build-trivial,Epley/Brzycki one-rep-max formula implemented directly
+Division Worksheet Generator,Education,,,,,build-trivial,random arithmetic problems generated client-side with printable layout; no library needed
+Anagram Solver,Education,,,,,no-oss,"Solver needs a dictionary wordlist (algorithm is trivial, data is the blocker); no verified permissive wordlist candidate selected"
+Binary to Text Converter,Converters,,,,,build-trivial,charCode/binary-string conversion implemented directly
+Text to Binary Converter,Converters,,,,,build-trivial,charCode/binary-string conversion implemented directly
+Decimal to Binary Converter,Converters,,,,,build-trivial,radix conversion via parseInt/toString implemented directly
+Binary to Decimal Converter,Converters,,,,,build-trivial,radix conversion via parseInt/toString implemented directly
+Carbohydrate Intake Calculator,Health,,,,,build-trivial,macro split of calories / g-per-kg targets implemented directly
+Child Height Predictor Calculator,Health,,,,,no-oss,Khamis-Roche/mid-parental methods need published coefficient/reference tables; not a self-contained known formula
+Class Timetable Generator,Education,,,,,build-trivial,simple slot assignment from user-entered subjects/periods implemented directly; no optimisation library needed
+Cycling Power Calculator,Health,,,,,build-trivial,pace = distance/time and standard power approximation implemented directly
+Data Storage Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Handwriting Practice Worksheet Generator,Education,,,,,no-oss,Needs a traceable handwriting font/style asset; no notable client-side OSS project verified
+Hexadecimal Calculator,Calculators,,,,,build-trivial,radix parse/format (parseInt/toString base 2/8/16) implemented directly
+Hydration Calculator,Health,,,,,build-trivial,body-weight based ml/kg hydration formula implemented directly
+Prime Number Checker,Calculators,,,,,build-trivial,trial-division/Sieve of Eratosthenes and factorisation implemented directly
+Vocabulary Flashcard Generator,Education,,,,,no-oss,Needs a curated vocabulary wordlist with definitions; no verified permissive dataset/library selected
+Pound to Kilogram Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Ounce to Gram Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Gram to Ounce Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Kilometer to Mile Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Mile to Kilometer Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Meter to Feet Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Feet to Meter Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Liter to Gallon Converter,Converters,convert-units,https://github.com/convert-units/convert-units,MIT,854,reuse,convert-units conversion table client-side; LICENSE file is standard MIT text (GitHub API shows NOASSERTION) - keep notice when vendoring.
+Fat Intake Calculator,Health,,,,,build-trivial,macro split of calories / g-per-kg targets implemented directly
+Kinematics Calculator,Education,,,,,build-trivial,"standard physics formulas (F=ma, v=d/t, a=dv/t, suvat, V=IR) implemented directly"
+Octal Calculator,Calculators,,,,,build-trivial,radix parse/format (parseInt/toString base 2/8/16) implemented directly
+Sleep Debt Calculator,Health,,,,,build-trivial,90-minute sleep-cycle arithmetic from wake/bed times
+Swimming Pace Calculator,Health,,,,,build-trivial,pace = distance/time and standard power approximation implemented directly
+Telling Time Worksheet Generator,Education,,,,,build-trivial,random arithmetic problems generated client-side with printable layout; no library needed
+Fiber Intake Calculator,Health,,,,,build-trivial,macro split of calories / g-per-kg targets implemented directly
+Square Root Table Generator,Education,,,,,build-trivial,generated loops/printable table implemented directly
+Heart Rate Recovery Calculator,Health,,,,,build-trivial,HR drop at 1-2 min post-exercise implemented directly
+Research Question Generator,Education,,,,,api-only,Useful research questions need topic/language generation; no notable client-side OSS generator verified - LLM API would be required
+Body Fat Calculator,Health,,,,,build-trivial,US Navy circumference body-fat formula implemented directly
+Return on Investment Calculator,Finance,finance.js,https://github.com/ebradyjobory/finance.js,MIT,1270,reuse,duplicate of ROI tool; finance.js ROI method client-side
+Inflation Calculator,Finance,,,,,api-only,"Needs a CPI series over time (e.g. BLS/FRED CPI API or a fetched static CPI dataset); finance.js IAR only adjusts a return, it does not supply CPI data"
+RD Calculator,Finance,,,,,build-trivial,recurring-deposit annuity compounding formula implemented directly
+EPF Calculator,Finance,,,,,build-trivial,EPF contribution = % of basic+DA with wage-ceiling config implemented directly
+Electricity Cost Calculator,Finance,,,,,build-trivial,units/consumption x tariff/price arithmetic with slab config supplied by user
+Fuel Cost Calculator,Finance,,,,,build-trivial,units/consumption x tariff/price arithmetic with slab config supplied by user
+Paint Calculator,Calculators,,,,,build-trivial,"coverage/volume formulas with user-supplied coverage rates (paint L per coat, bricks per m3, concrete volume) implemented directly"
+Brick Calculator,Calculators,,,,,build-trivial,"coverage/volume formulas with user-supplied coverage rates (paint L per coat, bricks per m3, concrete volume) implemented directly"
+Concrete Calculator,Calculators,,,,,build-trivial,"coverage/volume formulas with user-supplied coverage rates (paint L per coat, bricks per m3, concrete volume) implemented directly"
+Tile Calculator,Calculators,,,,,build-trivial,"coverage/volume formulas with user-supplied coverage rates (paint L per coat, bricks per m3, concrete volume) implemented directly"
+Citation Generator,Education,citation-js,https://github.com/citation-js/citation-js,MIT,218,reuse,citation-js CSL rendering (APA/Chicago/Harvard styles) in browser from entered metadata
+Derivative Calculator,Calculators,nerdamer,https://github.com/jiggzson/nerdamer,Apache-2.0,568,reuse,nerdamer symbolic differentiation and simplification client-side
+Integral Calculator,Calculators,nerdamer,https://github.com/jiggzson/nerdamer,Apache-2.0,568,reuse,nerdamer symbolic integration client-side
+Matrix Calculator,Calculators,mathjs,https://github.com/josdejong/mathjs,Apache-2.0,15117,reuse,mathjs matrix algebra (multiply/inverse/determinant/transpose) runs in browser
+Standard Deviation Calculator,Calculators,mathjs,https://github.com/josdejong/mathjs,Apache-2.0,15117,reuse,mathjs std/var statistics functions; population vs sample handled by mathjs
+Probability Calculator,Calculators,mathjs,https://github.com/josdejong/mathjs,Apache-2.0,15117,reuse,mathjs combinatorics/statistics helpers (combinations/permutations/factorial) evaluated client-side

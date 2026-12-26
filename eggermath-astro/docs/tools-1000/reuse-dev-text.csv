@@ -1,0 +1,204 @@
+tool_name,category,oss_project,repo_url,license,stars,reuse_verdict,notes
+Word Counter,Text,natural,https://github.com/NaturalNode/natural,MIT,10877,embed-only,Verified on github.com repo page 2026-12-26. Node NLP library; bundle only pure-JS tokenizer/sentence parts for browser use. Word counts are trivial natively; natural tokenizers help only for advanced tokenisation.
+Character Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; trivial native JS length counting suffices.
+JSON Formatter,Developer,Prettier,https://github.com/prettier/prettier,MIT,52857,reuse,Verified on github.com repo page 2026-12-26. Browser standalone build available; formats JS/TS/JSON/CSS/HTML/YAML/Markdown. Format via Prettier standalone in browser.
+QR Code Generator,Developer,QR Code generator (Nayuki),https://github.com/nayuki/QR-Code-generator,MIT,6878,reuse,"Verified on github.com repo page 2026-12-26. TypeScript/JavaScript port in repo; MIT per source-file headers/README (no LICENSE file detected by GitHub). Generate QR matrix client-side, render to canvas/SVG."
+Base64 Decode Text,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Unicode-safe decode handles UTF-8 text.
+Case Converter,Text,change-case,https://github.com/blakeembrey/change-case,MIT,2408,reuse,Verified on github.com repo page 2026-12-26. Browser case-conversion functions (upper/lower/capital/sentence etc). Use library case functions for common cases.
+CSV to JSON Converter,Developer,PapaParse,https://github.com/mholt/PapaParse,MIT,13622,reuse,Verified on github.com repo page 2026-12-26. Browser CSV parser/unparser (web-worker capable). Papa.parse gives rows/objects for JSON output.
+Emoji Search,Developer,emoji-picker-element,https://github.com/nolanlawson/emoji-picker-element,Apache-2.0,1764,embed-only,Verified on github.com repo page 2026-12-26. Browser web component with emoji search picker; embed as component rather than fork app. Embed picker component for searchable emoji selection.
+HTML Formatter,Developer,Prettier,https://github.com/prettier/prettier,MIT,52857,reuse,Verified on github.com repo page 2026-12-26. Browser standalone build available; formats JS/TS/JSON/CSS/HTML/YAML/Markdown. Prettier HTML formatting in browser.
+JSON Validator,Developer,,,,,no-oss,No separate famous permissive library needed; JSON.parse in try/catch is the validator (schema validation would be a different tool: Ajv).
+UUID Generator,Developer,uuid,https://github.com/uuidjs/uuid,MIT,15346,reuse,Verified on github.com repo page 2026-12-26. Browser UUID v1/v4/etc generator and validator. v4 generation via uuid package (crypto-seeded).
+JSON to CSV Converter,Developer,PapaParse,https://github.com/mholt/PapaParse,MIT,13622,reuse,Verified on github.com repo page 2026-12-26. Browser CSV parser/unparser (web-worker capable). Papa.unparse for CSV output.
+Regex Tester Online,Developer,,,,,no-oss,"regex101 (the well-known tester) is closed-source/proprietary, not reusable; browser-native RegExp only covers JS flavour, so no suitable permissive OSS tester verified."
+Base64 Encode Text,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Unicode-safe encode.
+Hex to RGB Color Converter,Developer,Colord,https://github.com/omgovich/colord,MIT,1914,reuse,"Verified on github.com repo page 2026-12-26. Tiny browser colour library: hex/RGB/HSL parsing and conversion. Parse hex, output RGB."
+SHA256 Hash Generator,Developer,CryptoJS,https://github.com/brix/crypto-js,MIT,16389,reuse,Verified on github.com repo page 2026-12-26. Browser crypto library: MD5/SHA1/SHA256/SHA512/HMAC. Prefer WebCrypto in production where possible. SHA256 of text input.
+SQL Formatter,Developer,sql-formatter,https://github.com/sql-formatter-org/sql-formatter,MIT,2905,reuse,Verified on github.com repo page 2026-12-26. Browser JS library for SQL formatting. Format SQL dialect client-side.
+XML Formatter,Developer,@prettier/plugin-xml,https://github.com/prettier/plugin-xml,MIT,277,reuse,Verified on github.com repo page 2026-12-26. Prettier XML plugin (core Prettier has no XML formatter); niche plugin (low stars). Prettier XML plugin required; core Prettier does not format XML.
+APA Citation Generator,Text,Citation.js,https://github.com/citation-js/citation-js,MIT,218,reuse,Verified on github.com repo page 2026-12-26. CSL citation formatting incl. APA/MLA/Chicago/Harvard styles; niche project (low stars). CSL APA style via Citation.js; bibliographic input still needs own form/parsers (BibTeX/RIS import supported by library).
+Cursive Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Find and Replace Online,Text,,,,,no-oss,String.replace/replaceAll natively; no famous tool verified.
+JSON Minifier,Developer,,,,,no-oss,No famous permissive library needed; JSON.parse + JSON.stringify(value) minifies natively.
+JWT Decoder,Developer,jwt-decode,https://github.com/auth0/jwt-decode,MIT,3400,reuse,"Verified on github.com repo page 2026-12-26. Browser JWT payload/header decoder (decode only, no signature verification). Decode header/payload for display only; do not treat as verification."
+Lorem Ipsum Generator,Text,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.lorem paragraphs/sentences/words.
+MD5 Hash Generator,Developer,CryptoJS,https://github.com/brix/crypto-js,MIT,16389,reuse,Verified on github.com repo page 2026-12-26. Browser crypto library: MD5/SHA1/SHA256/SHA512/HMAC. Prefer WebCrypto in production where possible. MD5 for non-security checksums/tool parity only.
+RGB to Hex Color Converter,Developer,Colord,https://github.com/omgovich/colord,MIT,1914,reuse,"Verified on github.com repo page 2026-12-26. Tiny browser colour library: hex/RGB/HSL parsing and conversion. Parse RGB, output hex."
+Unix Timestamp Converter,Developer,Day.js,https://github.com/iamkun/dayjs,MIT,48611,reuse,Verified on github.com repo page 2026-12-26. Browser date library: unix timestamps and date formatting. dayjs.unix() and .unix() conversions.
+Uppercase Converter,Text,change-case,https://github.com/blakeembrey/change-case,MIT,2408,reuse,Verified on github.com repo page 2026-12-26. Browser case-conversion functions (upper/lower/capital/sentence etc). upperCase function.
+URL Encoder,Developer,,,,,no-oss,No famous permissive library needed; native encodeURIComponent suffices.
+ASCII Table Online,Developer,,,,,no-oss,"Fixed radix/code conversion; native BigInt/char-code APIs suffice, no suitable well-known OSS tool verified."
+CSS Gradient Generator,Developer,,,,,no-oss,CSS string generation only; no well-known permissive browser OSS tool verified - generate CSS natively.
+Fake Name Generator,Developer,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.person full names.
+JavaScript Formatter,Developer,Prettier,https://github.com/prettier/prettier,MIT,52857,reuse,Verified on github.com repo page 2026-12-26. Browser standalone build available; formats JS/TS/JSON/CSS/HTML/YAML/Markdown. Prettier JS/TS formatting.
+JSON Viewer Online,Developer,react-json-view,https://github.com/uiwjs/react-json-view,MIT,425,embed-only,Verified on github.com repo page 2026-12-26. React JSON viewer component; embed as component. Embed React JSON tree viewer component.
+Letter Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; trivial native JS counting suffices.
+Lowercase Converter,Text,change-case,https://github.com/blakeembrey/change-case,MIT,2408,reuse,Verified on github.com repo page 2026-12-26. Browser case-conversion functions (upper/lower/capital/sentence etc). lowerCase function.
+MLA Citation Generator,Text,Citation.js,https://github.com/citation-js/citation-js,MIT,218,reuse,Verified on github.com repo page 2026-12-26. CSL citation formatting incl. APA/MLA/Chicago/Harvard styles; niche project (low stars). CSL MLA style.
+URL Decoder,Developer,,,,,no-oss,No famous permissive library needed; native decodeURIComponent suffices.
+XML to JSON Converter,Developer,fast-xml-parser,https://github.com/NaturalIntelligence/fast-xml-parser,MIT,3154,reuse,Verified on github.com repo page 2026-12-26. Browser JS XML parser/builder/validator. XMLParser to JS object/JSON.
+Barcode Generator Online,Developer,JsBarcode,https://github.com/lindell/JsBarcode,MIT,5905,reuse,Verified on github.com repo page 2026-12-26. Browser barcode generator library. Render Code128/EAN/etc to SVG/canvas.
+Box Shadow Generator,Developer,,,,,no-oss,CSS string generation only; no well-known permissive browser OSS tool verified - generate CSS natively.
+CSS Formatter,Developer,Prettier,https://github.com/prettier/prettier,MIT,52857,reuse,Verified on github.com repo page 2026-12-26. Browser standalone build available; formats JS/TS/JSON/CSS/HTML/YAML/Markdown. Prettier CSS formatting.
+JSON to XML Converter,Developer,fast-xml-parser,https://github.com/NaturalIntelligence/fast-xml-parser,MIT,3154,reuse,Verified on github.com repo page 2026-12-26. Browser JS XML parser/builder/validator. XMLBuilder from JS object.
+Secure Password Generator,Developer,nanoid,https://github.com/ai/nanoid,MIT,27148,reuse,Verified on github.com repo page 2026-12-26. Browser secure random string/ID generator with custom alphabets. nanoid customAlphabet for character classes; enforce own length/entropy policy.
+Title Case Converter,Text,change-case,https://github.com/blakeembrey/change-case,MIT,2408,reuse,Verified on github.com repo page 2026-12-26. Browser case-conversion functions (upper/lower/capital/sentence etc). capitalCase/title-style transform (check edge cases vs own spec).
+Word Unscrambler,Text,english-words,https://github.com/dwyl/english-words,Unlicense,12372,embed-only,Verified on github.com repo page 2026-12-26. Public-domain English wordlist dataset (Unlicense); embed/fetch dataset and filter client-side. Filter embedded wordlist by letter multiset client-side.
+XML Validator,Developer,fast-xml-parser,https://github.com/NaturalIntelligence/fast-xml-parser,MIT,3154,reuse,Verified on github.com repo page 2026-12-26. Browser JS XML parser/builder/validator. XMLValidator.validate for well-formedness errors.
+Sentence Case Converter,Text,change-case,https://github.com/blakeembrey/change-case,MIT,2408,reuse,Verified on github.com repo page 2026-12-26. Browser case-conversion functions (upper/lower/capital/sentence etc). sentenceCase function (note it lowercases other letters).
+Anagram Finder,Text,english-words,https://github.com/dwyl/english-words,Unlicense,12372,embed-only,Verified on github.com repo page 2026-12-26. Public-domain English wordlist dataset (Unlicense); embed/fetch dataset and filter client-side. Filter embedded wordlist for anagrams.
+Bcrypt Hash Generator,Developer,bcrypt.js,https://github.com/dcodeIO/bcrypt.js,BSD-3-Clause,3797,reuse,Verified on github.com repo page 2026-12-26. Browser bcrypt hash/compare (license BSD-3-Clause per package.json). bcrypt hash with generated salt in browser (slow by design; show progress).
+Bold Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Border Radius Generator,Developer,,,,,no-oss,CSS string generation only; no well-known permissive browser OSS tool verified - generate CSS natively.
+CSS Minifier,Developer,clean-css,https://github.com/clean-css/clean-css,MIT,4194,reuse,Verified on github.com repo page 2026-12-26. CSS minifier usable in browser via bundling. CSS minification in browser bundle.
+HTML to Markdown Converter,Developer,Turndown,https://github.com/mixmark-io/turndown,MIT,11558,reuse,Verified on github.com repo page 2026-12-26. Browser HTML-to-Markdown converter. Turndown HTML-to-Markdown.
+JSON to YAML Converter,Developer,js-yaml,https://github.com/nodeca/js-yaml,MIT,6642,reuse,Verified on github.com repo page 2026-12-26. Browser JS YAML parser/dumper. js-yaml dump.
+Keycode Finder,Developer,,,,,no-oss,Native KeyboardEvent (key/code/keyCode legacy) + own static table; no famous permissive browser tool verified.
+Random String Generator,Developer,nanoid,https://github.com/ai/nanoid,MIT,27148,reuse,Verified on github.com repo page 2026-12-26. Browser secure random string/ID generator with custom alphabets. nanoid/customAlphabet random strings.
+SHA1 Hash Generator,Developer,CryptoJS,https://github.com/brix/crypto-js,MIT,16389,reuse,Verified on github.com repo page 2026-12-26. Browser crypto library: MD5/SHA1/SHA256/SHA512/HMAC. Prefer WebCrypto in production where possible. SHA1 for tool parity (not for security).
+Sort Lines Alphabetically,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Timestamp to Date Converter,Developer,Day.js,https://github.com/iamkun/dayjs,MIT,48611,reuse,Verified on github.com repo page 2026-12-26. Browser date library: unix timestamps and date formatting. Unix seconds/ms to formatted date.
+YAML to JSON Converter,Developer,js-yaml,https://github.com/nodeca/js-yaml,MIT,6642,reuse,Verified on github.com repo page 2026-12-26. Browser JS YAML parser/dumper. js-yaml load then JSON.stringify.
+Alternating Case Converter,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+ASCII Art Text Generator,Text,figlet.js,https://github.com/patorjk/figlet.js,MIT,3056,reuse,Verified on github.com repo page 2026-12-26. Browser ASCII-art (figlet font) text generator. figlet.js FONT rendering in browser.
+Base64 Encode File,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Encode file bytes (FileReader/ArrayBuffer) to Base64.
+Chicago Citation Generator,Text,Citation.js,https://github.com/citation-js/citation-js,MIT,218,reuse,Verified on github.com repo page 2026-12-26. CSL citation formatting incl. APA/MLA/Chicago/Harvard styles; niche project (low stars). CSL Chicago style.
+Epoch Time Converter,Developer,Day.js,https://github.com/iamkun/dayjs,MIT,48611,reuse,Verified on github.com repo page 2026-12-26. Browser date library: unix timestamps and date formatting. Epoch seconds/ms conversions.
+Essay Word Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; trivial native JS word counting suffices.
+Fake Email Generator,Developer,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.internet.email (fake/test data only).
+HTML Beautifier,Developer,js-beautify,https://github.com/beautifier/js-beautify,MIT,9019,reuse,Verified on github.com repo page 2026-12-26. JS library with browser build; HTML/CSS/JS beautifier. js-beautify HTML beautify.
+JavaScript Beautifier,Developer,js-beautify,https://github.com/beautifier/js-beautify,MIT,9019,reuse,Verified on github.com repo page 2026-12-26. JS library with browser build; HTML/CSS/JS beautifier. js-beautify JS beautify.
+JavaScript Playground Online,Developer,Monaco Editor,https://github.com/microsoft/monaco-editor,MIT,47092,embed-only,Verified on github.com repo page 2026-12-26. Browser code editor; embed via CDN/npm rather than fork editor core. Embed Monaco editor; code execution/sandboxing must be own design.
+Markdown Editor Online,Developer,Monaco Editor,https://github.com/microsoft/monaco-editor,MIT,47092,embed-only,Verified on github.com repo page 2026-12-26. Browser code editor; embed via CDN/npm rather than fork editor core. Embed Monaco editor; preview via Marked in own code.
+Number to Words Converter,Text,number-to-words,https://github.com/marlun78/number-to-words,MIT,226,reuse,Verified on github.com repo page 2026-12-26. Browser number-to-words library; niche project (low stars). Convert integers/decimals to English words.
+Remove Line Breaks,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Slug Generator,Text,slugify,https://github.com/sindresorhus/slugify,MIT,2712,reuse,Verified on github.com repo page 2026-12-26. Browser slug generator. Slugify titles/text.
+Small Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Text Diff Checker,Text,jsdiff,https://github.com/kpdecker/jsdiff,BSD-3-Clause,9238,reuse,Verified on github.com repo page 2026-12-26. Browser text diff (diffLines/diffWords). diffLines/diffWords for side-by-side own rendering.
+Text to Morse Code Converter,Text,,,,,no-oss,"Fixed A-Z0-9 character map; only low-star Morse libraries verified (e.g. ecto/morse, 62 stars) - implement map natively (also audio playback would be own WebAudio code)."
+YAML Formatter,Developer,Prettier,https://github.com/prettier/prettier,MIT,52857,reuse,Verified on github.com repo page 2026-12-26. Browser standalone build available; formats JS/TS/JSON/CSS/HTML/YAML/Markdown. Prettier YAML formatting (preserves comments better than load/dump).
+Base64 Decode File,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Decode Base64 to bytes/blob download.
+Code Beautifier,Developer,js-beautify,https://github.com/beautifier/js-beautify,MIT,9019,reuse,Verified on github.com repo page 2026-12-26. JS library with browser build; HTML/CSS/JS beautifier. Generic HTML/CSS/JS beautify.
+Cron Expression Generator,Developer,cRonstrue,https://github.com/bradymholt/cronstrue,MIT,1655,reuse,Verified on github.com repo page 2026-12-26. Browser cron-to-human-readable library; pair with cron-parser for validation. Show human-readable description while building expression; validate with cron-parser if needed.
+Duplicate Line Remover,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Fake Phone Number Generator,Developer,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.phone.number fake numbers.
+HTTP Status Codes Lookup,Developer,statuses,https://github.com/jshttp/statuses,MIT,283,embed-only,Verified on github.com repo page 2026-12-26. HTTP status code/message dataset (canonical URL after redirect from expressjs/statuses); embed data. Embed status dataset for lookup table.
+Italic Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+JavaScript Minifier,Developer,Terser,https://github.com/terser/terser,BSD-2-Clause,9377,reuse,Verified on github.com repo page 2026-12-26. JS minifier (license BSD-2-Clause per package.json/LICENSE). Terser minification in browser/worker.
+Palindrome Checker,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Remove Duplicate Words,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Remove Extra Spaces,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Remove Special Characters,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Reverse Text,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+RGB to HSL Converter,Developer,Colord,https://github.com/omgovich/colord,MIT,1914,reuse,"Verified on github.com repo page 2026-12-26. Tiny browser colour library: hex/RGB/HSL parsing and conversion. Parse RGB, output HSL."
+Strip HTML Tags,Text,,,,,no-oss,No famous permissive library needed; DOMParser + textContent extraction natively is safer than regex stripping.
+Base64 Encoder,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Unicode-safe encode.
+Base64 Decoder,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Unicode-safe decode.
+Bcrypt Password Checker,Developer,bcrypt.js,https://github.com/dcodeIO/bcrypt.js,BSD-3-Clause,3797,reuse,Verified on github.com repo page 2026-12-26. Browser bcrypt hash/compare (license BSD-3-Clause per package.json). bcrypt.compare against hash in browser.
+Bibliography Formatter,Text,Citation.js,https://github.com/citation-js/citation-js,MIT,218,reuse,Verified on github.com repo page 2026-12-26. CSL citation formatting incl. APA/MLA/Chicago/Harvard styles; niche project (low stars). CSL bibliography formatting.
+Capitalize Sentences Online,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Cron Parser,Developer,cron-parser,https://github.com/harrisiirak/cron-parser,MIT,1501,reuse,Verified on github.com repo page 2026-12-26. Browser cron expression parser/validator. Parse cron expression to schedule fields.
+Extract Emails from Text,Text,,,,,no-oss,Token extraction with own regex/tokeniser; no well-known permissive browser OSS for this exact extractor verified.
+Fake Address Generator,Developer,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.location address parts.
+Flip Text Upside Down,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+HSL to RGB Converter,Developer,Colord,https://github.com/omgovich/colord,MIT,1914,reuse,"Verified on github.com repo page 2026-12-26. Tiny browser colour library: hex/RGB/HSL parsing and conversion. Parse HSL, output RGB."
+Markdown to HTML Converter,Developer,Marked,https://github.com/markedjs/marked,MIT,37380,reuse,Verified on github.com repo page 2026-12-26. Browser Markdown-to-HTML parser (license MIT per package.json; GitHub spdx NOASSERTION). Marked Markdown-to-HTML.
+MIME Type Lookup,Developer,mime-types,https://github.com/jshttp/mime-types,MIT,1485,reuse,Verified on github.com repo page 2026-12-26. Browser MIME type lookup by extension/tablename. Lookup MIME by extension.
+Morse Code to Text Decoder,Text,,,,,no-oss,Fixed character map reversed; only low-star Morse libraries verified - implement map natively.
+Number Base Converter,Developer,,,,,no-oss,No famous permissive library needed; BigInt/parseInt/toString(radix) cover binary/octal/decimal/hex natively.
+Pig Latin Translator,Text,,,,,no-oss,Fixed character-map/shift algorithm; no well-known permissive browser library verified - implement natively.
+Random Paragraph Generator,Text,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.lorem.paragraph generation.
+Reading Time Calculator,Text,,,,,no-oss,No famous permissive OSS needed; reading-time is a words-per-minute formula over own word count.
+Strikethrough Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Text to Binary Encoder,Text,,,,,no-oss,Fixed per-character code conversion; implement natively (no famous tool verified).
+Word Frequency Counter,Text,natural,https://github.com/NaturalNode/natural,MIT,10877,embed-only,Verified on github.com repo page 2026-12-26. Node NLP library; bundle only pure-JS tokenizer/sentence parts for browser use. WordTokenizer plus own frequency counting; bundling selected tokenizer parts.
+YAML Validator,Developer,js-yaml,https://github.com/nodeca/js-yaml,MIT,6642,reuse,Verified on github.com repo page 2026-12-26. Browser JS YAML parser/dumper. js-yaml load throws on invalid YAML.
+Binary to Text Decoder,Text,,,,,no-oss,Fixed per-character code conversion; implement natively (no famous tool verified).
+Extract URLs from Text,Text,,,,,no-oss,Token extraction with own regex/tokeniser; no well-known permissive browser OSS for this exact extractor verified.
+Fake Credit Card Generator,Developer,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.finance.creditCardNumber test numbers only; never for real payments.
+Glitch Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+HTML Entities Encoder,Developer,he,https://github.com/mathiasbynens/he,MIT,3620,reuse,Verified on github.com repo page 2026-12-26. Browser HTML entity encode/decode and HTML escaping. he.encode.
+JSON Diff Checker,Developer,jsondiffpatch,https://github.com/benjamine/jsondiffpatch,MIT,5354,reuse,Verified on github.com repo page 2026-12-26. Browser JSON diff/patch; diff rendering is own UI. jsondiffpatch diff objects; rendering own.
+Keyword Density Checker,Text,natural,https://github.com/NaturalNode/natural,MIT,10877,embed-only,Verified on github.com repo page 2026-12-26. Node NLP library; bundle only pure-JS tokenizer/sentence parts for browser use. Tokenize/count with natural; density formula own.
+Random Token Generator,Developer,nanoid,https://github.com/ai/nanoid,MIT,27148,reuse,Verified on github.com repo page 2026-12-26. Browser secure random string/ID generator with custom alphabets. nanoid secure random tokens.
+Remove Empty Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Reverse Words,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+ROT13 Converter,Text,,,,,no-oss,Fixed character-map/shift algorithm; no well-known permissive browser library verified - implement natively.
+Sentence Counter,Text,natural,https://github.com/NaturalNode/natural,MIT,10877,embed-only,Verified on github.com repo page 2026-12-26. Node NLP library; bundle only pure-JS tokenizer/sentence parts for browser use. SentenceTokenizer for sentence segmentation.
+Underline Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Vaporwave Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Word Occurrence Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; count occurrences natively.
+Add Line Numbers Online,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Byte Size Converter,Developer,pretty-bytes,https://github.com/sindresorhus/pretty-bytes,MIT,1318,reuse,Verified on github.com repo page 2026-12-26. Browser human-readable byte-size formatting. pretty-bytes formatting (reverse parse is own small code).
+Caesar Cipher Converter,Text,,,,,no-oss,Fixed character-map/shift algorithm; no well-known permissive browser library verified - implement natively.
+Circled Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Extract Phone Numbers from Text,Text,libphonenumber-js,https://github.com/catamphetamine/libphonenumber-js,MIT,3010,embed-only,"Verified on github.com repo page 2026-12-26. Phone number parse/validate library with large metadata bundle; embed metadata/bundle (canonical GitLab origin per package.json, GitHub repo verified). Find candidates in own code, validate/parse with libphonenumber-js metadata bundle."
+HTML Entities Decoder,Developer,he,https://github.com/mathiasbynens/he,MIT,3620,reuse,Verified on github.com repo page 2026-12-26. Browser HTML entity encode/decode and HTML escaping. he.decode.
+Inverse Case Converter,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Reverse Sort Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+SHA512 Hash Generator,Developer,CryptoJS,https://github.com/brix/crypto-js,MIT,16389,reuse,Verified on github.com repo page 2026-12-26. Browser crypto library: MD5/SHA1/SHA256/SHA512/HMAC. Prefer WebCrypto in production where possible. SHA512 text hashing.
+Text to ASCII Converter,Text,,,,,no-oss,Char-code conversion natively; no famous tool verified.
+Text to Hex Converter,Text,,,,,no-oss,Fixed per-character code conversion; implement natively (no famous tool verified).
+Unicode Lookup,Developer,,,,,no-oss,"Only low-star tools verified (e.g. EmNudge/unicode-lookup, 66 stars, MIT) - not well-known; a Unicode dataset + own search UI would be required."
+Unique Word Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; tokenise + Set natively.
+Binary to Hex Converter,Developer,,,,,no-oss,No famous permissive library needed; BigInt radix conversion natively.
+Hex to Binary Converter,Developer,,,,,no-oss,No famous permissive library needed; BigInt radix conversion natively.
+Hex to Text Converter,Text,,,,,no-oss,Bytes + TextDecoder natively; no famous tool verified.
+HMAC Generator,Developer,CryptoJS,https://github.com/brix/crypto-js,MIT,16389,reuse,Verified on github.com repo page 2026-12-26. Browser crypto library: MD5/SHA1/SHA256/SHA512/HMAC. Prefer WebCrypto in production where possible. CryptoJS HMAC with SHA256/SHA512/MD5 etc.
+HTML Escape Converter,Developer,he,https://github.com/mathiasbynens/he,MIT,3620,reuse,Verified on github.com repo page 2026-12-26. Browser HTML entity encode/decode and HTML escaping. he.escape for HTML text/attribute escaping.
+Leet Speak Converter,Text,,,,,no-oss,Fixed character-map/shift algorithm; no well-known permissive browser library verified - implement natively.
+Lines to Comma Separated List,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Mirror Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Paragraph Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; split paragraphs on blank lines natively.
+Random Sentence Generator,Text,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.lorem.sentence generation.
+Remove Numbers from Text,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Repeat Text Generator,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Reverse Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+TypeScript to JavaScript Transpiler,Developer,TypeScript,https://github.com/microsoft/TypeScript,Apache-2.0,112201,reuse,"Verified on github.com repo page 2026-12-26. Compiler API/transpileModule usable in browser via typescript.js build. ts.transpileModule API; strip types only, no type-checking."
+Unicode Character Search,Developer,,,,,no-oss,"Only low-star tools verified (e.g. EmNudge/unicode-lookup, 66 stars, MIT) - not well-known; a Unicode dataset + own search UI would be required."
+URL Parser Online,Developer,,,,,no-oss,No famous permissive library needed; native URL/URLSearchParams APIs parse and expose components.
+Whitespace Remover,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Words to Number Converter,Text,,,,,no-oss,Reverse of number-to-words needs own word parser; no well-known permissive browser library verified for this direction.
+Zalgo Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Duplicate Word Highlighter,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Number Extractor from Text,Text,,,,,no-oss,Token extraction with own regex/tokeniser; no well-known permissive browser OSS for this exact extractor verified.
+Atbash Cipher Converter,Text,,,,,no-oss,Fixed character-map/shift algorithm; no well-known permissive browser library verified - implement natively.
+Comma Separated List to Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Query String Parser,Developer,query-string,https://github.com/sindresorhus/query-string,MIT,6907,reuse,Verified on github.com repo page 2026-12-26. Browser query-string parse/stringify. query-string parse of query component.
+Shuffle Words,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Subscript Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+Superscript Text Generator,Text,,,,,no-oss,Unicode styled-text character mapping (incl. combining marks); no well-known permissive browser library verified - implement mapping table natively.
+User Agent Parser,Developer,ua-parser-js,https://github.com/faisalman/ua-parser-js,AGPL-3.0,10221,no-oss,Verified on github.com repo page 2026-12-26. FOUND BUT NOT REUSABLE: AGPL-3.0 copyleft excludes commercial closed-source reuse. AGPL-3.0 candidate recorded for transparency but excluded; parse navigator.userAgent with own code instead.
+Bitwise Calculator Online,Developer,,,,,no-oss,"Fixed radix/code conversion; native BigInt/char-code APIs suffice, no suitable well-known OSS tool verified."
+Hex to Base64 Converter,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,"Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. Hex-to-bytes own step, then js-base64 encode bytes."
+Letter Frequency Counter,Text,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; trivial native JS tokenisation/counting suffices.
+Remove Letters from Text,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Remove Line Numbers,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Shuffle Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+UUID Validator,Developer,uuid,https://github.com/uuidjs/uuid,MIT,15346,reuse,Verified on github.com repo page 2026-12-26. Browser UUID v1/v4/etc generator and validator. uuid.validate().
+Reverse Text Generator,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Remove Duplicate Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Add Prefix to Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Add Suffix to Lines,Text,,,,,no-oss,"Line-splitting text transform; trivial native JS, no suitable well-known OSS tool verified."
+Base64 to Hex Converter,Developer,js-base64,https://github.com/dankogai/js-base64,BSD-3-Clause,4361,reuse,"Verified on github.com repo page 2026-12-26. Browser Unicode-safe Base64 encode/decode. js-base64 decode to bytes, then own hex encode."
+JavaScript String Escaper,Developer,,,,,no-oss,"No famous permissive library needed; JSON.stringify(value).slice(1,-1) escapes a JS string natively."
+Punycode Converter,Developer,punycode.js,https://github.com/mathiasbynens/punycode.js,MIT,1694,reuse,Verified on github.com repo page 2026-12-26. Browser punycode encode/decode (canonical URL after redirect from bestiejs/punycode.js). punycode encode/decode domains.
+Random Hex Generator,Developer,nanoid,https://github.com/ai/nanoid,MIT,27148,reuse,Verified on github.com repo page 2026-12-26. Browser secure random string/ID generator with custom alphabets. nanoid customAlphabet over hex characters.
+Regex Match Counter,Developer,,,,,no-oss,No well-known permissive browser OSS for this exact counter verified; trivial native JS tokenisation/counting suffices.
+Remove Duplicate Sentences,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+Vigenere Cipher Converter,Text,,,,,no-oss,Fixed character-map/shift algorithm; no well-known permissive browser library verified - implement natively.
+Word Extractor Online,Text,,,,,no-oss,Token extraction with own regex/tokeniser; no well-known permissive browser OSS for this exact extractor verified.
+JavaScript String Unescaper,Developer,,,,,no-oss,No famous permissive library needed; JSON.parse quoted-string trick / Function-free unescaping natively (careful with eval).
+Text Justifier Online,Text,,,,,no-oss,"Small deterministic text transform; trivial native JS, no suitable well-known OSS tool verified."
+TOML Formatter,Developer,@iarna/toml,https://github.com/iarna/iarna-toml,ISC,343,reuse,"Verified on github.com repo page 2026-12-26. Browser TOML parser/stringifier; niche project (low stars). Parse+stringify; comment/order preservation limited, so formatting fidelity is partial."
+Regex Tester,Developer,,,,,no-oss,"regex101 (the well-known tester) is closed-source/proprietary, not reusable; browser-native RegExp only covers JS flavour."
+Escape Regex Online,Developer,,,,,no-oss,No well-known MIT/Apache/BSD/ISC browser-runnable OSS project implementing this exact tool was verified on GitHub (checked 2026-12-26); implement natively in JS.
+Htpasswd Generator,Developer,bcrypt.js,https://github.com/dcodeIO/bcrypt.js,BSD-3-Clause,3797,reuse,Verified on github.com repo page 2026-12-26. Browser bcrypt hash/compare (license BSD-3-Clause per package.json). Generates bcrypt ($2b$) htpasswd entries only; apr1/SHA-crypt variants not covered by this library.
+Quoted Printable Encoder,Developer,,,,,no-oss,MIME quoted-printable encoding is a small fixed algorithm; no famous browser-runnable permissive library verified.
+Text to Octal Converter,Text,,,,,no-oss,Fixed per-character code conversion; implement natively (no famous tool verified).
+TOML to JSON Converter,Developer,@iarna/toml,https://github.com/iarna/iarna-toml,ISC,343,reuse,Verified on github.com repo page 2026-12-26. Browser TOML parser/stringifier; niche project (low stars). TOML parse to JS object/JSON.
+Online HTML Editor,Developer,Monaco Editor,https://github.com/microsoft/monaco-editor,MIT,47092,embed-only,Verified on github.com repo page 2026-12-26. Browser code editor; embed via CDN/npm rather than fork editor core. Embed Monaco; preview/sanitisation own (XSS care).
+Markdown Editor,Developer,Monaco Editor,https://github.com/microsoft/monaco-editor,MIT,47092,embed-only,Verified on github.com repo page 2026-12-26. Browser code editor; embed via CDN/npm rather than fork editor core. Embed Monaco; Markdown preview via Marked in own code.
+Developer Lorem Ipsum Generator,Developer,Faker,https://github.com/faker-js/faker,MIT,15593,reuse,Verified on github.com repo page 2026-12-26. Browser fake-data generator (license MIT per package.json). faker.lorem plus own dev wordlists if flavour text needed.
+Quoted Printable Decoder,Developer,,,,,no-oss,MIME quoted-printable decoding is a small fixed algorithm; no famous browser-runnable permissive library verified.

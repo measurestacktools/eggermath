@@ -1,0 +1,301 @@
+tool_name,category,oss_project,repo_url,license,stars,reuse_verdict,notes
+Typing Speed Test,Utility,,,,,build-trivial,Own passage list + WPM/accuracy math from keystroke timestamps; no library needed.
+Meme Generator,Generators,,,,,build-trivial,Own canvas renderer (image + wrapped top/bottom text); template images must be owned/public-domain - do not scrape meme sites. No library needed.
+Business Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Countdown Timer,Utility,,,,,build-trivial,"End-time based countdown (countdown target time, not tick counting) avoids tab-throttle drift; trivial."
+Daily Horoscope,Utility,,,,,build-trivial,"Date-seeded selection from own templates per sign; entertainment only, no library needed."
+Fancy Text Generator,Utility,,,,,build-trivial,Unicode mathematical alphanumeric / decorative mapping table written ourselves (codepoints are public Unicode data).
+Pomodoro Timer,Utility,,,,,build-trivial,End-time based phase timer + WebAudio beep ours; trivial.
+Resume Builder,Design,,,,,build-trivial,Own print-CSS templates + local form state; export via browser print/PDF. Fonts/assets must be licensed; user data stays in browser.
+Password Generator,Generators,,,,,build-trivial,crypto.getRandomValues with own unbiased alphabet sampling; no library needed. Secrets never leave browser.
+Reaction Time Test,Utility,,,,,build-trivial,rAF/timestamp reaction measurement + own stats; trivial.
+World Clock,Utility,,,,,build-trivial,Intl.DateTimeFormat with timeZone database built into browsers/ICU; no library needed.
+Alarm Clock Online,Utility,,,,,build-trivial,Own scheduled-audio alarm (WebAudio) - browsers throttle/hide tabs; state limits (tab must stay open). Trivial core.
+Spelling Checker,Generators,nspell,https://github.com/wooorm/nspell,MIT,300,embed-only,Hunspell-compatible engine MIT but unmaintained (last push 2021 per GitHub API) and dictionary .dic/.aff data is a separate asset with its own license - embed engine as-is only after verifying dictionary source license. UI ours.
+Spinning Prize Wheel,Utility,spin-wheel,https://github.com/CrazyTim/spin-wheel,MIT,351,reuse,"Canvas wheel physics/animation via vanilla-JS lib; entries/themes ours. Optional winner burst: catdad/canvas-confetti ISC 12892 stars (verified, not required)."
+Typing Practice,Utility,,,,,build-trivial,Own lessons/passages + keystroke tracking; trivial.
+WiFi QR Code Generator,Generators,node-qrcode,https://github.com/soldair/node-qrcode,MIT,8197,reuse,"Format WIFI: payload string ourselves, render QR with lib. Browser-runnable JS."
+Love Calculator,Generators,,,,,build-trivial,Name-hash pseudo-random percentage + own copy; entertainment only - label clearly as not a real compatibility measure.
+Random Number Generator,Generators,,,,,build-trivial,crypto.getRandomValues with unbiased rejection sampling for ranges; no library needed.
+Online Photo Editor,Design,fabric.js,https://github.com/fabricjs/fabric.js,MIT,31605,reuse,Canvas object editing (move/resize/rotate/filters/text) via lib in browser; UI/templates/assets ours.
+Baby Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Christmas Countdown,Utility,,,,,build-trivial,Next Dec 25 date math ours; trivial.
+Emoji Keyboard,Utility,emoji-picker-react,https://github.com/ealush/emoji-picker-react,MIT,1482,reuse,React picker component (MIT) if React stack used; emoji render with OS fonts. Non-React build: own grid over Unicode emoji list.
+Hashtag Generator,Generators,,,,,build-trivial,Frequency/keyword extraction from user text with own stop-word list + own hashtag casing rules; trending-hashtag promises would need social APIs (api-only) - scope copy accordingly.
+Keyboard Tester,Utility,,,,,build-trivial,KeyboardEvent code/key listeners + own key grid; trivial.
+Keyword Extractor,Generators,keyword-extractor,https://github.com/michaeldelorenzo/keyword-extractor,MIT,203,reuse,"Stop-word keyword/phrase extraction via lib (browserify-supported, pure JS). TF-IDF ranking beyond stop-words is ours if needed."
+Magic 8 Ball,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Numerology Calculator,Utility,,,,,build-trivial,Letter-value summation (own table) per chosen system + own interpretations copy; entertainment only.
+Random Name Picker Wheel,Generators,spin-wheel,https://github.com/CrazyTim/spin-wheel,MIT,351,reuse,Wheel via lib; name list parsing/dedupe ours. For paid prizes decide winner server-side (lib README warns client-only spins are manipulable).
+Stopwatch Online,Utility,,,,,build-trivial,performance.now + rAF ours; trivial.
+Would You Rather Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+WhatsApp Link Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Color Picker Online,Design,,,,,build-trivial,Native input[type=color] + own hex/rgb/hsl readouts; no library needed.
+Compass Online,Utility,,,,,build-trivial,DeviceOrientation/absolute heading + own needle UI. iOS needs permission gesture; magnetic declination uncorrected - state accuracy limits. No library needed.
+Dice Roller Online,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Logo Maker Online,Design,,,,,build-trivial,Own SVG/canvas templates + licensed font/icon choices; warn generated marks may resemble existing trademarks - no clearance claim. No library needed.
+Microphone Tester,Utility,,,,,build-trivial,getUserMedia + WebAudio analyser level meter ours; permission handling required.
+Truth or Dare Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+UUID Generator Online,Generators,uuid,https://github.com/uuidjs/uuid,MIT,15346,reuse,RFC 4122/9562 generation via lib; native crypto.randomUUID() also suffices (v4).
+Chinese Zodiac Calculator,Fun,,,,,build-trivial,Year-cycle arithmetic + own sign descriptions; trivial.
+Coin Flip Online,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Color Blindness Test,Utility,,,,,build-trivial,"Generate OWN Ishihara-style plates procedurally (dot placement by digit mask) - published Ishihara plates are copyrighted, do not copy them. Screening aid only with disclaimer, not a diagnosis."
+Favicon Generator,Design,,,,,build-trivial,"Own canvas resize to required sizes + PNG download; ICO container encoding is small own code (or offer PNG/ICO via own encoder). Avoid server-oriented favicon packages (sharp-based, not browser)."
+Morse Code Translator,Utility,,,,,build-trivial,Own ITU Morse table (public facts) + WebAudio beeps; trivial.
+Nickname Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Poem Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Rock Paper Scissors Game,Fun,,,,,build-trivial,Own rules + optional computer-choice RNG; trivial.
+Tarot Reader,Utility,,,,,build-trivial,Own minor/major arcana data (traditional symbolism own wording) + crypto shuffle; card artwork must be own/public-domain - do not copy commercial deck art.
+Color Picker,Design,,,,,build-trivial,Native color input + own conversion readouts; no library needed.
+Angel Number Meaning,Utility,,,,,build-trivial,Digit-pattern lookup + own copy; entertainment only.
+Avatar Generator,Design,DiceBear (@dicebear/core),https://github.com/dicebear/dicebear,MIT (core); per-style CC0/CC BY 4.0,10360,reuse,"Core lib MIT; styles carry per-style licenses (official: 50 CC0, 14 CC BY 4.0 requiring attribution, all commercial-use allowed). Restrict to CC0 styles or add attribution UI for CC BY styles."
+Barcode Generator,Generators,JsBarcode,https://github.com/lindell/JsBarcode,MIT,5905,reuse,Barcode symbologies rendered to SVG/canvas/DOM in browser via lib.
+Cover Letter Builder,Design,,,,,build-trivial,Own templates + print CSS; same licensing/local-data notes as Resume Builder. No library needed.
+Cover Letter Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Moon Phase Calculator,Fun,suncalc,https://github.com/mourner/suncalc,BSD-2-Clause,3529,reuse,Moon illumination/phase via lib; date handling ours.
+Never Have I Ever Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+New Year Countdown,Utility,,,,,build-trivial,Next Jan 1 local-time math ours; trivial.
+Poster Maker,Design,html-to-image,https://github.com/bubkoo/html-to-image,MIT,7282,reuse,"DOM template design ours, PNG/JPG export via lib. Use only owned/licensed photos/fonts in templates."
+Random Quote Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Roman Numeral Converter,Utility,,,,,build-trivial,Own numeral place-value table (public facts); trivial.
+Signature Generator,Generators,,,,,build-trivial,Canvas text in licensed script fonts (check font licenses) + stroke decorations ours. Do not imply legal e-signature validity.
+Webcam Tester,Utility,,,,,build-trivial,getUserMedia video preview + own device list; secure-context/permission handling required. No library needed.
+Writing Prompt Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Password Strength Checker,Security,zxcvbn-ts,https://github.com/zxcvbn-ts/zxcvbn,MIT,1258,reuse,"Maintained TS port of Dropbox zxcvbn (original MIT 16106 stars, unmaintained CoffeeScript). zxcvbn dictionary data included."
+ASCII Art Generator,Utility,figlet.js,https://github.com/patorjk/figlet.js,MIT,3056,reuse,Text-to-banner FIGlet fonts via lib. Image-to-ASCII variant (pixel brightness mapping) would be own canvas code - clarify which features ship.
+Binary Translator,Utility,,,,,build-trivial,Own byte<->char/binary mapping; trivial.
+Business Card Maker,Design,html-to-image,https://github.com/bubkoo/html-to-image,MIT,7282,reuse,"DOM card templates ours, PNG export via lib; print bleed/CMYK out of scope for browser PNG tool."
+Handwriting Converter,Utility,,,,,build-trivial,"Render text in licensed cursive/script FONTS (check each font license for commercial/web use) - this is font substitution, not ML handwriting synthesis. Sell it honestly as handwriting-style fonts."
+Instagram Post Maker,Design,html-to-image,https://github.com/bubkoo/html-to-image,MIT,7282,reuse,"DOM post templates ours, export via lib. Do not ship Instagram/TikTok logos inside templates without trademark review."
+Lucky Number Generator,Utility,,,,,build-trivial,Random sampling + optional culturally-common patterns as own rules copy; trivial.
+Pet Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Pickup Line Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Qibla Finder,Utility,,,,,build-trivial,Geolocation + great-circle initial-bearing formula ours (Kaaba coordinates are public facts); show accuracy/permission caveats. No library needed.
+Random Question Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Speaker Test,Utility,,,,,build-trivial,WebAudio oscillator/channel tones ours; hearing-safety volumedefaults low; trivial.
+Split Bill Calculator,Utility,,,,,build-trivial,"Own logic, mapping tables and browser APIs; no library needed."
+Username Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+YouTube Thumbnail Maker,Design,html-to-image,https://github.com/bubkoo/html-to-image,MIT,7282,reuse,"DOM templates ours, export via lib; face/text layout heuristics ours."
+Zodiac Compatibility Checker,Fun,,,,,build-trivial,Sign-pair table + own copy; entertainment only.
+Braille Translator,Utility,,,,,build-trivial,Own Grade-1 (uncontracted) Unicode Braille mapping table - factual mappings. Contracted Grade-2 rules are complex; scope to Grade 1 and label it.
+Bubble Level Online,Utility,,,,,build-trivial,"Own logic, mapping tables and browser APIs; no library needed."
+Color Palette Generator,Design,,,,,build-trivial,Own random harmonious HSL generation + lock/edit UI; trivial - colour-thief reserved for from-image extraction.
+Eid Countdown,Utility,,,,,build-trivial,Requires Hijri date conversion - implement via Intl.DateTimeFormat islamic calendar (browser built-in) rather than a lib; dates vary by moon-sighting authority - add disclaimer. No library needed.
+Flyer Maker,Design,html-to-image,https://github.com/bubkoo/html-to-image,MIT,7282,reuse,"DOM templates ours, image export via lib; same asset-licensing caveat."
+Fortune Teller,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Gift Idea Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Invisible Character Copier,Utility,,,,,build-trivial,Copy-ready list of invisible codepoints (U+200B etc.) in our own code; trivial. Warn invisible-char spam/abuse use in copy.
+Joke Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Memory Card Game,Fun,,,,,build-trivial,Own deck/shuffle/match state logic; card faces are emoji/text (OS fonts) avoiding image licensing.
+Mouse Tester,Utility,,,,,build-trivial,MouseEvent listeners (buttons/movement/polling-rate estimate own math); trivial.
+Ramadan Countdown,Utility,,,,,build-trivial,Same Intl islamic-calendar approach + disclaimer as Eid Countdown; trivial.
+Resume Summary Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Screen Ruler,Utility,,,,,build-trivial,Absolute-positioned ruler divs synced to devicePixelRatio + own drag lines; trivial.
+Slogan Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Slot Machine Simulator,Utility,,,,,build-trivial,"Weighted RNG reels + own payout table; simulated credits only, label no-gambling. Trivial."
+This or That Questions,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Vision Test Chart,Utility,,,,,build-trivial,Own Snellen-style chart rendering + viewing-distance instructions; screening aid only with disclaimer. Do not copy proprietary eye-chart artwork.
+Strong Password Generator,Generators,,,,,build-trivial,Same crypto.getRandomValues approach; enforce class guarantees by construction. No library needed.
+Birthday Countdown,Utility,,,,,build-trivial,Next-occurrence date math ours; trivial.
+Birthstone Finder,Fun,,,,,build-trivial,Month-to-stone table (facts) + own descriptions; trivial.
+Chess Clock,Utility,,,,,build-trivial,Own dual countdown + increment rules; trivial.
+Daily Affirmation Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Days Counter,Utility,,,,,build-trivial,Date-difference day math ours; trivial.
+Emoji Maker,Design,,,,,build-trivial,Compose from OS-rendered emoji glyphs on canvas (rendering varies by OS) or own licensed icon parts. Platform emoji artwork (Apple/Google sets) is licensed - system-font rendering avoids redistribution.
+Excuse Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Fantasy Character Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Gamepad Tester,Utility,,,,,build-trivial,Gamepad API polling via rAF + own visualizer; needs button press (browser rule); trivial.
+Icebreaker Questions Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Motivational Quote Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Number Memory Test,Fun,,,,,build-trivial,Own digit-span game logic; trivial.
+Protractor Online,Utility,,,,,build-trivial,Canvas/SVG protractor ours (angle ticks are geometry); trivial.
+Random Movie Picker,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Random Trivia Quiz,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+YouTube Banner Maker,Design,,,,,build-trivial,"Own CSS/canvas/SVG generation and color math in browser; no library needed. Use only owned or properly licensed fonts, icons and photos in templates."
+Zodiac Dates Lookup,Utility,,,,,build-trivial,Date-range table ours; trivial.
+Acronym Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Color Contrast Checker,Design,,,,,build-trivial,WCAG 2.x relative-luminance/contrast formula implemented ourselves from the public spec; trivial.
+Color Palette from Image,Design,color-thief,https://github.com/lokesh/color-thief,MIT,13680,reuse,Median-cut palette extraction from user image in browser (canvas pixels) via lib.
+Day You Were Born,Fun,,,,,build-trivial,Date.weekday via JS Date + own copy; trivial.
+Email Signature Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Flag Quiz Game,Fun,,,,,build-trivial,Use regional-indicator flag emoji from OS fonts + own country list (rendering varies by OS; some Windows versions show letter pairs). Avoid bundling flag image sets of unclear license.
+Headline Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+ID Card Maker,Utility,,,,,build-trivial,"Own card templates; warn fake-ID misuse in copy, watermark/sample only. Fonts/photos user-supplied."
+Idle Clicker Game,Fun,,,,,build-trivial,Own tick economy + localStorage saving; trivial. No real-money mechanics.
+Instagram Bio Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Random Roulette Wheel,Utility,spin-wheel,https://github.com/CrazyTim/spin-wheel,MIT,351,reuse,Wheel via lib; weighted outcome selection ours (crypto-random index pre-pick recommended).
+Sample Size Calculator,Utility,,,,,build-trivial,Own normal-approximation margin-of-error formulas with assumptions stated in UI; no library needed.
+Screen Tester,Utility,,,,,build-trivial,Own fullscreen color-cycle + dead-pixel patterns; trivial.
+Sticker Maker,Design,,,,,build-trivial,Own canvas text/emoji subjects; die-cut background removal from photos is a hard CV problem - scope to text/emoji/preset-shape stickers and say so. No library needed for scoped version.
+UTM Link Builder,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Social Media Caption Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Book Title Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Caesar Cipher Tool,Utility,,,,,build-trivial,Own shift cipher math; trivial.
+Capital City Quiz,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Decision Wheel Spinner,Generators,spin-wheel,https://github.com/CrazyTim/spin-wheel,MIT,351,reuse,Wheel via lib; options input ours.
+Fortune Cookie Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Interval Timer,Utility,,,,,build-trivial,End-time segment sequencing ours; trivial.
+Personality Quiz Maker,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Readability Checker,Generators,text-readability,https://github.com/clearnote01/readability,MIT,81,reuse,Flesch/Flesch-Kincaid etc via npm text-readability (small repo 81 stars but published package). Syllable heuristics are the lib's; spot-check on own samples.
+Symbol Keyboard,Utility,,,,,build-trivial,Own curated symbol list inserted at caret; trivial.
+Two Truths and a Lie Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Unit Price Calculator,Utility,,,,,build-trivial,"Own logic, mapping tables and browser APIs; no library needed."
+Compliment Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Fake Credit Card Number Generator,Generators,@faker-js/faker,https://github.com/faker-js/faker,MIT,15593,reuse,Luhn-valid TEST card numbers only via lib finance module; never real PANs. Label clearly as test data.
+Portfolio Website Generator,Design,,,,,build-trivial,Own template + downloadable HTML/ZIP generation (own zip writer or store/labeller - keep simple: file download page). No library needed; avoid bundling third-party template code of unknown license.
+Riddle Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Social Media Hashtag Generator,SEO,,,,,build-trivial,"Own text-derived hashtags (see Hashtag Generator); live trend data = api-only, do not imply trends."
+Tagline Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Visual Memory Test,Fun,,,,,build-trivial,Own grid flash/recall game logic; trivial.
+Wallpaper Generator,Design,,,,,build-trivial,Own canvas gradients/patterns at target resolutions; trivial.
+Zero Width Character Copier,Utility,,,,,build-trivial,Same own-codepoint-list approach for zero-width chars; trivial with abuse warning.
+Award Certificate Maker,Utility,,,,,build-trivial,Own DOM/SVG templates; optional export via html-to-image-class approach instead of lib columns - see Poster Maker pattern. Asset/font licenses ours to check.
+Color Guessing Game,Fun,,,,,build-trivial,Own RGB target/distractor logic; trivial.
+Email Subject Line Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Flesch Readability Checker,SEO,text-readability,https://github.com/clearnote01/readability,MIT,81,reuse,Same lib as Readability Checker; English-focused - label language limits.
+Gradient Background Generator,Design,,,,,build-trivial,Own CSS gradient builder controls/output; trivial.
+Haiku Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Kaomoji Picker,Utility,,,,,build-trivial,Own curated kaomoji list (short emoticons); trivial.
+Left Right Ear Test,Utility,,,,,build-trivial,Stereo channel tones via WebAudio (headphones required warning); trivial.
+Live Age Ticker,Utility,,,,,build-trivial,Birthdate to now elapsed (years/months/days + ticking ms) ours; trivial.
+Lucky Color of the Day,Fun,,,,,build-trivial,Date-seeded color pick + own color names; trivial.
+Meta Tag Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+NATO Phonetic Alphabet Converter,Utility,,,,,build-trivial,Own ITU alphabet table (public facts); trivial.
+Raffle Ticket Generator,Utility,,,,,build-trivial,Own ticket layout (canvas/DOM) + sequential/random numbers; trivial. Print layout ours.
+Random Activity Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Random Book Picker,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Random Color Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Sci Fi Character Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Story Title Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Telegram Link Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+YouTube Title Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Character Backstory Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Emoji Quiz Game,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Flexbox Playground,Design,,,,,build-trivial,Own flex controls + live code output; trivial.
+Friendship Compatibility Test,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Gamer Tag Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Gift Certificate Maker,Utility,,,,,build-trivial,Own templates + own codes; expiry/terms copy ours; trivial.
+Hex to HSL Converter,Design,,,,,build-trivial,Own hex->rgb->hsl conversion formulas (public math); trivial.
+Instagram Hashtag Generator,SEO,,,,,build-trivial,Own text-derived hashtags; same api-only caveat for trend/volume claims.
+Meta Description Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Monster Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Pattern Generator,Design,,,,,build-trivial,Own SVG/canvas tile patterns from geometric primitives; trivial.
+Phone Mockup Generator,Design,,,,,build-trivial,"Own CSS device frames (drawn shapes, no vendor product photos/trademarked renders) + user screenshot slot; trivial."
+Rap Verse Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Robots.txt Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Seating Chart Maker,Utility,,,,,build-trivial,Own drag-grid/DOM layout + print CSS; trivial. No library needed.
+Team Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Subnet Calculator,Utility,,,,,build-trivial,Own IPv4 bit math (network/broadcast/host range/CIDR); trivial and well-specified.
+User Agent Checker,Utility,ua-parser-js,https://github.com/faisalman/ua-parser-js,AGPL-3.0,10221,no-oss,Same AGPL-3.0 exclusion as Browser and OS Detector. Own parser only; displaying raw UA string needs no lib.
+Badge Maker,Utility,,,,,build-trivial,Own shape/text canvas or DOM templates; trivial.
+Bucket List Idea Generator,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+CSS Button Generator,Design,,,,,build-trivial,Own CSS property controls/output; trivial.
+CSS Grid Playground,Design,,,,,build-trivial,Own grid controls + live code output; trivial.
+Emoticon Maker,Utility,,,,,build-trivial,Own face-part combinatorics (eyes/mouth) - trivial; do not copy emoji artwork.
+Formal Letter Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Headline Analyzer,SEO,,,,,build-trivial,"Own heuristic score (length, word count, casing, power-word list we write). Do not copy CoSchedule-style proprietary scoring data/methodology claims."
+JSON-LD Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Magic Item Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Memorable Password Generator,Generators,,,,,build-trivial,"Own wordlist + crypto sampling + separators/casing rules; no library needed. Write original wordlist (common words are not copyrightable as facts, but do not copy a competitor list verbatim)."
+Number Drawing Tool,Utility,,,,,build-trivial,Unbiased sampling without/with replacement; trivial.
+Rap Name Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Screen Resolution Tester,Utility,,,,,build-trivial,window.screen/innerWidth + resize listener; trivial.
+SEO Keyword Generator,SEO,,,,,api-only,Real search volume/competition/trend data has no legitimate browser OSS dataset - needs keyword API (e.g. Google Ads/DataForSEO class) with key costs. Template-only suggestion lists would be misleading if sold as SEO data.
+XML Sitemap Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+API Key Generator,Security,,,,,build-trivial,crypto.getRandomValues with own prefix/length format; no library needed. Warn users to revoke/rotate if exposed.
+Blog Title Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Code 128 Barcode Generator,Generators,JsBarcode,https://github.com/lindell/JsBarcode,MIT,5905,reuse,CODE128 format via lib; input validation/length rules ours.
+Color Blindness Simulator,Design,,,,,build-trivial,"Own CVD simulation matrices (Machado et al. 2009 style linear transforms from the published paper) applied to canvas pixels. A lib exists (skratchdot/color-blind, 113 stars, stale since 2022, license not cleanly detected) - implement matrices ourselves instead of trusting it."
+Color Mixer Tool,Design,,,,,build-trivial,Own RGB blend math / canvas blend modes; trivial.
+Emoji Story Maker,Fun,,,,,build-trivial,Own wordlists/prompts and game logic in browser; no library needed. Original prompts/copy only; label fortune/divination/parlor tools as entertainment.
+Eye Strain Timer,Utility,,,,,build-trivial,20-20-20 recurring countdown ours; wellness copy must avoid medical claims. Trivial.
+FAQ Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Glassmorphism Generator,Design,,,,,build-trivial,Own backdrop-filter CSS generation; trivial.
+Gradient Text Generator,Design,,,,,build-trivial,Own background-clip:text CSS generation; trivial.
+Group Expense Splitter,Utility,,,,,build-trivial,"Own logic, mapping tables and browser APIs; no library needed."
+HSL to Hex Converter,Design,,,,,build-trivial,Own hsl->rgb->hex formulas; trivial.
+Laptop Mockup Generator,Design,,,,,build-trivial,Own CSS device frame (generic laptop shape) + user screenshot; avoid copying Apple/vendor product imagery. Trivial.
+Name Tag Maker,Utility,,,,,build-trivial,Own label templates + print CSS; trivial.
+Open Graph Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Passphrase Generator,Generators,,,,,build-trivial,Own wordlist + crypto sampling; no library needed.
+Password Phrase Generator,Generators,,,,,build-trivial,Own wordlist/templates + crypto sampling; no library needed.
+Reflex Timer Game,Utility,,,,,build-trivial,Same timing approach as Reaction Time Test; trivial game shell ours.
+Scratch Card Simulator,Utility,,,,,build-trivial,Canvas composite-operation scratch layer ours; trivial.
+SEO Title Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+SEO Word Counter,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Structured Data Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Text QR Code Generator,Generators,node-qrcode,https://github.com/soldair/node-qrcode,MIT,8197,reuse,Plain-text payload rendered client-side with lib; optional styled-QR alternative kozakdenys/qr-code-styling MIT 3009 stars also verified.
+TikTok Hashtag Generator,SEO,,,,,build-trivial,Own text-derived hashtags; same api-only caveat for trend/volume claims.
+Yes or No Picker,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Meme Maker,Design,,,,,build-trivial,Own canvas renderer; same template-image licensing caveat as Meme Generator. No library needed.
+URL Slug Generator,SEO,slugify,https://github.com/simov/slugify,MIT,1739,reuse,Transliteration/slug rules via lib (large charmap) - hard to replicate fully ourselves; plain-ASCII regex fallback is trivial.
+UTM Campaign Builder,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Mnemonic Generator,Generators,bip39,https://github.com/bitcoinjs/bip39,ISC,1186,reuse,BIP39 entropy-to-phrase via lib. Warn: browser-generated recovery phrases for real funds are unsafe - educational/display use.
+Presentation Timer,Utility,,,,,build-trivial,Large countdown + elapsed display ours; trivial.
+Water Reminder Timer,Utility,,,,,build-trivial,Recurring countdown + optional Notification permission request ours; trivial.
+SERP Simulator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+JSON-LD Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Open Graph Meta Tag Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Break Reminder Timer,Utility,,,,,build-trivial,Recurring countdown + optional Notification API ours; trivial.
+Long Tail Keyword Generator,SEO,,,,,api-only,Same as SEO Keyword Generator: credible long-tail volume/difficulty needs a data API. Question-template expansions from a seed phrase alone are build-trivial but must not be marketed as volume data.
+Neumorphism Generator,Design,,,,,build-trivial,Own dual-shadow CSS generation; trivial.
+Product Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Random PIN Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+SERP Preview Simulator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Social Media Meta Tag Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Text Encryption Tool,Security,crypto-js,https://github.com/brix/crypto-js,MIT,16389,reuse,"AES/passphrase primitives via lib. Prefer native WebCrypto AES-GCM for new code; if CryptoJS format kept, document KDF/iterations. Warn secrets stay client-side."
+Tint and Shade Generator,Design,,,,,build-trivial,Own RGB mix-with-white/black math; trivial.
+Twitter Card Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+VCard QR Code Generator,Generators,node-qrcode,https://github.com/soldair/node-qrcode,MIT,8197,reuse,"vCard text ourselves, QR rendering via lib."
+YouTube Description Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+AES Encrypt and Decrypt Tool,Security,crypto-js,https://github.com/brix/crypto-js,MIT,16389,reuse,AES modes via lib; custom IV/key handling must be explicit to be safe. WebCrypto alternative noted.
+Blurred Background Generator,Design,,,,,build-trivial,CSS backdrop-filter/canvas blur presets ours; trivial.
+Business Slogan Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+CSS Clip Path Generator,Design,,,,,build-trivial,Own polygon/shape CSS generation; trivial.
+EAN Barcode Generator,Generators,JsBarcode,https://github.com/lindell/JsBarcode,MIT,5905,reuse,EAN-13/EAN-8 via lib including check digit.
+HowTo Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Open Graph Preview Tester,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Password Hash Generator,Security,bcrypt.js,https://github.com/dcodeIO/bcrypt.js,BSD-3-Clause,3797,reuse,bcrypt hash in browser via lib (pure JS). Slow at high cost factors - cap rounds and warn users; never send plaintext to a server from this tool.
+Random Data Generator,Generators,@faker-js/faker,https://github.com/faker-js/faker,MIT,15593,reuse,Fake names/text/IDs/dates via lib in browser; select only needed locales/modules to limit bundle.
+Random Letter Generator,Generators,,,,,build-trivial,crypto/Math random sampling over alphabet; trivial.
+Title Tag Length Checker,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Wireframe Sketcher,Design,,,,,build-trivial,Own DOM drag/resize outline blocks + export PNG via html-to-image-style own canvas? DOM blocks with html2canvas-class lib are optional - plain SVG/DOM export suffices. Simpler: build as SVG shapes ourselves; no library needed.
+Alt Text Generator,SEO,,,,,api-only,Meaningful image alt text needs a vision ML model/API. Filename/EXIF-derived alt text is build-trivial fallback - label which mode ships.
+Browser and OS Detector,Utility,ua-parser-js,https://github.com/faisalman/ua-parser-js,AGPL-3.0,10221,no-oss,Famous ua-parser-js is now AGPL-3.0 (GitHub API) - excluded by reuse criteria (AGPL = not reusable). Write own small parser on navigator.userAgentData (Chromium) + UA-string regex fallback; do not copy AGPL code/patterns wholesale.
+File Encryption Tool,Security,crypto-js,https://github.com/brix/crypto-js,MIT,16389,reuse,"Primitives via lib; chunking/streaming large files, salt/IV storage format are ours to design. Memory limits on large files."
+Google Maps Link Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Local Business Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+MD5 Hash Checker,Security,crypto-js,https://github.com/brix/crypto-js,MIT,16389,reuse,"MD5 via lib (no native SubtleCrypto MD5). MD5 is broken - checker/legacy use only, label as such."
+Meta Description Length Checker,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Secret Key Generator,Security,,,,,build-trivial,crypto.getRandomValues approach; no library needed.
+UPC Barcode Generator,Generators,JsBarcode,https://github.com/lindell/JsBarcode,MIT,5905,reuse,UPC-A via lib including check digit.
+Ad Headline Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Bcrypt Hash Verifier,Security,bcrypt.js,https://github.com/dcodeIO/bcrypt.js,BSD-3-Clause,3797,reuse,bcrypt compare via lib in browser; same speed caveat.
+Breadcrumb Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+IPv4 to IPv6 Converter,Utility,,,,,build-trivial,Own mapped/compatible address formatting (ffff::/96 rules are public spec facts); trivial.
+Monochromatic Color Generator,Design,,,,,build-trivial,Own HSL lightness steps from base/existing palette logic; trivial.
+Random Encryption Key Generator,Security,,,,,build-trivial,crypto.getRandomValues bytes (hex/base64/base32 rendering ours); no library needed.
+Review Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Secure Random Password Generator,Security,,,,,build-trivial,crypto.getRandomValues approach; no library needed. Never transmit/log generated passwords.
+SHA256 Hash Checker,Security,crypto-js,https://github.com/brix/crypto-js,MIT,16389,reuse,SHA-256 via lib; native crypto.subtle.digest also works and needs no lib.
+SVG Background Generator,Design,,,,,build-trivial,Own generated SVG shapes/waves; trivial.
+Handedness Test,Fun,,,,,build-trivial,Own short question sequence + scoring; trivial. Not a clinical assessment - label lightly.
+Article Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Canonical Tag Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+CIDR Range Calculator,Utility,,,,,build-trivial,Own CIDR expand/parse bit math; trivial.
+Color Harmony Generator,Design,,,,,build-trivial,Own harmony rules (complementary/analogous/triadic/etc.) on HSL wheel; trivial.
+Complementary Color Generator,Design,,,,,build-trivial,Own hue+180 harmony math; trivial.
+CSS Framework Color Palette,Design,,,,,build-trivial,Own curated palette presets (own hex values) + CSS variable output for common frameworks; trivial. Do not copy framework theme code.
+CTA Text Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Hreflang Tag Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Invoice Number Generator,Generators,,,,,build-trivial,Templates and wordlists written by us plus browser random sampling; no library needed. Original copy/wordlists only - do not copy competitors' text or lists.
+Local IP Address Detector,Utility,,,,,build-trivial,WebRTC ICE candidate trick implemented ourselves; modern browsers return mDNS .local names instead of real IPs - show whatever candidates exist and explain. No library needed.
+Random Date Generator,Generators,,,,,build-trivial,Random epoch-ms within range + formatting; trivial.
+Random User Agent Generator,Generators,@faker-js/faker,https://github.com/faker-js/faker,MIT,15593,reuse,Random UA strings via lib internet module; strings age quickly - curated list refresh needed.
+Robots.txt Tester,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+TOTP Secret Generator,Security,otpauth,https://github.com/hectorm/otpauth,MIT,1499,reuse,Secret generation + otpauth:// URI via lib (browser-supported); pair with QR lib for authenticator enrollment. Secret itself is just random Base32.
+Analogous Color Generator,Design,,,,,build-trivial,Own HSL hue-rotation harmony math; trivial.
+Diceware Passphrase Generator,Security,,,,,build-trivial,"Own crypto sampling over a sourced wordlist - check the wordlist source terms before shipping (EFF publishes lists freely for this use per its dice page; verify current terms). A tiny MIT reference impl exists (travishorn/diceware-js, 2 stars) - too small to recommend; own ~30 lines suffices."
+Event Schema Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Landing Page Headline Generator,SEO,,,,,build-trivial,Template/formula generation in browser from form inputs; no library needed. Re-check current search-engine/schema platform requirements at build time and validate generated markup.
+Online Stopwatch,Utility,,,,,build-trivial,performance.now + rAF ours; trivial.
