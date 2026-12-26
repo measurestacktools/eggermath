@@ -7,6 +7,7 @@ import {
   generatePuzzle,
   formatTime,
   isSolved,
+  explainCell,
 } from '../lib/sudoku.js';
 
 const STORAGE_KEY = 'eggermath.sudoku.v2';
@@ -29,6 +30,12 @@ const els = {
   gameOverAgain: document.getElementById('sk-gameover-again'),
   pauseOverlay: document.getElementById('sk-paused'),
   resume: document.getElementById('sk-resume'),
+  hintPanel: document.getElementById('sk-hint-panel'),
+  hintTitle: document.getElementById('sk-hint-title'),
+  hintBody: document.getElementById('sk-hint-body'),
+  hintDetail: document.getElementById('sk-hint-detail'),
+  hintClose: document.getElementById('sk-hint-close'),
+  hintFill: document.getElementById('sk-hint-fill'),
   difficulty: document.getElementById('sk-difficulty'),
   status: document.getElementById('sk-status'),
   win: document.getElementById('sk-win'),
@@ -93,6 +100,32 @@ function buildBoard() {
     cells.push(cell);
   }
   els.board.appendChild(frag);
+}
+
+let hintTimer = null;
+let hintHighlights = [];
+
+function clearHintPanel() {
+  if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+  if (els.hintPanel) els.hintPanel.hidden = true;
+  for (const p of hintHighlights) cells[p]?.classList.remove('is-hint-focus');
+  hintHighlights = [];
+}
+
+function showHintPanel(ex) {
+  if (!els.hintPanel || !els.hintTitle || !els.hintBody) return;
+  els.hintTitle.textContent = ex.title;
+  els.hintBody.textContent = ex.explanation;
+  if (els.hintDetail) {
+    els.hintDetail.textContent = ex.detail || '';
+    els.hintDetail.hidden = !ex.detail;
+  }
+  els.hintPanel.hidden = false;
+  cells[ex.pos]?.classList.add('is-hint-focus');
+  hintHighlights = ex.highlights || [];
+  for (const p of hintHighlights) cells[p]?.classList.add('is-hint-focus');
+  if (hintTimer) clearTimeout(hintTimer);
+  hintTimer = setTimeout(clearHintPanel, 9000);
 }
 
 function snapshot(pos) {
@@ -203,6 +236,7 @@ function countDigit(digit) {
 /* ------------------------------------------------------------------ */
 
 function newGame(difficulty = state.difficulty) {
+  clearHintPanel();
   state.difficulty = difficulty;
   els.status.textContent = 'Building a puzzle…';
 
@@ -323,6 +357,7 @@ function undo() {
 
 function restart() {
   if (state.solved || state.paused || state.gameOver) return;
+  clearHintPanel();
   snapshot(0);
   state.values = state.puzzle.slice();
   state.notes = new Array(81).fill(0);
@@ -358,27 +393,45 @@ function erase() {
 
 function hint() {
   if (state.solved || state.paused || state.gameOver || state.hints <= 0) return;
-  let pos = state.selected;
-  if (pos === null || state.puzzle[pos] !== 0 || state.values[pos] !== 0) {
-    pos = -1;
-    for (let i = 0; i < 81; i++) {
-      if (!state.puzzle[i] && state.values[i] !== state.solution[i]) {
-        pos = i;
-        break;
-      }
+  clearHintPanel();
+
+  // Prefer the selected cell; otherwise scan for the easiest teachable cell
+  // (naked single first, then hidden single, then any empty cell).
+  const wrongOrEmpty = (p) => !state.puzzle[p] && state.values[p] !== state.solution[p];
+  let chosen = null;
+  const selected = state.selected;
+  if (selected !== null && wrongOrEmpty(selected)) {
+    chosen = explainCell(state.values, selected);
+  }
+  if (!chosen) {
+    let hiddenSingle = null;
+    for (let p = 0; p < 81 && !chosen; p++) {
+      if (!wrongOrEmpty(p)) continue;
+      const ex = explainCell(state.values, p);
+      if (!ex) continue;
+      if (ex.technique === 'naked-single') chosen = ex;
+      else if (ex.technique === 'hidden-single' && !hiddenSingle) hiddenSingle = ex;
+    }
+    if (!chosen) chosen = hiddenSingle;
+  }
+  if (!chosen) {
+    for (let p = 0; p < 81 && !chosen; p++) {
+      if (wrongOrEmpty(p)) chosen = explainCell(state.values, p);
     }
   }
-  if (pos < 0) return;
+  if (!chosen) return;
 
+  const pos = chosen.pos;
   snapshot(pos);
-  state.values[pos] = state.solution[pos];
+  state.values[pos] = chosen.value;
   state.notes[pos] = 0;
   state.hints--;
   cells[pos].dataset.hinted = '1';
-  select(pos);
-  els.status.textContent = 'One cell revealed. Hints are limited to three per puzzle.';
+  state.selected = pos;
   render();
   save();
+  showHintPanel(chosen);
+  els.status.textContent = `Hint used: ${chosen.title}. ${state.hints} hint${state.hints === 1 ? '' : 's'} left.`;
   checkSolved();
 }
 
@@ -555,6 +608,8 @@ function bind() {
   els.pause?.addEventListener('click', () => setPaused(!state.paused));
   els.resume?.addEventListener('click', () => setPaused(false));
   els.gameOverAgain?.addEventListener('click', () => newGame(state.difficulty));
+  els.hintClose?.addEventListener('click', clearHintPanel);
+  els.hintFill?.addEventListener('click', hint);
 
   els.notes?.addEventListener('click', () => {
     if (state.solved || state.paused || state.gameOver) return;

@@ -252,6 +252,83 @@ export function countConflicts(board) {
   return conflicts;
 }
 
+/**
+ * Finds an explanation for one empty cell, cheapest technique first:
+ * naked single -> hidden single (row/column/box) -> guessing fallback.
+ * Returns { pos, value, technique, title, explanation, highlights[] } or null.
+ * Pure logic, no DOM — the UI decides how to present it.
+ */
+export function explainCell(board, pos) {
+  if (!board || board[pos]) return null;
+  const row = (pos / 9) | 0;
+  const col = pos % 9;
+  const box = ((row / 3) | 0) * 3 + ((col / 3) | 0);
+  const br = ((row / 3) | 0) * 3;
+  const bc = ((col / 3) | 0) * 3;
+
+  const peers = [];
+  for (let i = 0; i < 9; i++) {
+    if (i !== col) peers.push(row * 9 + i);
+    if (i !== row) peers.push(i * 9 + col);
+  }
+  for (let r = br; r < br + 3; r++) {
+    for (let c = bc; c < bc + 3; c++) {
+      const p = r * 9 + c;
+      if (p !== pos && !peers.includes(p)) peers.push(p);
+    }
+  }
+
+  const used = new Set(peers.map((p) => board[p]).filter(Boolean));
+  const candidates = [];
+  for (let v = 1; v <= 9; v++) if (!used.has(v)) candidates.push(v);
+
+  const name = (unit, i) => unit === 'row' ? `Row ${i + 1}` : unit === 'column' ? `Column ${i + 1}` : `the ${['top-left', 'top-middle', 'top-right', 'middle-left', 'center', 'middle-right', 'bottom-left', 'bottom-middle', 'bottom-right'][i]} box`;
+
+  if (candidates.length === 1) {
+    const value = candidates[0];
+    const elim = [...used].sort((a, b) => a - b).join(', ');
+    return {
+      pos, value, technique: 'naked-single',
+      title: 'Naked single',
+      explanation: `Every other number is already in this row, column or box. The only number left for this cell is ${value}.`,
+      detail: `Eliminated by its row, column and box: ${elim || 'none'}.`,
+      highlights: peers.filter((p) => board[p] === value),
+    };
+  }
+
+  // Hidden singles: a candidate that can only go in this cell within its unit.
+  const units = [
+    { kind: 'row', index: row, cells: Array.from({ length: 9 }, (_, i) => row * 9 + i) },
+    { kind: 'column', index: col, cells: Array.from({ length: 9 }, (_, i) => i * 9 + col) },
+    { kind: 'box', index: box, cells: Array.from({ length: 9 }, (_, i) => (br + ((i / 3) | 0)) * 9 + bc + (i % 3)) },
+  ];
+  for (const unit of units) {
+    for (const value of candidates) {
+      const spots = unit.cells.filter((p) => !board[p] && isLegal(board, p, value));
+      if (spots.length === 1) {
+        return {
+          pos, value, technique: 'hidden-single',
+          title: `Hidden single in ${name(unit.kind, unit.index)}`,
+          explanation: `${value} cannot go anywhere else in ${name(unit.kind, unit.index)}, so this cell must be ${value}.`,
+          detail: `No other empty cell in ${name(unit.kind, unit.index)} can take ${value}.`,
+          highlights: unit.cells.filter((p) => p !== pos && board[p]),
+        };
+      }
+    }
+  }
+
+  // Fallback: no simple deduction — use the solver's known solution value.
+  const { count, solution } = solve(board, 2);
+  if (count !== 1 || !solution) return null;
+  return {
+    pos, value: solution[pos], technique: 'advanced',
+    title: 'Advanced step',
+    explanation: `No single-cell deduction finishes this one, so the hint reveals the correct number: ${solution[pos]}. The rest of the puzzle still needs your logic.`,
+    detail: 'This cell needs a stronger technique (pairs, pointing, x-wing…).',
+    highlights: [],
+  };
+}
+
 /** Formats seconds as mm:ss (or h:mm:ss when over an hour). */
 export function formatTime(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
