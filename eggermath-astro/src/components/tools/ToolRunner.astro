@@ -5,8 +5,22 @@ interface Props {
 }
 const { tool, ui } = Astro.props
 const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { value: o, label: o }
+
+// Competitor-structure mapping (our own implementation + labels):
+// live = Calculator.net/Omni style instant panel; workarea = iLovePDF/Sejda file workarea;
+// code = JSONFormatter/CodeBeautify input-output panes; studio = canvas/design tools;
+// stage = realtime tests/timers; split = diff/compare/editor-preview pairs.
+const name = `${tool.title} ${tool.slug}`.toLowerCase()
+const theme =
+  /(diff|compare|find and replace|markdown|regex)/.test(name) ? 'split' :
+  /(photo editor|collage|meme|signature|draw|annotate|sketch|logo|poster|flyer|business card|instagram|thumbnail|banner|avatar|emoji|sticker|passport|mockup|playground)/.test(name) ? 'studio' :
+  /(timer|stopwatch|countdown|reaction|typing|metronome|piano|tuner|recorder|tester|quiz|game|clock)/.test(name) ? 'stage' :
+  tool.cat === 'calc' || tool.cat === 'color' || tool.cat === 'text' ? 'live' :
+  tool.cat === 'pdf' || tool.cat === 'image' ? 'workarea' :
+  tool.cat === 'dev' ? 'code' : 'live'
+const uxMode = theme === 'live' ? 'live' : theme === 'workarea' ? 'dropzone-autostart' : theme === 'code' ? 'one-button' : theme === 'split' ? 'two-pane' : theme === 'studio' ? 'canvas-play' : 'realtime-test'
 ---
-<div class="workspace">
+<div class:list={['workspace', `theme-${theme}`]} data-theme={theme} data-ux-mode={uxMode}>
   <form id="tool-form" class="panel" autocomplete="off">
   <div class="fields">
     {tool.inputs.map((inp: any) => (
@@ -82,7 +96,7 @@ const opt = (o: any) => Array.isArray(o) ? { value: o[0], label: o[1] } : { valu
     <div id="tool-result" class="result" hidden></div>
   </section>
 </div>
-<script type="application/json" id="tool-config" set:html={JSON.stringify({ slug: tool.slug, engine: tool.engine, title: tool.title, cat: tool.cat })}></script>
+<script type="application/json" id="tool-config" set:html={JSON.stringify({ slug: tool.slug, engine: tool.engine, title: tool.title, cat: tool.cat, theme, uxMode })}></script>
 <script>
   import '../../scripts/tools/runner.js'
 </script>

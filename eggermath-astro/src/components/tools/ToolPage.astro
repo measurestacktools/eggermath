@@ -112,7 +112,7 @@ const href = (slug: string) => `${toolsHome}/${slug}`
 const kw = toolKeywords(tool.slug)
 ---
 <ToolLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} lang={lang} noIndex={lang !== 'en'} active="tools" keywords={kw.slice(0, 15)}>
-  <div class="tool-head">
+  <div class={`tool-head theme-${/(diff|compare|find and replace|markdown|regex)/.test(`${tool.title} ${tool.slug}`.toLowerCase()) ? 'split' : /(photo editor|collage|meme|signature|draw|annotate|sketch|logo|poster|flyer|business card|instagram|thumbnail|banner|avatar|emoji|sticker|passport|mockup|playground)/.test(`${tool.title} ${tool.slug}`.toLowerCase()) ? 'studio' : /(timer|stopwatch|countdown|reaction|typing|metronome|piano|tuner|recorder|tester|quiz|game|clock)/.test(`${tool.title} ${tool.slug}`.toLowerCase()) ? 'stage' : tool.cat === 'calc' || tool.cat === 'color' || tool.cat === 'text' ? 'live' : tool.cat === 'pdf' || tool.cat === 'image' ? 'workarea' : tool.cat === 'dev' ? 'code' : 'live'}`}>
     <nav class="crumbs">
       <a href={toolsHome}>Tools</a> <span>›</span>
       <a href={`${toolsHome}#${cat.id}`}>{cat.name}</a> <span>›</span>

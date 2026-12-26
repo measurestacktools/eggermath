@@ -66,6 +66,10 @@ form?.querySelectorAll('input[type=range]').forEach(r => {
   upd()
 })
 
+const AUTOSTART_CATS = new Set(['image', 'pdf'])
+const isAutostart = AUTOSTART_CATS.has(cfg.cat)
+const hasFileInput = !!form?.querySelector('input[type=file]')
+
 form?.querySelectorAll('.drop').forEach(drop => {
   const input = drop.querySelector('input[type=file]')
   const chips = drop.parentElement.querySelector('[data-chips]')
@@ -96,7 +100,11 @@ form?.querySelectorAll('.drop').forEach(drop => {
     }
   }
   if (!input) return
-  input.addEventListener('change', render)
+  input.addEventListener('change', () => {
+    render()
+    // Dropzone-autostart (competitor pattern): files chosen → run immediately.
+    if (isAutostart && input.files.length) runTool()
+  })
   ;['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over') }))
   ;['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over') }))
   drop.addEventListener('drop', e => {
@@ -105,6 +113,7 @@ form?.querySelectorAll('.drop').forEach(drop => {
       ;[...e.dataTransfer.files].forEach(f => dt.items.add(f))
       input.files = dt.files
       render()
+      if (isAutostart) runTool()
     }
   })
 })
@@ -179,12 +188,39 @@ function renderResult(res) {
       a.download = f.name
       wrap.appendChild(a)
     }
+    if (res.files.length > 1) {
+      const all = el('button', 'btn file-btn', `${i18n.download} all (${res.files.length})`)
+      all.type = 'button'
+      all.addEventListener('click', () => downloadAllFiles(res.files))
+      wrap.appendChild(all)
+    }
     resultEl.appendChild(wrap)
   }
 }
 
-form?.addEventListener('submit', async (e) => {
-  e.preventDefault()
+async function downloadAllFiles(files) {
+  const { default: JSZip } = await import('https://esm.sh/jszip@3.10.1')
+  const zip = new JSZip()
+  const used = new Map()
+  for (const f of files) {
+    let name = f.name
+    if (used.has(name)) { used.set(name, used.get(name) + 1); name = name.replace(/(\.[^.]+)$/, ` (${used.get(name)})$1`) }
+    else used.set(name, 0)
+    zip.file(name, f.blob)
+  }
+  const blob = await zip.generateAsync({ type: 'blob' })
+  const url = URL.createObjectURL(blob)
+  const a = el('a', 'btn file-btn', i18n.download)
+  a.href = url
+  a.download = (cfg.slug || 'files') + '.zip'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 4000)
+}
+
+async function runTool() {
+  if (!form) return
   const v = {}
   const files = []
   form.querySelectorAll('[name]').forEach(inp => {
@@ -199,7 +235,7 @@ form?.addEventListener('submit', async (e) => {
   })()
   if (!engine) { setStatus(i18n.error + ': engine not found', 'error'); return }
   const submit = form.querySelector('button[type=submit]')
-  submit.disabled = true
+  if (submit) submit.disabled = true
   setStatus('…', 'loading')
   resultEl.hidden = true
   try {
@@ -209,9 +245,29 @@ form?.addEventListener('submit', async (e) => {
   } catch (err) {
     setStatus(err && err.message ? err.message : i18n.error, 'error')
   } finally {
-    submit.disabled = false
+    if (submit) submit.disabled = false
   }
+}
+
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  await runTool()
 })
+
+// Live mode (competitor pattern, our implementation): results update as you
+// type — no button press needed. Debounced 250ms.
+const LIVE_THEMES = new Set(['live', 'split', 'code'])
+if ((LIVE_THEMES.has(cfg.theme) || LIVE_THEMES.has(cfg.cat)) && !hasFileInput) {
+  let timer = null
+  const schedule = () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => runTool(), 250)
+  }
+  form?.addEventListener('input', schedule)
+  form?.addEventListener('change', schedule)
+  // Run once on load so the panel shows a result immediately (like leaders do).
+  schedule()
+}
 
 form?.addEventListener('reset', () => {
   resultEl.hidden = true
