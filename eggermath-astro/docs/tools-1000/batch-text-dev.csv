@@ -1,0 +1,201 @@
+tool_name,category,search_query,est_monthly_searches,tier
+Word Counter,Text,word counter,8100000,S
+Character Counter,Text,character counter,3680000,S
+Letter Counter,Text,letter counter,673000,A
+Case Converter,Text,case converter,1650000,S
+Uppercase Converter,Text,uppercase converter,823000,A
+Lowercase Converter,Text,lowercase converter,673000,A
+Title Case Converter,Text,title case converter,550000,A
+Sentence Case Converter,Text,sentence case converter,450000,A
+Alternating Case Converter,Text,alternating case converter,301000,A
+Inverse Case Converter,Text,inverse case converter,135000,B
+Duplicate Line Remover,Text,remove duplicate lines,246000,A
+Sort Lines Alphabetically,Text,sort lines alphabetically,368000,A
+Reverse Sort Lines,Text,sort lines in reverse order,135000,B
+Text Diff Checker,Text,text diff checker,301000,A
+Find and Replace Online,Text,find and replace online,823000,A
+Remove Duplicate Words,Text,remove duplicate words,246000,A
+Word Frequency Counter,Text,word frequency counter,201000,A
+Sentence Counter,Text,sentence counter,165000,B
+Paragraph Counter,Text,paragraph counter,110000,B
+Reading Time Calculator,Text,reading time calculator,201000,A
+Remove Line Breaks,Text,remove line breaks online,301000,A
+Reverse Text,Text,reverse text online,246000,A
+Reverse Words,Text,reverse words online,165000,B
+Reverse Lines,Text,reverse lines online,110000,B
+Strip HTML Tags,Text,strip html tags online,246000,A
+Extract Emails from Text,Text,extract emails from text,201000,A
+Extract URLs from Text,Text,extract urls from text,165000,B
+Extract Phone Numbers from Text,Text,extract phone numbers from text,135000,B
+Lorem Ipsum Generator,Text,lorem ipsum generator,823000,A
+Slug Generator,Text,slug generator,301000,A
+Text to Speech Online,Text,text to speech online,1650000,S
+Speech to Text Online,Text,speech to text online,2460000,S
+Grammar Checker Online,Text,grammar checker online,550000,A
+Text to Binary Encoder,Text,text to binary converter,201000,A
+Binary to Text Decoder,Text,binary to text converter,165000,B
+Text to Hex Converter,Text,text to hex converter,135000,B
+Hex to Text Converter,Text,hex to text converter,110000,B
+Text to Octal Converter,Text,text to octal converter,33100,B
+Text to Morse Code Converter,Text,text to morse code converter,301000,A
+Morse Code to Text Decoder,Text,morse code to text converter,201000,A
+ROT13 Converter,Text,rot13 encoder decoder,165000,B
+Caesar Cipher Converter,Text,caesar cipher encoder decoder,135000,B
+Atbash Cipher Converter,Text,atbash cipher converter,82300,B
+Vigenere Cipher Converter,Text,vigenere cipher converter,60500,B
+Capitalize Sentences Online,Text,capitalize sentences online,201000,A
+Whitespace Remover,Text,remove whitespace online,110000,B
+Remove Empty Lines,Text,remove empty lines online,165000,B
+Shuffle Words,Text,shuffle words online,82300,B
+Shuffle Lines,Text,shuffle lines online,74000,B
+Repeat Text Generator,Text,repeat text generator,110000,B
+Word Occurrence Counter,Text,count word occurrences online,165000,B
+Word Unscrambler,Text,word unscrambler,550000,A
+Anagram Finder,Text,anagram finder,405000,A
+Palindrome Checker,Text,palindrome checker,246000,A
+Essay Word Counter,Text,essay word counter,301000,A
+APA Citation Generator,Text,apa citation generator,823000,A
+MLA Citation Generator,Text,mla citation generator,673000,A
+Chicago Citation Generator,Text,chicago citation generator,301000,A
+Bibliography Formatter,Text,bibliography generator,201000,A
+Remove Duplicate Sentences,Text,remove duplicate sentences,60500,B
+Lines to Comma Separated List,Text,lines to comma separated list,110000,B
+Comma Separated List to Lines,Text,comma separated list to lines,82300,B
+Add Prefix to Lines,Text,add prefix to lines online,60500,B
+Add Suffix to Lines,Text,add suffix to lines online,60500,B
+Add Line Numbers Online,Text,add line numbers online,135000,B
+Remove Line Numbers,Text,remove line numbers online,74000,B
+Remove Special Characters,Text,remove special characters online,246000,A
+Remove Numbers from Text,Text,remove numbers from text,110000,B
+Remove Letters from Text,Text,remove letters from text,74000,B
+Number Extractor from Text,Text,extract numbers from text,90500,B
+Word Extractor Online,Text,extract words from text,60500,B
+Text Summarizer Online,Text,text summarizer online,165000,B
+Flip Text Upside Down,Text,upside down text generator,201000,A
+Mirror Text Generator,Text,mirror text generator,110000,B
+ASCII Art Text Generator,Text,ascii art text generator,301000,A
+Text to ASCII Converter,Text,text to ascii converter,135000,B
+Pig Latin Translator,Text,pig latin translator,201000,A
+Leet Speak Converter,Text,leet speak translator,110000,B
+Vaporwave Text Generator,Text,vaporwave text generator,165000,B
+Cursive Text Generator,Text,cursive text generator,823000,A
+Bold Text Generator,Text,bold text generator,368000,A
+Italic Text Generator,Text,italic text generator,246000,A
+Strikethrough Text Generator,Text,strikethrough text generator,201000,A
+Underline Text Generator,Text,underline text generator,165000,B
+Superscript Text Generator,Text,superscript text generator,82300,B
+Subscript Text Generator,Text,subscript text generator,82300,B
+Small Text Generator,Text,small text generator,301000,A
+Glitch Text Generator,Text,glitch text generator,165000,B
+Zalgo Text Generator,Text,zalgo text generator,110000,B
+Circled Text Generator,Text,circled text generator,135000,B
+Random Sentence Generator,Text,random sentence generator,110000,B
+Random Paragraph Generator,Text,random paragraph generator,201000,A
+Letter Frequency Counter,Text,letter frequency counter,74000,B
+Keyword Density Checker,Text,keyword density checker,165000,B
+Unique Word Counter,Text,unique word counter,135000,B
+Duplicate Word Highlighter,Text,duplicate word finder,90500,B
+Remove Extra Spaces,Text,remove extra spaces online,246000,A
+Text Justifier Online,Text,text justifier online,40500,B
+Words to Number Converter,Text,words to numbers converter,110000,B
+Number to Words Converter,Text,number to words converter,301000,A
+JSON Formatter,Developer,json formatter,3680000,S
+JSON Validator,Developer,json validator,1650000,S
+JSON Minifier,Developer,json minifier,823000,A
+JSON Viewer Online,Developer,json viewer online,673000,A
+JSON to CSV Converter,Developer,json to csv converter,1350000,S
+CSV to JSON Converter,Developer,csv to json converter,1650000,S
+XML Formatter,Developer,xml formatter,1100000,S
+XML Validator,Developer,xml validator,550000,A
+YAML Formatter,Developer,yaml formatter,301000,A
+YAML Validator,Developer,yaml validator,201000,A
+TOML Formatter,Developer,toml formatter,40500,B
+SQL Formatter,Developer,sql formatter,1100000,S
+JSON to XML Converter,Developer,json to xml converter,550000,A
+XML to JSON Converter,Developer,xml to json converter,673000,A
+YAML to JSON Converter,Developer,yaml to json converter,368000,A
+JSON to YAML Converter,Developer,json to yaml converter,368000,A
+TOML to JSON Converter,Developer,toml to json converter,33100,B
+HTML Formatter,Developer,html formatter,1650000,S
+HTML Beautifier,Developer,html beautifier,301000,A
+CSS Formatter,Developer,css formatter,550000,A
+CSS Minifier,Developer,css minifier,368000,A
+JavaScript Formatter,Developer,javascript formatter,673000,A
+JavaScript Beautifier,Developer,javascript beautifier,301000,A
+JavaScript Minifier,Developer,javascript minifier,246000,A
+Base64 Encode Text,Developer,base64 encode online,1100000,S
+Base64 Decode Text,Developer,base64 decode online,1650000,S
+Base64 Encode File,Developer,base64 encode file online,301000,A
+Base64 Decode File,Developer,base64 decode file online,246000,A
+URL Encoder,Developer,url encoder online,823000,A
+URL Decoder,Developer,url decoder online,673000,A
+HTML Entities Encoder,Developer,html entities encoder,165000,B
+HTML Entities Decoder,Developer,html entities decoder,135000,B
+Quoted Printable Encoder,Developer,quoted printable encoder,33100,B
+Quoted Printable Decoder,Developer,quoted printable decoder,27100,C
+Punycode Converter,Developer,punycode converter,60500,B
+JWT Decoder,Developer,jwt decoder online,823000,A
+UUID Generator,Developer,uuid generator,1650000,S
+UUID Validator,Developer,uuid validator,74000,B
+MD5 Hash Generator,Developer,md5 hash generator,823000,A
+SHA1 Hash Generator,Developer,sha1 hash generator,368000,A
+SHA256 Hash Generator,Developer,sha256 hash generator,1100000,S
+SHA512 Hash Generator,Developer,sha512 hash generator,135000,B
+HMAC Generator,Developer,hmac generator online,110000,B
+Bcrypt Hash Generator,Developer,bcrypt hash generator,368000,A
+Bcrypt Password Checker,Developer,bcrypt password checker,201000,A
+Regex Tester Online,Developer,regex tester online,1350000,S
+Regex Match Counter,Developer,regex match counter,60500,B
+Cron Parser,Developer,cron parser online,201000,A
+Cron Expression Generator,Developer,cron expression generator,246000,A
+Unix Timestamp Converter,Developer,unix timestamp converter,823000,A
+Timestamp to Date Converter,Developer,timestamp to date converter,368000,A
+Epoch Time Converter,Developer,epoch converter online,301000,A
+Hex to RGB Color Converter,Developer,hex to rgb converter,1100000,S
+RGB to Hex Color Converter,Developer,rgb to hex converter,823000,A
+HSL to RGB Converter,Developer,hsl to rgb converter,201000,A
+RGB to HSL Converter,Developer,rgb to hsl converter,246000,A
+CSS Gradient Generator,Developer,css gradient generator,673000,A
+Box Shadow Generator,Developer,box shadow generator,550000,A
+Border Radius Generator,Developer,border radius generator,368000,A
+Markdown Editor Online,Developer,markdown editor online,301000,A
+Markdown to HTML Converter,Developer,markdown to html converter,201000,A
+HTML to Markdown Converter,Developer,html to markdown converter,368000,A
+JSON Diff Checker,Developer,json diff checker,165000,B
+Code Beautifier,Developer,code beautifier online,246000,A
+TypeScript to JavaScript Transpiler,Developer,typescript to javascript converter,110000,B
+JavaScript Playground Online,Developer,javascript playground online,301000,A
+ASCII Table Online,Developer,ascii table online,673000,A
+Unicode Lookup,Developer,unicode lookup online,135000,B
+Unicode Character Search,Developer,unicode character search,110000,B
+Emoji Search,Developer,emoji search picker,1650000,S
+Keycode Finder,Developer,javascript keycode finder,368000,A
+HTTP Status Codes Lookup,Developer,http status codes list,246000,A
+MIME Type Lookup,Developer,mime type lookup,201000,A
+User Agent Parser,Developer,user agent parser online,82300,B
+Random String Generator,Developer,random string generator,368000,A
+Random Token Generator,Developer,random token generator,165000,B
+Secure Password Generator,Developer,secure password generator,550000,A
+Fake Name Generator,Developer,fake name generator,673000,A
+Fake Email Generator,Developer,fake email generator,301000,A
+Fake Phone Number Generator,Developer,fake phone number generator,246000,A
+Fake Address Generator,Developer,fake address generator,201000,A
+Fake Credit Card Generator,Developer,fake credit card number generator,165000,B
+Barcode Generator Online,Developer,barcode generator online,550000,A
+QR Code Generator,Developer,qr code generator,3680000,S
+Developer Lorem Ipsum Generator,Developer,lorem ipsum generator for developers,27100,C
+JavaScript String Escaper,Developer,javascript string escape online,60500,B
+JavaScript String Unescaper,Developer,javascript string unescape online,40500,B
+HTML Escape Converter,Developer,html escape online,110000,B
+Escape Regex Online,Developer,escape regex online,33100,B
+Hex to Base64 Converter,Developer,hex to base64 converter,74000,B
+Base64 to Hex Converter,Developer,base64 to hex converter,60500,B
+Binary to Hex Converter,Developer,binary to hex converter,110000,B
+Hex to Binary Converter,Developer,hex to binary converter,110000,B
+Number Base Converter,Developer,number base converter online,201000,A
+Byte Size Converter,Developer,byte converter online,135000,B
+Bitwise Calculator Online,Developer,bitwise calculator online,74000,B
+URL Parser Online,Developer,url parser online,110000,B
+Query String Parser,Developer,query string parser online,82300,B
+Htpasswd Generator,Developer,htpasswd generator online,33100,B
+Random Hex Generator,Developer,random hex generator,60500,B

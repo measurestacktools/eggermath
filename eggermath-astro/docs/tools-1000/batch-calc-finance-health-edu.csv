@@ -1,0 +1,201 @@
+tool_name,category,search_query,est_monthly_searches,tier
+Percentage Calculator,Calculators,percentage calculator,5500000,S
+Percentage Increase Calculator,Calculators,percentage increase calculator,1650000,S
+Percentage Decrease Calculator,Calculators,percentage decrease calculator,550000,S
+Percentage Difference Calculator,Calculators,percentage difference calculator,673000,S
+Percentage Change Calculator,Calculators,percentage change calculator,823000,S
+Age Calculator,Calculators,age calculator,3680000,S
+Date Difference Calculator,Calculators,date difference calculator,673000,S
+Days Between Dates Calculator,Calculators,days between dates calculator,1100000,S
+Week Number Calculator,Calculators,week number calculator,301000,A
+Average Calculator,Calculators,average calculator,550000,S
+Mean Median Mode Calculator,Calculators,mean median mode calculator,135000,A
+Scientific Calculator,Calculators,scientific calculator,3680000,S
+Fraction Calculator,Calculators,fraction calculator,1220000,S
+Fraction to Decimal Calculator,Calculators,fraction to decimal calculator,301000,A
+Decimal to Fraction Calculator,Calculators,decimal to fraction calculator,246000,A
+Quadratic Formula Calculator,Calculators,quadratic formula calculator,550000,S
+Slope Calculator,Calculators,slope calculator,301000,A
+Equation Solver,Calculators,equation solver,823000,S
+Triangle Area Calculator,Calculators,triangle area calculator,201000,A
+Circle Area Calculator,Calculators,circle area calculator,246000,A
+Area Calculator,Calculators,area calculator,673000,S
+Perimeter Calculator,Calculators,perimeter calculator,550000,S
+Volume Calculator,Calculators,volume calculator,673000,S
+Circumference Calculator,Calculators,circumference calculator,135000,A
+Trigonometry Calculator,Calculators,trigonometry calculator,165000,A
+Logarithm Calculator,Calculators,logarithm calculator,201000,A
+Exponent Calculator,Calculators,exponent calculator,135000,A
+Factorial Calculator,Calculators,factorial calculator,165000,A
+LCM Calculator,Calculators,lcm calculator,301000,A
+GCD Calculator,Calculators,gcd calculator,135000,A
+Prime Number Checker,Calculators,prime number checker,49500,B
+Prime Factorization Calculator,Calculators,prime factorization calculator,110000,A
+Binary Calculator,Calculators,binary calculator,110000,A
+Hexadecimal Calculator,Calculators,hexadecimal calculator,49500,B
+Octal Calculator,Calculators,octal calculator,33100,B
+Roman Numeral Converter,Calculators,roman numeral converter,165000,A
+Number to Words Converter,Calculators,number to words converter,201000,A
+GPA Calculator,Calculators,gpa calculator,823000,S
+Grade Calculator,Calculators,grade calculator,301000,A
+Final Grade Calculator,Calculators,final grade calculator,165000,A
+Unit Converter,Converters,unit converter,2710000,S
+Length Converter,Converters,length converter,201000,A
+Weight Converter,Converters,weight converter,201000,A
+Temperature Converter,Converters,temperature converter,301000,A
+Volume Converter,Converters,volume converter,165000,A
+Area Converter,Converters,area converter,135000,A
+Speed Converter,Converters,speed converter,110000,A
+Data Storage Converter,Converters,data storage converter,49500,B
+Time Converter,Converters,time converter,673000,S
+Currency Converter,Converters,currency converter,5500000,S
+Time Zone Converter,Converters,time zone converter,1350000,S
+KG to LBS Converter,Converters,kg to lbs converter,1220000,S
+LBS to KG Converter,Converters,lbs to kg converter,823000,S
+Celsius to Fahrenheit Converter,Converters,celsius to fahrenheit converter,1650000,S
+Fahrenheit to Celsius Converter,Converters,fahrenheit to celsius converter,1220000,S
+Inches to CM Converter,Converters,inches to cm converter,823000,S
+CM to Inches Converter,Converters,cm to inches converter,673000,S
+Feet to Meters Converter,Converters,feet to meters converter,550000,S
+Meters to Feet Converter,Converters,meters to feet converter,368000,A
+Miles to Kilometers Converter,Converters,miles to kilometers converter,1650000,S
+Kilometers to Miles Converter,Converters,kilometers to miles converter,1220000,S
+Cups to Grams Converter,Converters,cups to grams converter,823000,S
+Grams to Cups Converter,Converters,grams to cups converter,673000,S
+Litres to Gallons Converter,Converters,liters to gallons converter,301000,A
+Stone to Pounds Converter,Converters,stone to pounds converter,246000,A
+Mortgage Calculator,Finance,mortgage calculator,3680000,S
+Loan Calculator,Finance,loan calculator,1650000,S
+EMI Calculator,Finance,emi calculator,2710000,S
+Car Loan Calculator,Finance,car loan calculator,823000,S
+Simple Interest Calculator,Finance,simple interest calculator,1220000,S
+Compound Interest Calculator,Finance,compound interest calculator,1650000,S
+Salary Calculator,Finance,salary calculator,673000,S
+Hourly Wage to Yearly Salary Calculator,Finance,hourly to yearly salary calculator,301000,A
+Tip Calculator,Finance,tip calculator,1220000,S
+Discount Calculator,Finance,discount calculator,823000,S
+Profit Margin Calculator,Finance,profit margin calculator,301000,A
+ROI Calculator,Finance,roi calculator,301000,A
+SIP Calculator,Finance,sip calculator,1650000,S
+FD Calculator,Finance,fd calculator,1220000,S
+PPF Calculator,Finance,ppf calculator,1100000,S
+Gratuity Calculator,Finance,gratuity calculator,201000,A
+GST Calculator,Finance,gst calculator,1220000,S
+Income Tax Calculator,Finance,income tax calculator,1220000,S
+Rent Calculator,Finance,rent calculator,165000,A
+Electricity Bill Calculator,Finance,electricity bill calculator,246000,A
+Petrol Cost Calculator,Finance,petrol cost calculator,110000,A
+Bitcoin to USD Converter,Finance,bitcoin to usd converter,301000,A
+GST Invoice Generator,Finance,gst invoice generator,201000,A
+Invoice Generator,Finance,invoice generator,1350000,S
+Receipt Generator,Finance,receipt generator,301000,A
+Retirement Calculator,Finance,retirement calculator,550000,S
+Investment Calculator,Finance,investment calculator,823000,S
+Break Even Calculator,Finance,break even calculator,135000,A
+Amortization Calculator,Finance,amortization calculator,301000,A
+Debt Payoff Calculator,Finance,debt payoff calculator,246000,A
+Savings Calculator,Finance,savings calculator,550000,S
+Interest Rate Calculator,Finance,interest rate calculator,201000,A
+Paycheck Calculator,Finance,paycheck calculator,823000,S
+Sales Tax Calculator,Finance,sales tax calculator,550000,S
+Markup Calculator,Finance,markup calculator,165000,A
+BMI Calculator,Health,bmi calculator,3680000,S
+BMR Calculator,Health,bmr calculator,823000,S
+TDEE Calculator,Health,tdee calculator,1100000,S
+Calorie Calculator,Health,calorie calculator,2710000,S
+Ideal Weight Calculator,Health,ideal weight calculator,550000,S
+Body Fat Percentage Calculator,Health,body fat percentage calculator,301000,A
+Pregnancy Due Date Calculator,Health,pregnancy due date calculator,823000,S
+Ovulation Calculator,Health,ovulation calculator,1220000,S
+Conception Calculator,Health,conception calculator,550000,S
+Period Calculator,Health,period calculator,1650000,S
+Pregnancy Week Calculator,Health,pregnancy week calculator,301000,A
+How Many Weeks Pregnant Calculator,Health,how many weeks pregnant calculator,246000,A
+Water Intake Calculator,Health,water intake calculator,201000,A
+Sleep Calculator,Health,sleep calculator,550000,S
+BAC Calculator,Health,bac calculator,246000,A
+Protein Intake Calculator,Health,protein intake calculator,201000,A
+Macros Calculator,Health,macros calculator,301000,A
+Maximum Heart Rate Calculator,Health,maximum heart rate calculator,165000,A
+Heart Rate Zones Calculator,Health,heart rate zones calculator,110000,A
+Running Pace Calculator,Health,running pace calculator,301000,A
+Swimming Pace Calculator,Health,swimming pace calculator,33100,B
+Cycling Power Calculator,Health,cycling power calculator,49500,B
+VO2 Max Calculator,Health,vo2 max calculator,135000,A
+1RM Calculator,Health,1rm calculator,110000,A
+Bench Press Max Calculator,Health,bench press max calculator,60500,B
+Calories Burned Calculator,Health,calories burned calculator,673000,S
+Steps to Calories Calculator,Health,steps to calories calculator,110000,A
+Gestational Age Calculator,Health,gestational age calculator,165000,A
+Child Growth Percentile Calculator,Health,child growth percentile calculator,74000,B
+Child BMI Calculator,Health,child bmi calculator,135000,A
+Lean Body Mass Calculator,Health,lean body mass calculator,110000,A
+Waist to Hip Ratio Calculator,Health,waist to hip ratio calculator,135000,A
+Pregnancy Weight Gain Calculator,Health,pregnancy weight gain calculator,110000,A
+Child Height Predictor Calculator,Health,child height predictor calculator,49500,B
+Sleep Debt Calculator,Health,sleep debt calculator,33100,B
+REM Sleep Calculator,Health,rem sleep calculator,74000,B
+Running Calories Burned Calculator,Health,running calories burned calculator,135000,A
+Cycling Calories Burned Calculator,Health,cycling calories burned calculator,90500,B
+Walking Calories Burned Calculator,Health,walking calories burned calculator,110000,A
+Swimming Calories Burned Calculator,Health,swimming calories burned calculator,74000,B
+Hydration Calculator,Health,hydration calculator,49500,B
+Blood Pressure Calculator,Health,blood pressure calculator,110000,A
+Body Surface Area Calculator,Health,body surface area calculator,90500,B
+Healthy Weight Calculator,Health,healthy weight calculator,74000,B
+Calorie Deficit Calculator,Health,calorie deficit calculator,165000,A
+Weight Loss Calculator,Health,weight loss calculator,301000,A
+Carbohydrate Intake Calculator,Health,carbohydrate intake calculator,49500,B
+Fat Intake Calculator,Health,fat intake calculator,33100,B
+Fiber Intake Calculator,Health,fiber intake calculator,27400,B
+Heart Rate Recovery Calculator,Health,heart rate recovery calculator,18100,C
+APA Citation Generator,Education,apa citation generator,301000,A
+MLA Citation Generator,Education,mla citation generator,301000,A
+Chicago Citation Generator,Education,chicago citation generator,165000,A
+Harvard Citation Generator,Education,harvard citation generator,110000,A
+Bibliography Generator,Education,bibliography generator,201000,A
+Word Counter,Education,word counter,2710000,S
+Essay Word Counter,Education,essay word counter,135000,A
+Character Counter,Education,character counter,823000,S
+Thesis Statement Generator,Education,thesis statement generator,110000,A
+Flashcard Maker,Education,flashcard maker,246000,A
+Quiz Maker,Education,quiz maker,550000,S
+Random Name Picker,Education,random name picker,301000,A
+Pomodoro Study Timer,Education,pomodoro study timer,165000,A
+Study Timer,Education,study timer,135000,A
+Class Timetable Generator,Education,class timetable generator,49500,B
+Attendance Calculator,Education,attendance calculator,201000,A
+Attendance Percentage Calculator,Education,attendance percentage calculator,135000,A
+CGPA to Percentage Converter,Education,cgpa to percentage converter,550000,S
+Percentage to CGPA Converter,Education,percentage to cgpa converter,450000,A
+Marks Percentage Calculator,Education,marks percentage calculator,246000,A
+SGPA Calculator,Education,sgpa calculator,201000,A
+CGPA Calculator,Education,cgpa calculator,301000,A
+Weighted GPA Calculator,Education,weighted gpa calculator,90500,B
+Letter Grade Converter,Education,letter grade converter,135000,A
+Molarity Calculator,Education,molarity calculator,165000,A
+Dilution Calculator,Education,dilution calculator,74000,B
+Speed Calculator,Education,speed calculator,201000,A
+Velocity Calculator,Education,velocity calculator,110000,A
+Acceleration Calculator,Education,acceleration calculator,135000,A
+Force Calculator,Education,force calculator,110000,A
+Ohm's Law Calculator,Education,ohms law calculator,110000,A
+Kinematics Calculator,Education,kinematics calculator,33100,B
+Interactive Periodic Table,Education,interactive periodic table,301000,A
+Multiplication Table Generator,Education,multiplication table generator,110000,A
+Square Root Table Generator,Education,square root table generator,27400,B
+Vocabulary Flashcard Generator,Education,vocabulary flashcard generator,49500,B
+Grammar Checker,Education,grammar checker,1350000,S
+Sentence Counter,Education,sentence counter,49500,B
+Reading Time Calculator,Education,reading time calculator,135000,A
+Syllable Counter,Education,syllable counter,74000,B
+Multiplication Worksheet Generator,Education,multiplication worksheet generator,74000,B
+Division Worksheet Generator,Education,division worksheet generator,60500,B
+Addition Worksheet Generator,Education,addition worksheet generator,90500,B
+Subtraction Worksheet Generator,Education,subtraction worksheet generator,74000,B
+Handwriting Practice Worksheet Generator,Education,handwriting practice worksheet generator,49500,B
+Research Question Generator,Education,research question generator,18100,C
+Essay Outline Generator,Education,essay outline generator,110000,A
+Paragraph Generator,Education,paragraph generator,301000,A
+Random Word Generator,Education,random word generator,201000,A
+Telling Time Worksheet Generator,Education,telling time worksheet generator,33100,B

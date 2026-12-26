@@ -1,0 +1,201 @@
+tool_name,category,search_query,est_monthly_searches,tier
+Text Summarizer,AI,text summarizer online,673000,S
+Keyword Extractor,AI,keyword extractor online,368000,A
+Sentiment Analyzer,AI,sentiment analyzer online,201000,A
+Language Detector,AI,language detector online,110000,A
+Grammar Checker,AI,grammar checker online,1240000,S
+Spelling Checker,AI,spelling checker online,550000,S
+Readability Checker,AI,readability checker online,74000,B
+Synonym Finder,AI,synonym finder thesaurus,301000,A
+Rhyming Dictionary,AI,rhyming dictionary,246000,A
+Book Title Generator,AI,book title generator,74000,B
+Story Title Generator,AI,story title generator,49500,B
+Business Name Generator,AI,business name generator,823000,S
+Social Media Caption Generator,AI,social media caption generator,88000,B
+Hashtag Generator,AI,hashtag generator,368000,A
+Motivational Quote Generator,AI,motivational quote generator,110000,A
+Random Quote Generator,AI,random quote generator,201000,A
+Joke Generator,AI,joke generator,135000,A
+Poem Generator,AI,poem generator,246000,A
+Haiku Generator,AI,haiku generator,49500,B
+Rap Verse Generator,AI,rap verse generator,40500,B
+Formal Letter Generator,AI,formal letter generator,33100,B
+Resume Summary Generator,AI,resume summary generator,135000,A
+Cover Letter Generator,AI,cover letter generator,201000,A
+Email Subject Line Generator,AI,email subject line generator,49500,B
+Headline Generator,AI,headline generator,90500,B
+Slogan Generator,AI,slogan generator,135000,A
+Tagline Generator,AI,tagline generator,60500,B
+Nickname Generator,AI,nickname generator,246000,A
+Pet Name Generator,AI,pet name generator,165000,A
+Baby Name Generator,AI,baby name generator,368000,A
+Fantasy Character Name Generator,AI,fantasy character name generator,110000,A
+Sci Fi Character Name Generator,AI,sci fi character name generator,49500,B
+Monster Name Generator,AI,monster name generator,40500,B
+Magic Item Name Generator,AI,magic item name generator,33100,B
+Password Phrase Generator,AI,password phrase generator,27100,B
+Mnemonic Generator,AI,mnemonic generator,22200,B
+Writing Prompt Generator,AI,writing prompt generator,181000,A
+Riddle Generator,AI,riddle generator,60500,B
+Acronym Generator,AI,acronym generator,90500,B
+Character Backstory Generator,AI,character backstory generator,40500,B
+MP3 Cutter,Media,mp3 cutter online,1650000,S
+Audio Trimmer,Media,audio trimmer online,368000,A
+Audio Merger,Media,merge audio online,301000,A
+Audio Converter,Media,audio converter online,823000,S
+Video Compressor,Media,video compressor online,1240000,S
+Video to GIF Maker,Media,video to gif maker online,673000,S
+GIF Resizer,Media,gif resizer online,165000,A
+GIF Maker from Images,Media,gif maker from images,246000,A
+Video Trimmer,Media,video trimmer online,550000,S
+Screen Recorder,Media,screen recorder online,823000,S
+Webcam Recorder,Media,webcam recorder online,301000,A
+Voice Recorder,Media,voice recorder online,550000,S
+Metronome,Media,metronome online,823000,S
+BPM Tapper,Media,bpm tapper online,135000,A
+Tone Generator,Media,tone generator online,201000,A
+Online Piano Keyboard,Media,online piano keyboard,1650000,S
+Guitar Tuner,Media,guitar tuner online,823000,S
+Drum Pad,Media,drum pad online,368000,A
+Soundboard,Media,soundboard online,301000,A
+White Noise Generator,Media,white noise generator,246000,A
+Rain Sounds Mixer,Media,rain sounds mixer,90500,B
+Video Speed Changer,Media,video speed changer online,165000,A
+Slideshow Maker,Media,slideshow maker online,368000,A
+Subtitle Editor,Media,subtitle editor online,165000,A
+Subtitle Converter,Media,subtitle converter online,135000,A
+Audio Visualizer,Media,audio visualizer online,74000,B
+Spectrum Analyzer,Media,spectrum analyzer online,90500,B
+Decibel Meter,Media,decibel meter online,135000,A
+Pitch Detector,Media,pitch detector online,110000,A
+Video Resizer,Media,video resizer online,301000,A
+Video Rotator,Media,rotate video online,201000,A
+Audio Speed Changer,Media,audio speed changer online,135000,A
+Voice Changer,Media,voice changer online,246000,A
+Instrument Tuner,Media,instrument tuner online,60500,B
+Guitar Chord Finder,Media,guitar chord finder,110000,A
+Audio Reverser,Media,reverse audio online,74000,B
+Audio Looper,Media,audio looper online,49500,B
+Ambient Sound Mixer,Media,ambient sound mixer,40500,B
+Photo Booth Online,Media,photo booth online,135000,A
+Webcam Mirror,Media,webcam mirror online,74000,B
+Pomodoro Timer,Utility,pomodoro timer online,823000,S
+Stopwatch Online,Utility,stopwatch online,368000,A
+Countdown Timer,Utility,countdown timer online,823000,S
+Alarm Clock Online,Utility,alarm clock online,550000,S
+World Clock,Utility,world clock online,673000,S
+Days Counter,Utility,days counter online,110000,A
+Live Age Ticker,Utility,live age ticker online,49500,B
+Unit Price Calculator,Utility,unit price calculator,74000,B
+Split Bill Calculator,Utility,split bill calculator,165000,A
+Group Expense Splitter,Utility,group expense splitter,27100,B
+Spinning Prize Wheel,Utility,spinning prize wheel,550000,S
+Random Name Picker Wheel,Utility,random name picker wheel,301000,A
+Raffle Ticket Generator,Utility,raffle ticket generator,49500,B
+Number Drawing Tool,Utility,random number drawing tool,33100,B
+Sample Size Calculator,Utility,sample size calculator,90500,B
+Water Reminder Timer,Utility,water reminder timer,22200,B
+Break Reminder Timer,Utility,break reminder timer,18100,C
+Eye Strain Timer,Utility,eye strain timer online,27100,B
+Dream Dictionary,Utility,dream dictionary,135000,A
+Daily Horoscope,Utility,daily horoscope,823000,S
+Tarot Reader,Utility,tarot card reading online,246000,A
+Numerology Calculator,Utility,numerology calculator,368000,A
+Angel Number Meaning,Utility,angel number meaning,201000,A
+Zodiac Dates Lookup,Utility,star sign dates calculator,110000,A
+Lucky Number Generator,Utility,lucky number generator,165000,A
+Birthday Countdown,Utility,birthday countdown,110000,A
+New Year Countdown,Utility,new year countdown,201000,A
+Christmas Countdown,Utility,christmas countdown,368000,A
+Eid Countdown,Utility,eid countdown,135000,A
+Ramadan Countdown,Utility,ramadan countdown,135000,A
+Prayer Times,Utility,prayer times online,550000,S
+Qibla Finder,Utility,qibla finder online,165000,A
+Compass Online,Utility,compass online,301000,A
+Bubble Level Online,Utility,bubble level online,135000,A
+Protractor Online,Utility,protractor online,110000,A
+Screen Ruler,Utility,screen ruler online,135000,A
+Screen Tester,Utility,screen tester online,90500,B
+Keyboard Tester,Utility,keyboard tester online,368000,A
+Mouse Tester,Utility,mouse tester online,135000,A
+Gamepad Tester,Utility,gamepad tester online,110000,A
+Microphone Tester,Utility,microphone tester online,301000,A
+Webcam Tester,Utility,webcam tester online,201000,A
+Speaker Test,Utility,speaker test online,165000,A
+Left Right Ear Test,Utility,left right ear test online,49500,B
+Color Blindness Test,Utility,color blindness test online,246000,A
+Vision Test Chart,Utility,vision test chart online,135000,A
+Reflex Timer Game,Utility,reflex timer game,27100,B
+Reaction Time Test,Utility,reaction time test,673000,S
+Typing Speed Test,Utility,typing speed test online,1240000,S
+Typing Practice,Utility,typing practice online,550000,S
+Handwriting Converter,Utility,handwriting converter online,165000,A
+Cursive Text Generator,Utility,cursive text generator online,135000,A
+Fancy Text Generator,Utility,fancy text generator online,823000,S
+Invisible Character Copier,Utility,invisible character copy paste,135000,A
+Zero Width Character Copier,Utility,zero width character copier,60500,B
+Symbol Keyboard,Utility,symbol keyboard online,74000,B
+Kaomoji Picker,Utility,kaomoji picker,49500,B
+Emoji Keyboard,Utility,emoji keyboard online,368000,A
+Emoticon Maker,Utility,emoticon maker,33100,B
+ASCII Art Generator,Utility,ascii art generator,165000,A
+Gift Certificate Maker,Utility,gift certificate maker,40500,B
+Award Certificate Maker,Utility,award certificate maker,49500,B
+ID Card Maker,Utility,id card maker online,90500,B
+Badge Maker,Utility,badge maker online,33100,B
+Name Tag Maker,Utility,name tag maker online,27100,B
+Seating Chart Maker,Utility,seating chart maker online,40500,B
+Scratch Card Simulator,Utility,scratch card simulator online,27100,B
+Slot Machine Simulator,Utility,slot machine simulator online,135000,A
+Random Roulette Wheel,Utility,random roulette wheel online,90500,B
+Chess Clock,Utility,chess clock online,110000,A
+Interval Timer,Utility,interval timer online,74000,B
+Presentation Timer,Utility,presentation timer online,22200,B
+Morse Code Translator,Utility,morse code translator online,246000,A
+Braille Translator,Utility,braille translator online,135000,A
+NATO Phonetic Alphabet Converter,Utility,nato phonetic alphabet converter,49500,B
+Binary Translator,Utility,binary translator online,165000,A
+Roman Numeral Converter,Utility,roman numeral converter,201000,A
+Text to Speech Reader,Utility,text to speech online,368000,A
+Speech to Text Transcriber,Utility,speech to text online,301000,A
+Caesar Cipher Tool,Utility,caesar cipher tool online,74000,B
+Would You Rather Generator,Fun,would you rather generator,368000,A
+Truth or Dare Generator,Fun,truth or dare generator,301000,A
+Never Have I Ever Generator,Fun,never have i ever generator,201000,A
+Two Truths and a Lie Generator,Fun,two truths and a lie generator,74000,B
+Random Question Generator,Fun,random question generator,165000,A
+Icebreaker Questions Generator,Fun,icebreaker questions generator,110000,A
+This or That Questions,Fun,this or that questions generator,135000,A
+Personality Quiz Maker,Fun,personality quiz maker,74000,B
+Zodiac Compatibility Checker,Fun,zodiac compatibility checker,165000,A
+Birthstone Finder,Fun,birthstone finder,110000,A
+Day You Were Born,Fun,day you were born calculator,90500,B
+Chinese Zodiac Calculator,Fun,chinese zodiac calculator,246000,A
+Moon Phase Calculator,Fun,moon phase calculator,201000,A
+Sunrise Sunset Calculator,Fun,sunrise sunset calculator,165000,A
+Lucky Color of the Day,Fun,lucky color of the day,49500,B
+Daily Affirmation Generator,Fun,daily affirmation generator,110000,A
+Fortune Cookie Generator,Fun,fortune cookie generator,74000,B
+Magic 8 Ball,Fun,magic 8 ball online,368000,A
+Rock Paper Scissors Game,Fun,rock paper scissors online,246000,A
+Random Trivia Quiz,Fun,random trivia quiz online,110000,A
+Idle Clicker Game,Fun,idle clicker game online,90500,B
+Friendship Compatibility Test,Fun,friendship compatibility test,40500,B
+Compliment Generator,Fun,compliment generator,60500,B
+Pickup Line Generator,Fun,pickup line generator,165000,A
+Excuse Generator,Fun,excuse generator,110000,A
+Gift Idea Generator,Fun,gift idea generator,135000,A
+Random Activity Generator,Fun,random activity generator,49500,B
+Bucket List Idea Generator,Fun,bucket list ideas generator,33100,B
+Random Movie Picker,Fun,random movie picker,110000,A
+Random Book Picker,Fun,random book picker,49500,B
+Fortune Teller,Fun,fortune teller online,135000,A
+Emoji Story Maker,Fun,emoji story generator,27100,B
+Emoji Quiz Game,Fun,emoji quiz game online,40500,B
+Flag Quiz Game,Fun,flag quiz game online,90500,B
+Capital City Quiz,Fun,capital city quiz online,74000,B
+Memory Card Game,Fun,memory card game online,135000,A
+Visual Memory Test,Fun,visual memory test online,60500,B
+Number Memory Test,Fun,number memory test online,110000,A
+Handedness Test,Fun,handedness test online,9800,C
+Color Guessing Game,Fun,color guessing game online,49500,B

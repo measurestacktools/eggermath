@@ -1,0 +1,201 @@
+tool_name,category,search_query,est_monthly_searches,tier
+Merge PDF files,PDF,merge pdf,550000,S
+Split PDF,PDF,split pdf,450000,S
+Compress PDF,PDF,compress pdf,500000,S
+PDF to Word converter,PDF,pdf to word,400000,S
+PDF to JPG converter,PDF,pdf to jpg,300000,S
+Word to PDF converter,PDF,word to pdf,350000,S
+Rotate PDF pages online,PDF,rotate pdf,180000,S
+PDF to Excel converter,PDF,pdf to excel,200000,S
+Delete pages from PDF,PDF,delete pages from pdf,150000,A
+Extract pages from PDF,PDF,extract pages from pdf,120000,A
+Reorder PDF pages,PDF,reorder pdf pages,90000,A
+Add page numbers to PDF,PDF,add page numbers to pdf,110000,A
+JPG to PDF converter,PDF,jpg to pdf,280000,S
+Protect PDF with password,PDF,protect pdf with password,85000,A
+Unlock PDF files,PDF,unlock pdf,160000,A
+Add signature to PDF,PDF,sign pdf,95000,A
+Extract text from PDF,PDF,extract text from pdf,80000,A
+PDF to PNG converter,PDF,pdf to png,90000,A
+Excel to PDF converter,PDF,excel to pdf,130000,A
+PowerPoint to PDF converter,PDF,powerpoint to pdf,90000,A
+PDF to PowerPoint converter,PDF,pdf to powerpoint,75000,A
+Add watermark to PDF,PDF,add watermark to pdf,70000,A
+Remove watermark from PDF,PDF,remove watermark from pdf,65000,B
+Add text to PDF,PDF,add text to pdf,85000,A
+Add image to PDF,PDF,add image to pdf,60000,B
+Crop PDF pages,PDF,crop pdf,55000,B
+OCR from PDF,PDF,ocr pdf,85000,A
+Make PDF searchable,PDF,make pdf searchable,25000,B
+PDF metadata viewer,PDF,view pdf metadata,15000,B
+PDF metadata editor,PDF,edit pdf metadata,12000,B
+Compress PDF to 200KB,PDF,compress pdf to 200kb,60000,B
+Compress PDF to 500KB,PDF,compress pdf to 500kb,40000,B
+Compress PDF to 1MB,PDF,compress pdf to 1mb,35000,B
+Compress PDF to 100KB,PDF,compress pdf to 100kb,30000,B
+Split PDF by page range,PDF,split pdf by range,25000,B
+Split PDF into single pages,PDF,split pdf into single pages,20000,B
+PDF to text converter,PDF,pdf to text,70000,A
+HTML to PDF converter,PDF,html to pdf,60000,B
+PDF to HTML converter,PDF,pdf to html,25000,B
+PNG to PDF converter,PDF,png to pdf,110000,A
+PDF to EPUB converter,PDF,pdf to epub,20000,B
+EPUB to PDF converter,PDF,epub to pdf,18000,B
+PDF to SVG converter,PDF,pdf to svg,15000,B
+SVG to PDF converter,PDF,svg to pdf,25000,B
+PDF to TIFF converter,PDF,pdf to tiff,12000,B
+TIFF to PDF converter,PDF,tiff to pdf,15000,B
+PDF to GIF converter,PDF,pdf to gif,6000,C
+GIF to PDF converter,PDF,gif to pdf,5000,C
+PDF to BMP converter,PDF,pdf to bmp,4000,C
+BMP to PDF converter,PDF,bmp to pdf,4000,C
+PDF to WebP converter,PDF,pdf to webp,8000,C
+WebP to PDF converter,PDF,webp to pdf,6000,C
+Resize PDF pages,PDF,resize pdf pages,20000,B
+Convert PDF to A4 size,PDF,convert pdf to a4 size,18000,B
+Convert PDF to Letter size,PDF,pdf to letter size,8000,C
+PDF page size changer,PDF,change pdf page size,15000,B
+Remove blank pages from PDF,PDF,remove blank pages from pdf,22000,B
+Convert PDF to grayscale,PDF,convert pdf to grayscale,14000,B
+Add background to PDF,PDF,add background to pdf,6000,C
+Add header and footer to PDF,PDF,add header footer to pdf,9000,C
+Add stamp to PDF,PDF,add stamp to pdf,7000,C
+Bates stamp PDF pages,PDF,bates numbering pdf,4000,C
+Compare two PDFs,PDF,compare two pdfs,25000,B
+Extract images from PDF,PDF,extract images from pdf,35000,B
+Extract tables from PDF,PDF,extract tables from pdf,30000,B
+PDF table to Excel extractor,PDF,pdf table to excel,15000,B
+Fill PDF form,PDF,fill pdf form,20000,B
+Create fillable PDF form,PDF,create fillable pdf form,9000,C
+Add links to PDF,PDF,add link to pdf,10000,C
+Annotate PDF,PDF,annotate pdf,18000,B
+Draw on PDF,PDF,draw on pdf,15000,B
+Remove annotations from PDF,PDF,remove annotations from pdf,5000,C
+Flatten PDF form,PDF,flatten pdf,8000,C
+Linearize PDF,PDF,linearize pdf,2000,C
+Repair PDF file,PDF,repair pdf online,30000,B
+Optimize PDF for web,PDF,optimize pdf online,12000,B
+PDF booklet maker,PDF,make booklet from pdf,14000,B
+Combine PDF pages on one sheet,PDF,combine pdf pages into one page,8000,C
+Split PDF pages in half,PDF,split pdf pages into two,4000,C
+PDF to PDF/A converter,PDF,pdf to pdf/a,6000,C
+TXT to PDF converter,PDF,txt to pdf,20000,B
+Markdown to PDF converter,PDF,markdown to pdf,9000,C
+PDF to Markdown converter,PDF,pdf to markdown,5000,C
+CSV to PDF converter,PDF,csv to pdf,7000,C
+PDF to CSV converter,PDF,pdf to csv,6000,C
+RTF to PDF converter,PDF,rtf to pdf,3000,C
+Trim PDF pages,PDF,trim pdf,9000,C
+ODT to PDF converter,PDF,odt to pdf,8000,C
+Redact PDF content,PDF,redact pdf,15000,B
+JSON to PDF converter,PDF,json to pdf,2500,C
+PDF to JSON converter,PDF,pdf to json,3000,C
+Batch merge PDF files,PDF,batch merge pdf,7000,C
+Batch compress PDF files,PDF,batch compress pdf,8000,C
+Batch PDF to JPG converter,PDF,batch pdf to jpg,6000,C
+Batch rotate PDF pages,PDF,batch rotate pdf,3000,C
+Batch add watermark to PDF,PDF,batch add watermark to pdf,2500,C
+Batch add page numbers to PDF,PDF,batch add page numbers to pdf,2000,C
+Batch OCR PDF files,PDF,batch ocr pdf,3500,C
+Extract attachments from PDF,PDF,extract attachments from pdf,4500,C
+Count PDF pages,PDF,count pdf pages,6000,C
+Compress image,Image & Media,compress image,250000,S
+Resize image,Image & Media,resize image,220000,S
+JPG to PNG converter,Image & Media,jpg to png,200000,S
+PNG to JPG converter,Image & Media,png to jpg,200000,S
+JPG to WEBP converter,Image & Media,jpg to webp,90000,A
+WEBP to JPG converter,Image & Media,webp to jpg,90000,A
+Crop image online,Image & Media,crop image,150000,A
+Rotate image,Image & Media,rotate image,60000,A
+Remove image background,Image & Media,remove background from image,350000,S
+Image upscaler,Image & Media,upscale image,120000,A
+Compress JPG,Image & Media,compress jpg,140000,A
+Compress PNG,Image & Media,compress png,90000,A
+Compress WEBP,Image & Media,compress webp,20000,B
+PNG to WEBP converter,Image & Media,png to webp,60000,A
+WEBP to PNG converter,Image & Media,webp to png,55000,A
+JPG to AVIF converter,Image & Media,jpg to avif,18000,B
+AVIF to JPG converter,Image & Media,avif to jpg,15000,B
+HEIC to JPG converter,Image & Media,heic to jpg,110000,A
+HEIC to PNG converter,Image & Media,heic to png,25000,B
+GIF to JPG converter,Image & Media,gif to jpg,12000,B
+PNG to GIF converter,Image & Media,png to gif,8000,C
+JPG to GIF converter,Image & Media,jpg to gif,7000,C
+GIF to PNG converter,Image & Media,gif to png,10000,B
+TIFF to JPG converter,Image & Media,tiff to jpg,15000,B
+JPG to TIFF converter,Image & Media,jpg to tiff,8000,C
+BMP to JPG converter,Image & Media,bmp to jpg,9000,C
+Blur faces in video,Image & Media,blur faces in video,8000,C
+Extract video thumbnail,Image & Media,extract thumbnail from video,12000,B
+SVG to PNG converter,Image & Media,svg to png,45000,A
+PNG to ICO converter,Image & Media,png to ico,25000,B
+PNG to SVG converter,Image & Media,png to svg,50000,A
+SVG to JPG converter,Image & Media,svg to jpg,20000,B
+ICO to PNG converter,Image & Media,ico to png,12000,B
+Favicon generator,Image & Media,favicon generator,80000,A
+Flip image,Image & Media,flip image,25000,B
+Grayscale image converter,Image & Media,convert image to grayscale,18000,B
+GIF compressor,Image & Media,compress gif,20000,B
+Image sharpener,Image & Media,sharpen image,12000,B
+Image quality enhancer,Image & Media,enhance image quality,30000,B
+Add border to image,Image & Media,add border to image,15000,B
+Blur faces in photo,Image & Media,blur faces in image,40000,A
+Blur license plates in photo,Image & Media,blur license plate in image,18000,B
+Passport photo maker,Image & Media,passport photo maker,70000,A
+Passport photo background changer,Image & Media,change passport photo background,15000,B
+Meme generator,Image & Media,meme generator,200000,S
+Meme text generator,Image & Media,meme text generator,40000,A
+Collage maker,Image & Media,collage maker,120000,A
+Grid collage maker,Image & Media,grid collage maker,15000,B
+Combine images side by side,Image & Media,combine images side by side,35000,B
+Merge images,Image & Media,merge images,40000,B
+Add watermark to image,Image & Media,add watermark to image,30000,B
+Remove watermark from image,Image & Media,remove watermark from image,50000,A
+Remove EXIF data from photo,Image & Media,remove exif data from photo,25000,B
+View EXIF data of photo,Image & Media,view exif data,20000,B
+Edit EXIF data,Image & Media,edit exif data,6000,C
+Remove GPS location from photo,Image & Media,remove gps location from photo,7000,C
+OCR image to text,Image & Media,image to text ocr,90000,A
+Image to Base64 converter,Image & Media,image to base64,25000,B
+Base64 to image converter,Image & Media,base64 to image,20000,B
+Color picker from image,Image & Media,image color picker,30000,B
+Color palette extractor,Image & Media,color palette extractor,25000,B
+Make image background transparent,Image & Media,make background transparent,35000,B
+Change image background color,Image & Media,change image background color,20000,B
+Upscale image to 2x,Image & Media,upscale image 2x,15000,B
+Circle crop image,Image & Media,circle crop image,12000,B
+Long screenshot stitcher,Image & Media,stitch long screenshot,3000,C
+Crop profile picture,Image & Media,crop profile picture,8000,C
+Resize image to 1920x1080,Image & Media,resize image to 1920x1080,9000,C
+Resize image by percentage,Image & Media,resize image by percentage,5000,C
+Add text to image,Image & Media,add text to image,50000,A
+GIF maker from images,Image & Media,gif maker from images,25000,B
+GIF maker from video,Image & Media,gif maker from video,40000,A
+Video to GIF converter,Image & Media,video to gif,90000,A
+MP4 to GIF converter,Image & Media,mp4 to gif,60000,A
+Video compressor,Image & Media,compress video,150000,A
+Trim video online,Image & Media,trim video,60000,A
+Merge videos,Image & Media,merge video files,70000,A
+Rotate video,Image & Media,rotate video,25000,B
+Resize video,Image & Media,resize video,30000,B
+Video to MP3 converter,Image & Media,video to mp3,120000,A
+MP3 to WAV converter,Image & Media,mp3 to wav,40000,A
+WAV to MP3 converter,Image & Media,wav to mp3,50000,A
+MP3 to OGG converter,Image & Media,mp3 to ogg,12000,B
+OGG to MP3 converter,Image & Media,ogg to mp3,15000,B
+FLAC to MP3 converter,Image & Media,flac to mp3,20000,B
+M4A to MP3 converter,Image & Media,m4a to mp3,18000,B
+MP4 to WEBM converter,Image & Media,mp4 to webm,15000,B
+WEBM to MP4 converter,Image & Media,webm to mp4,25000,B
+MOV to MP4 converter,Image & Media,mov to mp4,20000,B
+MKV to MP4 converter,Image & Media,mkv to mp4,18000,B
+Audio trimmer,Image & Media,trim mp3,30000,B
+Merge audio files,Image & Media,merge mp3,40000,A
+Increase MP3 volume,Image & Media,increase volume mp3,15000,B
+Audio speed changer,Image & Media,change audio speed,7000,C
+QR code scanner from image,Image & Media,scan qr code from image,30000,B
+Barcode reader from image,Image & Media,barcode reader from image,15000,B
+QR code generator,Image & Media,qr code generator,150000,A
+Barcode generator,Image & Media,barcode generator,80000,A
+Stitch screenshots together,Image & Media,stitch screenshots together,6000,C
+Split image into grid tiles,Image & Media,split image into grid tiles,7000,C

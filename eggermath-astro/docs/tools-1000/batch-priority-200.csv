@@ -1,0 +1,201 @@
+rank,tool_name,category,search_query,est_monthly_searches,tier
+1,Merge PDF,PDF,merge pdf,2240000,S
+2,Compress PDF,PDF,compress pdf,2010000,S
+3,PDF to Word,PDF,pdf to word,1830000,S
+4,Word Counter,Text,word counter,1650000,S
+5,Percentage Calculator,Calculators,percentage calculator,1500000,S
+6,QR Code Generator,Generators,qr code generator,1350000,S
+7,Compress Image,Image,compress image,1220000,S
+8,BMI Calculator,Health,bmi calculator,1100000,S
+9,What Is My IP,Network,what is my ip,1000000,S
+10,JSON Formatter,Developer,json formatter,905000,S
+11,PDF to JPG,PDF,pdf to jpg,823000,S
+12,Resize Image,Image,resize image,740000,S
+13,Word to PDF,PDF,word to pdf,673000,S
+14,Image to PDF,PDF,image to pdf,605000,S
+15,Online Calculator,Calculators,calculator online,575000,S
+16,Age Calculator,Calculators,age calculator,550000,S
+17,Background Remover,Design,background remover,520000,S
+18,Split PDF,PDF,split pdf,495000,S
+19,Password Generator,Security,password generator,470000,S
+20,PNG to JPG,Image,png to jpg,450000,S
+21,JPG to PNG,Image,jpg to png,435000,S
+22,EMI Calculator,Finance,emi calculator,420000,S
+23,SIP Calculator,Finance,sip calculator,400000,S
+24,Online Photo Editor,Design,online photo editor,385000,S
+25,Image to Text,Image,image to text,370000,S
+26,Character Counter,Text,character counter,355000,S
+27,Date Calculator,Calculators,date calculator,340000,S
+28,Loan Calculator,Finance,loan calculator,325000,S
+29,Currency Converter,Converters,currency converter,310000,S
+30,Rotate PDF,PDF,rotate pdf,300000,S
+31,Delete PDF Pages,PDF,delete pages from pdf,290000,S
+32,Add Watermark to PDF,PDF,add watermark to pdf,280000,S
+33,MP3 Cutter,Media,mp3 cutter,270000,S
+34,Video Compressor,Media,video compressor,260000,S
+35,JSON Validator,Developer,json validator,250000,S
+36,Base64 Encoder,Developer,base64 encode,240000,S
+37,Base64 Decoder,Developer,base64 decode,230000,S
+38,URL Encoder,Developer,url encoder,220000,S
+39,URL Decoder,Developer,url decoder,210000,S
+40,Color Picker,Design,color picker,205000,S
+41,Hex to RGB Converter,Converters,hex to rgb,201000,S
+42,RGB to Hex Converter,Converters,rgb to hex,198000,S
+43,Inches to Centimeter Converter,Converters,inches to cm,195000,S
+44,Centimeter to Inches Converter,Converters,cm to inches,190000,S
+45,Kilogram to Pound Converter,Converters,kg to lbs,185000,S
+46,Random Number Generator,Generators,random number generator,180000,S
+47,UUID Generator,Generators,uuid generator,175000,S
+48,Password Strength Checker,Security,password strength checker,170000,S
+49,PDF to Text,PDF,pdf to text,165000,S
+50,Number to Words Converter,Converters,number to words,160000,S
+51,Lorem Ipsum Generator,Generators,lorem ipsum generator,155000,A
+52,GPA Calculator,Education,gpa calculator,150000,A
+53,CGPA Calculator,Education,cgpa calculator,145000,A
+54,Compound Interest Calculator,Finance,compound interest calculator,140000,A
+55,Simple Interest Calculator,Finance,simple interest calculator,135000,A
+56,Fixed Deposit Calculator,Finance,fd calculator,130000,A
+57,PPF Calculator,Finance,ppf calculator,126000,A
+58,Income Tax Calculator,Finance,income tax calculator,122000,A
+59,GST Calculator,Finance,gst calculator,118000,A
+60,Salary Calculator,Finance,salary calculator,115000,A
+61,Average Calculator,Calculators,average calculator,112000,A
+62,Square Footage Calculator,Calculators,square footage calculator,109000,A
+63,Area Calculator,Calculators,area calculator,106000,A
+64,Volume Calculator,Calculators,volume calculator,103000,A
+65,Perimeter Calculator,Calculators,perimeter calculator,100000,A
+66,Triangle Calculator,Calculators,triangle calculator,98000,A
+67,Time Calculator,Calculators,time calculator,96000,A
+68,Date Difference Calculator,Calculators,date difference calculator,94000,A
+69,Days Between Dates Calculator,Calculators,days between dates,92000,A
+70,Love Calculator,Utility,love calculator,90000,A
+71,Crop Image,Image,crop image online,88000,A
+72,WebP to JPG Converter,Image,webp to jpg,86000,A
+73,JPG to WebP Converter,Image,jpg to webp,84000,A
+74,PNG to SVG Converter,Image,png to svg,82000,A
+75,SVG to PNG Converter,Image,svg to png,80000,A
+76,Image Upscaler,AI,image upscaler,78000,A
+77,Speech to Text,AI,speech to text,76000,A
+78,Text to Speech,AI,text to speech,74000,A
+79,AI Text Summarizer,AI,text summarizer,72000,A
+80,Grammar Checker,AI,grammar checker online,70000,A
+81,Case Converter,Text,case converter,68000,A
+82,Sentence Counter,Text,sentence counter,66000,A
+83,Word Frequency Counter,Text,word frequency counter,65000,A
+84,Reverse Text Generator,Text,reverse text generator,63000,A
+85,Remove Duplicate Lines,Text,remove duplicate lines online,61000,A
+86,Anagram Solver,Education,anagram solver,60000,A
+87,Word Unscrambler,Education,word unscrambler,58000,A
+88,Palindrome Checker,Text,palindrome checker,56000,A
+89,Morse Code Translator,Utility,morse code translator,55000,A
+90,Binary to Text Converter,Converters,binary to text,54000,A
+91,Text to Binary Converter,Converters,text to binary,53000,A
+92,Decimal to Binary Converter,Converters,decimal to binary,52000,A
+93,Binary to Decimal Converter,Converters,binary to decimal,51000,A
+94,Roman Numeral Converter,Converters,roman numeral converter,50000,A
+95,Thumbnail Downloader,Media,youtube thumbnail downloader,49000,A
+96,Add Page Numbers to PDF,PDF,add page numbers to pdf,48000,A
+97,Unlock PDF,PDF,unlock pdf online,47500,A
+98,Protect PDF,PDF,protect pdf online,46500,A
+99,Add Signature to PDF,PDF,sign pdf online,45500,A
+100,Organize PDF Pages,PDF,organize pdf pages,44500,A
+101,Fahrenheit to Celsius Converter,Converters,fahrenheit to celsius,44000,A
+102,Celsius to Fahrenheit Converter,Converters,celsius to fahrenheit,43500,A
+103,Pound to Kilogram Converter,Converters,pounds to kg,43000,A
+104,Ounce to Gram Converter,Converters,oz to grams,42500,A
+105,Gram to Ounce Converter,Converters,grams to oz,42000,A
+106,Kilometer to Mile Converter,Converters,km to miles,41500,A
+107,Mile to Kilometer Converter,Converters,miles to km,41000,A
+108,Meter to Feet Converter,Converters,meters to feet,40500,A
+109,Feet to Meter Converter,Converters,feet to meters,40000,A
+110,Liter to Gallon Converter,Converters,liters to gallons,39500,A
+111,Internet Speed Test,Network,speed test,39000,A
+112,IP Lookup,Network,ip lookup,38500,A
+113,Ping Test,Network,ping test online,38000,A
+114,Subnet Calculator,Network,subnet calculator,37500,A
+115,User Agent Checker,Network,what is my user agent,37000,A
+116,DNS Lookup,Network,dns lookup online,36500,A
+117,Browser Fingerprint Checker,Security,browser fingerprint checker,36000,A
+118,MD5 Hash Generator,Security,md5 generator,35500,A
+119,SHA256 Hash Generator,Security,sha256 generator,35000,A
+120,JWT Decoder,Developer,jwt decoder,34500,A
+121,Regex Tester,Developer,regex tester online,34000,A
+122,JSON to CSV Converter,Developer,json to csv,33500,A
+123,CSV to JSON Converter,Developer,csv to json,33000,A
+124,XML Formatter,Developer,xml formatter online,32500,A
+125,SQL Formatter,Developer,sql formatter online,32000,A
+126,Online HTML Editor,Developer,html editor online,31000,B
+127,Markdown Editor,Developer,markdown editor online,30500,B
+128,Markdown to HTML Converter,Developer,markdown to html,30000,B
+129,YAML to JSON Converter,Developer,yaml to json,29500,B
+130,JSON to YAML Converter,Developer,json to yaml,29000,B
+131,Unix Timestamp Converter,Developer,unix timestamp converter,28500,B
+132,Cron Expression Generator,Developer,cron expression generator,28000,B
+133,Barcode Generator,Generators,barcode generator,27500,B
+134,Meme Maker,Design,meme generator,27000,B
+135,Favicon Generator,Design,favicon generator,26500,B
+136,CSS Gradient Generator,Design,css gradient generator,26000,B
+137,Color Palette Generator,Design,color palette generator,25500,B
+138,Color Contrast Checker,Design,color contrast checker,25000,B
+139,Box Shadow Generator,Design,box shadow generator,24500,B
+140,Border Radius Generator,Design,border radius generator,24000,B
+141,Meta Tag Generator,SEO,meta tag generator,23500,B
+142,URL Slug Generator,SEO,slug generator,23000,B
+143,UTM Campaign Builder,SEO,utm builder,22500,B
+144,Keyword Density Checker,SEO,keyword density checker,22000,B
+145,SERP Simulator,SEO,serp simulator,21500,B
+146,JSON-LD Schema Generator,SEO,schema markup generator,21000,B
+147,Robots.txt Generator,SEO,robots txt generator,20500,B
+148,Open Graph Meta Tag Generator,SEO,open graph generator,20000,B
+149,Pregnancy Due Date Calculator,Health,pregnancy due date calculator,19500,B
+150,Ovulation Calculator,Health,ovulation calculator,19000,B
+151,Period Calculator,Health,period calculator,18500,B
+152,Calorie Calculator,Health,calorie calculator,18000,B
+153,BMR Calculator,Health,bmr calculator,17500,B
+154,Body Fat Calculator,Health,body fat calculator,17000,B
+155,Ideal Weight Calculator,Health,ideal weight calculator,16500,B
+156,Water Intake Calculator,Health,water intake calculator,16000,B
+157,Protein Intake Calculator,Health,protein intake calculator,15500,B
+158,TDEE Calculator,Health,tdee calculator,15000,B
+159,Mortgage Calculator,Finance,mortgage calculator,14800,B
+160,Return on Investment Calculator,Finance,roi calculator,14600,B
+161,Profit Margin Calculator,Finance,profit margin calculator,14400,B
+162,Inflation Calculator,Finance,inflation calculator,14200,B
+163,Retirement Calculator,Finance,retirement calculator,14000,B
+164,RD Calculator,Finance,rd calculator,13800,B
+165,EPF Calculator,Finance,epf calculator,13600,B
+166,Gratuity Calculator,Finance,gratuity calculator,13400,B
+167,Electricity Cost Calculator,Finance,electricity bill calculator,13200,B
+168,Fuel Cost Calculator,Finance,fuel cost calculator,13000,B
+169,Paint Calculator,Calculators,paint calculator,12800,B
+170,Brick Calculator,Calculators,brick calculator,12600,B
+171,Concrete Calculator,Calculators,concrete calculator,12400,B
+172,Tile Calculator,Calculators,tile calculator,12200,B
+173,Attendance Calculator,Education,attendance calculator,12000,B
+174,Grade Calculator,Education,grade calculator,11800,B
+175,Citation Generator,Education,citation generator,11600,B
+176,Reading Time Calculator,Text,reading time calculator,11400,B
+177,Flashcard Maker,Education,flashcard maker online,11200,B
+178,Fraction Calculator,Calculators,fraction calculator,11000,B
+179,Derivative Calculator,Calculators,derivative calculator,10800,B
+180,Integral Calculator,Calculators,integral calculator,10600,B
+181,Matrix Calculator,Calculators,matrix calculator,10400,B
+182,Scientific Calculator,Calculators,scientific calculator online,10200,B
+183,Standard Deviation Calculator,Calculators,standard deviation calculator,10000,B
+184,Mean Median Mode Calculator,Calculators,mean median mode calculator,9800,B
+185,Probability Calculator,Calculators,probability calculator,9600,B
+186,Prime Number Checker,Education,prime number checker,9400,B
+187,GCD Calculator,Calculators,gcd calculator,9200,B
+188,LCM Calculator,Calculators,lcm calculator,9000,B
+189,Audio Converter,Media,audio converter online,8800,B
+190,MP3 to WAV Converter,Media,mp3 to wav,8600,B
+191,WAV to MP3 Converter,Media,wav to mp3,8400,B
+192,Video to MP3 Converter,Media,mp4 to mp3,8200,B
+193,MP4 to GIF Converter,Media,mp4 to gif,8000,B
+194,GIF Maker,Media,gif maker online,7800,B
+195,Video Trimmer,Media,video trimmer online,7600,B
+196,Online Screen Recorder,Media,screen recorder online,7400,B
+197,Online Voice Recorder,Media,voice recorder online,7200,B
+198,Pomodoro Timer,Utility,pomodoro timer online,7000,B
+199,Countdown Timer,Utility,countdown timer online,6800,B
+200,Online Stopwatch,Utility,stopwatch online,6600,B

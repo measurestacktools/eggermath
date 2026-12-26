@@ -1,0 +1,201 @@
+tool_name,category,search_query,est_monthly_searches,tier
+QR Code Generator,Generators,qr code generator,823000,S
+WiFi QR Code Generator,Generators,wifi qr code generator,550000,S
+Password Generator,Generators,password generator,673000,S
+Random Number Generator,Generators,random number generator,450000,S
+UUID Generator Online,Generators,uuid generator online,301000,S
+Barcode Generator,Generators,barcode generator,201000,A
+Meme Generator,Generators,meme generator,1100000,S
+Random Name Picker Wheel,Generators,random name picker,368000,S
+Dice Roller Online,Generators,dice roller online,301000,S
+Coin Flip Online,Generators,coin flip online,246000,A
+Lorem Ipsum Generator,Generators,lorem ipsum generator,368000,S
+Fake Name Generator,Generators,fake name generator,135000,A
+Fake Address Generator,Generators,fake address generator,90500,A
+Random String Generator,Generators,random string generator,74000,A
+Random Color Generator,Generators,random color generator,49500,B
+Strong Password Generator,Generators,strong password generator,121000,A
+Memorable Password Generator,Generators,memorable password generator,33100,B
+Passphrase Generator,Generators,passphrase generator,27100,B
+Random PIN Generator,Generators,random pin generator,18100,B
+Invoice Number Generator,Generators,invoice number generator,8100,C
+Receipt Generator,Generators,receipt generator,110000,A
+Signature Generator,Generators,signature generator,201000,A
+Email Signature Generator,Generators,email signature generator,90500,A
+WhatsApp Link Generator,Generators,whatsapp link generator,331000,S
+Telegram Link Generator,Generators,telegram link generator,49500,B
+Google Maps Link Generator,Generators,google maps link generator,12100,B
+Instagram Bio Generator,Generators,instagram bio generator,90500,A
+Username Generator,Generators,username generator,165000,A
+Team Name Generator,Generators,team name generator,40500,B
+Business Name Generator,Generators,business name generator,110000,A
+Gamer Tag Generator,Generators,gamer tag generator,40500,B
+Rap Name Generator,Generators,rap name generator,33100,B
+Decision Wheel Spinner,Generators,decision wheel spinner,74000,A
+Yes or No Picker,Generators,yes or no picker,27100,B
+Love Calculator,Generators,love calculator,450000,S
+VCard QR Code Generator,Generators,vcard qr code generator,18100,B
+Text QR Code Generator,Generators,text qr code generator,27100,B
+Code 128 Barcode Generator,Generators,code 128 barcode generator,27100,B
+EAN Barcode Generator,Generators,ean barcode generator,14800,B
+UPC Barcode Generator,Generators,upc barcode generator,12100,B
+Fake Email Generator,Generators,fake email generator,246000,A
+Fake Credit Card Number Generator,Generators,fake credit card generator,60500,A
+Random User Agent Generator,Generators,random user agent generator,8100,C
+Fake Phone Number Generator,Generators,fake phone number generator,40500,B
+Random Data Generator,Generators,random data generator,14800,B
+Random Word Generator,Generators,random word generator,90500,A
+Random Letter Generator,Generators,random letter generator,14800,B
+Random Date Generator,Generators,random date generator,8100,C
+Baby Name Generator,Generators,baby name generator,135000,A
+Secure Password Generator,Generators,secure password generator,33100,B
+Meta Tag Generator,SEO,meta tag generator,49500,B
+Open Graph Generator,SEO,open graph generator,27100,B
+Open Graph Preview Tester,SEO,open graph preview tester,14800,B
+SERP Preview Simulator,SEO,serp preview simulator,18100,B
+Meta Description Length Checker,SEO,meta description length checker,12100,B
+Keyword Density Checker,SEO,keyword density checker,60500,A
+Robots.txt Generator,SEO,robots.txt generator,40500,B
+Robots.txt Tester,SEO,robots.txt tester,8100,C
+XML Sitemap Generator,SEO,xml sitemap generator,33100,B
+UTM Link Builder,SEO,utm builder,90500,A
+FAQ Schema Generator,SEO,faq schema generator,27100,B
+HowTo Schema Generator,SEO,howto schema generator,14800,B
+Local Business Schema Generator,SEO,local business schema generator,12100,B
+Product Schema Generator,SEO,product schema generator,18100,B
+Canonical Tag Generator,SEO,canonical tag generator,8100,C
+Hreflang Tag Generator,SEO,hreflang tag generator,8100,C
+Pagination Tag Generator,SEO,pagination tag generator,5400,C
+Alt Text Generator,SEO,alt text generator,12100,B
+Headline Analyzer,SEO,headline analyzer,33100,B
+Flesch Readability Checker,SEO,readability checker,49500,B
+SEO Word Counter,SEO,word counter for seo,27100,B
+Title Tag Length Checker,SEO,title tag length checker,14800,B
+Social Media Meta Tag Generator,SEO,social media meta tag generator,18100,B
+Twitter Card Generator,SEO,twitter card generator,18100,B
+Structured Data Generator,SEO,structured data generator,27100,B
+JSON-LD Generator,SEO,json-ld generator,33100,B
+SEO Title Generator,SEO,seo title generator,27100,B
+Meta Description Generator,SEO,meta description generator,40500,B
+HTML Heading Generator,SEO,html heading generator,5400,C
+Breadcrumb Schema Generator,SEO,breadcrumb schema generator,9900,C
+Article Schema Generator,SEO,article schema generator,8100,C
+Event Schema Generator,SEO,event schema generator,6600,C
+Review Schema Generator,SEO,review schema generator,9900,C
+SEO Keyword Generator,SEO,seo keyword generator,33100,B
+Long Tail Keyword Generator,SEO,long tail keyword generator,18100,B
+Ad Headline Generator,SEO,ad headline generator,9900,C
+Landing Page Headline Generator,SEO,landing page headline generator,6600,C
+CTA Text Generator,SEO,cta generator,8100,C
+Slogan Generator,SEO,slogan generator,49500,B
+Tagline Generator,SEO,tagline generator,27100,B
+Business Slogan Generator,SEO,business slogan generator,14800,B
+Email Subject Line Generator,SEO,email subject line generator,33100,B
+Social Media Hashtag Generator,SEO,hashtag generator,60500,A
+Instagram Hashtag Generator,SEO,instagram hashtag generator,40500,B
+TikTok Hashtag Generator,SEO,tiktok hashtag generator,27100,B
+YouTube Title Generator,SEO,youtube title generator,49500,B
+YouTube Description Generator,SEO,youtube description generator,18100,B
+Blog Title Generator,SEO,blog title generator,27100,B
+URL Slug Generator,SEO,url slug generator,14800,B
+Meta Keywords Tag Generator,SEO,meta keywords tag generator,5400,C
+What Is My IP Address,Network & Security,what is my ip,1650000,S
+IP Address Lookup,Network & Security,ip lookup,823000,S
+DNS Lookup Tool,Network & Security,dns lookup,550000,S
+WHOIS Domain Lookup,Network & Security,whois lookup,450000,S
+Internet Speed Test,Network & Security,internet speed test,1360000,S
+Website Speed Test,Network & Security,website speed test,201000,A
+Website Ping Test,Network & Security,website ping test,90500,A
+HTTP Headers Viewer,Network & Security,http headers viewer,27100,B
+User Agent Parser,Network & Security,user agent parser online,14800,B
+Browser and OS Detector,Network & Security,browser detector,12100,B
+Screen Resolution Tester,Network & Security,screen resolution test,33100,B
+WebSocket Echo Tester,Network & Security,websocket echo test,8100,C
+IPv4 to IPv6 Converter,Network & Security,ipv4 to ipv6 converter,9900,C
+Subnet Calculator,Network & Security,subnet calculator,18100,B
+CIDR Range Calculator,Network & Security,cidr calculator,8100,C
+DNS Propagation Checker,Network & Security,dns propagation checker,49500,B
+Domain to IP Lookup,Network & Security,domain to ip lookup,27100,B
+Reverse DNS Lookup,Network & Security,reverse dns lookup,18100,B
+Local IP Address Detector,Network & Security,local ip address detector,8100,C
+MAC Address Lookup,Network & Security,mac address lookup,14800,B
+Upload Speed Test,Network & Security,upload speed test,110000,A
+Download Speed Test,Network & Security,download speed test,246000,A
+Latency Test Online,Network & Security,latency test online,18100,B
+IP Geolocation Lookup,Network & Security,ip geolocation lookup,60500,A
+ASN Lookup,Network & Security,asn lookup,9900,C
+SHA256 Hash Generator,Security,sha256 hash generator,33100,B
+SHA1 Hash Generator,Security,sha1 hash generator,14800,B
+SHA512 Hash Generator,Security,sha512 hash generator,6600,C
+MD5 Hash Generator,Security,md5 hash generator,40500,B
+MD5 Hash Checker,Security,md5 hash checker,12100,B
+SHA256 Hash Checker,Security,sha256 hash checker,9900,C
+HMAC Generator,Security,hmac generator,8100,C
+Bcrypt Hash Generator,Security,bcrypt hash generator,18100,B
+Bcrypt Hash Verifier,Security,bcrypt hash verifier,9900,C
+Password Strength Checker,Security,password strength checker,90500,A
+Password Entropy Calculator,Security,password entropy calculator,5400,C
+AES Encrypt and Decrypt Tool,Security,aes encrypt decrypt online,14800,B
+Text Encryption Tool,Security,text encryption tool online,18100,B
+File Encryption Tool,Security,file encryption tool online,12100,B
+Secure Random Password Generator,Security,secure random password generator,9900,C
+Diceware Passphrase Generator,Security,diceware passphrase generator,6600,C
+Secure PIN Generator,Security,secure pin generator,5400,C
+Password Hash Generator,Security,password hash generator,14800,B
+Random Salt Generator,Security,random salt generator,5400,C
+Random Encryption Key Generator,Security,encryption key generator,9900,C
+API Key Generator,Security,api key generator,27100,B
+Secret Key Generator,Security,secret key generator,12100,B
+Random Token Generator,Security,random token generator,18100,B
+TOTP Secret Generator,Security,totp secret generator,8100,C
+Password Leak Checker,Security,password leak checker,33100,B
+Color Picker Online,Design,color picker online,301000,S
+Hex to RGB Converter,Design,hex to rgb converter,165000,A
+RGB to Hex Converter,Design,rgb to hex converter,135000,A
+Hex to HSL Converter,Design,hex to hsl converter,40500,B
+HSL to Hex Converter,Design,hsl to hex converter,27100,B
+RGB to HSL Converter,Design,rgb to hsl converter,18100,B
+Color Palette Generator,Design,color palette generator,135000,A
+Color Palette from Image,Design,color palette from image,90500,A
+CSS Gradient Generator,Design,css gradient generator,110000,A
+Gradient Background Generator,Design,gradient background generator,49500,B
+Box Shadow Generator,Design,box shadow generator,90500,A
+Border Radius Generator,Design,border radius generator,49500,B
+Glassmorphism Generator,Design,glassmorphism generator,27100,B
+Neumorphism Generator,Design,neumorphism generator,18100,B
+CSS Button Generator,Design,css button generator,33100,B
+Flexbox Playground,Design,flexbox playground,40500,B
+CSS Grid Playground,Design,css grid playground,33100,B
+CSS Framework Color Palette,Design,css framework color palette,8100,C
+Color Contrast Checker,Design,color contrast checker,90500,A
+Color Blindness Simulator,Design,color blindness simulator,27100,B
+Tint and Shade Generator,Design,tint and shade generator,18100,B
+Color Mixer Tool,Design,color mixer online,27100,B
+Blurred Background Generator,Design,blurred background generator,14800,B
+Favicon Generator,Design,favicon generator,246000,A
+Logo Maker Online,Design,logo maker online,301000,S
+Business Card Maker,Design,business card maker,165000,A
+Resume Builder,Design,resume builder,823000,S
+Cover Letter Builder,Design,cover letter builder,201000,A
+Portfolio Website Generator,Design,portfolio website generator,60500,A
+Wireframe Sketcher,Design,wireframe sketcher,14800,B
+Phone Mockup Generator,Design,phone mockup generator,40500,B
+Laptop Mockup Generator,Design,laptop mockup generator,27100,B
+Instagram Post Maker,Design,instagram post maker,165000,A
+YouTube Banner Maker,Design,youtube banner maker,110000,A
+YouTube Thumbnail Maker,Design,youtube thumbnail maker,165000,A
+Poster Maker,Design,poster maker,201000,A
+Flyer Maker,Design,flyer maker,135000,A
+Sticker Maker,Design,sticker maker,90500,A
+Emoji Maker,Design,emoji maker,110000,A
+Avatar Generator,Design,avatar generator,201000,A
+Pattern Generator,Design,pattern generator,40500,B
+Wallpaper Generator,Design,wallpaper generator,60500,A
+Gradient Text Generator,Design,gradient text generator,27100,B
+Monochromatic Color Generator,Design,monochromatic color generator,9900,C
+Complementary Color Generator,Design,complementary color generator,8100,C
+Analogous Color Generator,Design,analogous color generator,6600,C
+Triadic Color Scheme Generator,Design,triadic color scheme generator,5400,C
+Color Harmony Generator,Design,color harmony generator,8100,C
+CSS Clip Path Generator,Design,css clip path generator,14800,B
+SVG Background Generator,Design,svg background generator,9900,C
